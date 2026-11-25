@@ -88,6 +88,13 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 | Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, dossiês dos candidatos, **o próprio alvo**  |
 | Agradecer          | alvo       | quem o tirou, o presente, dossiê do apresentador                                         |
 
+A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nunca lê; cada view
+contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
+O palpiteiro também recebe quem apresenta o turno, o número de acertos anunciado após a
+rodada anterior e seus próprios palpites anteriores no mesmo turno.
+O palpiteiro não recebe palpites de outros jogadores, placares nem pares revelados além do
+que os candidatos implicam.
+
 Ninguém recebe o sorteio completo, os palpites dos outros na mesma rodada nem os presentes
 de turnos que ainda não aconteceram. A engine monta uma `PlayerView` por chamada e
 nada fora dela chega ao provedor.
