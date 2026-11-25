@@ -16,7 +16,7 @@ function source(): ViewSource<{ secret: string; nested: { value: string } }> {
       id,
       profile: { secret: `profile-${id}`, nested: { value: `nested-${id}` } },
     })),
-    cycle: [...ids],
+    cycle: ["a", "c", "e", "b", "d"],
     gifts: Object.fromEntries(ids.map((id) => [id, { name: `gift-${id}`, line: `line-${id}` }])),
     revealedTargets: ["e"],
     turn: {
@@ -71,7 +71,7 @@ describe("PlayerView", () => {
       round: "number",
       self: profile,
     });
-    expect(keys(thanksView(src, "b"))).toEqual({
+    expect(keys(thanksView(src, "c"))).toEqual({
       action: "string",
       gift: { line: "string", name: "string" },
       presenter: profile,
@@ -81,7 +81,13 @@ describe("PlayerView", () => {
   it("isola segredos em todas as ações e para cada participante", () => {
     for (const self of ids) {
       const src = source();
-      const next = ids[(ids.indexOf(self) + 1) % ids.length];
+      const next = src.cycle[(src.cycle.indexOf(self) + 1) % src.cycle.length];
+      const nextNext = src.cycle[(src.cycle.indexOf(self) + 2) % src.cycle.length];
+      if (!next || !nextNext) throw new Error("ciclo incompleto");
+      const giftData = giftView(src, self);
+      expect(giftData.participants).toEqual(ids);
+      expect(giftData.participants).not.toEqual(src.cycle);
+      expect(giftData.target.id).toBe(next);
       const gift = JSON.stringify(giftView(src, self));
       expect(gift).toContain(`profile-${self}`);
       expect(gift).toContain(`profile-${next}`);
@@ -92,21 +98,27 @@ describe("PlayerView", () => {
       const turn = src.turn;
       if (!turn) throw new Error("turno ausente");
       turn.presenter = self;
-      const hint = JSON.stringify(hintView(src, self));
+      const hintData = hintView(src, self);
+      expect(hintData.target.id).toBe(next);
+      const hint = JSON.stringify(hintData);
       expect(hint).toContain("hint-one");
       for (const id of ids) {
         expect(hint).not.toContain(`gift-${id}`);
         expect(hint).not.toContain(`old-${id}`);
         if (id !== self && id !== next) expect(hint).not.toContain(`profile-${id}`);
       }
-      turn.presenter = ids[(ids.indexOf(self) + ids.length - 1) % ids.length] ?? "";
+      turn.presenter =
+        src.cycle[(src.cycle.indexOf(self) + src.cycle.length - 1) % src.cycle.length] ?? "";
       const thanks = JSON.stringify(thanksView(src, self));
       expect(thanks).toContain(`gift-${turn.presenter}`);
       for (const id of ids) {
         if (id !== turn.presenter) expect(thanks).not.toContain(`gift-${id}`);
         if (id !== self && id !== turn.presenter) expect(thanks).not.toContain(`profile-${id}`);
       }
+      src.revealedTargets = [nextNext];
       const view = guessView(src, self);
+      expect(view.ownTarget.id).toBe(next);
+      expect(JSON.stringify(view)).not.toContain(`profile-${nextNext}`);
       const candidates = validCandidates(ids, turn.presenter, src.revealedTargets);
       expect(view.candidates.map((p) => p.id)).toEqual(candidates);
       const guess = JSON.stringify(view);
@@ -159,7 +171,7 @@ describe("PlayerView", () => {
       giftView(src, "a"),
       hintView(src, "a"),
       guessView(src, "b"),
-      thanksView(src, "b"),
+      thanksView(src, "c"),
     ];
     const saved = structuredClone(views);
     expect(structuredClone(views)).toEqual(views);
@@ -172,7 +184,7 @@ describe("PlayerView", () => {
     if (!turn) throw new Error("turno ausente");
     (turn.hints as string[])[0] = "alterado";
     const result = turn.roundHits[0];
-    const guess = turn.guesses[1];
+    const guess = turn.guesses.find((entry) => entry.by === "b" && entry.round === 1);
     if (!result || !guess) throw new Error("dados ausentes");
     result.hits = 99;
     guess.target = "alterado";
@@ -184,7 +196,7 @@ describe("PlayerView", () => {
       expect(() => fn(src, "desconhecido")).toThrow(ViewError);
     expect(() => hintView(src, "b")).toThrow(ViewError);
     expect(() => guessView(src, "a")).toThrow(ViewError);
-    expect(() => thanksView(src, "c")).toThrow(ViewError);
+    expect(() => thanksView(src, "b")).toThrow(ViewError);
     const missing = { ...src, gifts: {} };
     expect(() => thanksView(missing, "b")).toThrow(ViewError);
     const closed = { ...src, turn: null };
