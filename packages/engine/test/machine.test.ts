@@ -21,6 +21,23 @@ import {
   validCandidates,
 } from "../src/index.ts";
 
+// Confere a classe e o trecho da mensagem do erro lançado.
+function expectError(
+  fn: () => unknown,
+  ErrorClass: new (...args: never[]) => Error,
+  message: RegExp | string,
+): void {
+  let caught: unknown;
+  try {
+    fn();
+  } catch (error) {
+    caught = error;
+  }
+  expect(caught).toBeInstanceOf(ErrorClass);
+  if (typeof message === "string") expect((caught as Error).message).toContain(message);
+  else expect((caught as Error).message).toMatch(message);
+}
+
 type Profile = { secret: string };
 const BASE = Date.UTC(2026, 11, 24, 21, 0, 0);
 const iso = (seconds: number) => new Date(BASE + seconds * 1000).toISOString();
@@ -505,8 +522,7 @@ describe("contrato do jogador", () => {
     const { machine, valid } = atPhase(action);
     const before = machine.events;
     const broken = valid.map((a, i) => (i === valid.length - 1 ? { ...a, value } : a));
-    expect(() => machine.submit(broken)).toThrow(PlayerContractError);
-    expect(() => machine.submit(broken)).toThrow(message);
+    expectError(() => machine.submit(broken), PlayerContractError, message);
     expect(machine.events).toEqual(before);
     machine.submit(valid);
     expect(machine.events.length).toBeGreaterThan(before.length);
@@ -530,9 +546,9 @@ describe("contrato do jogador", () => {
           }
         : a,
     );
-    expect(() => machine.submit(badMeta)).toThrow(PlayerContractError);
+    expectError(() => machine.submit(badMeta), PlayerContractError, /meta inválido/);
     const extra = valid.map((a, i) => (i === 0 ? { ...a, extra: true } : a));
-    expect(() => machine.submit(extra)).toThrow(PlayerContractError);
+    expectError(() => machine.submit(extra), PlayerContractError, /a resposta deve ser/);
   });
 });
 
@@ -544,44 +560,73 @@ describe("erros de estado", () => {
     const valid = machine.pending().map((req) => answer(machine, seating, req, allHit));
     const [a0, a1] = valid;
     if (!a0 || !a1) throw new Error("lote vazio");
-    expect(() => machine.submit([...valid.slice(1), { ...a0, requestId: "r999" }])).toThrow(
+    expectError(
+      () => machine.submit([...valid.slice(1), { ...a0, requestId: "r999" }]),
+      MachineStateError,
       /pedido desconhecido: r999/,
     );
-    expect(() => machine.submit(valid.slice(1))).toThrow(MachineStateError);
-    expect(() => machine.submit(valid.slice(1))).toThrow(/Lote incompleto/);
-    expect(() => machine.submit([...valid, a1])).toThrow(/Resposta duplicada/);
-    expect(() => machine.submit([])).toThrow(MachineStateError);
+    expectError(() => machine.submit(valid.slice(1)), MachineStateError, /Lote incompleto/);
+    expectError(() => machine.submit([...valid, a1]), MachineStateError, /Resposta duplicada/);
+    expectError(() => machine.submit([]), MachineStateError, /Lote incompleto/);
     expect(machine.events).toHaveLength(2);
     machine.submit(valid);
     // Um id de um lote já respondido não vale mais.
-    expect(() => machine.submit(valid)).toThrow(MachineStateError);
+    expectError(() => machine.submit(valid), MachineStateError, /pedido desconhecido/);
     while (!machine.finished)
       machine.submit(machine.pending().map((req) => answer(machine, seating, req, allHit)));
-    expect(() => machine.submit([])).toThrow(/A partida já terminou/);
-    expect(() => machine.submit(valid)).toThrow(MachineStateError);
+    expectError(() => machine.submit([]), MachineStateError, /A partida já terminou/);
+    expectError(() => machine.submit(valid), MachineStateError, /A partida já terminou/);
   });
 
   it("valida a configuração na criação", () => {
-    expect(() => createMatchMachine(makeConfig(2))).toThrow(MachineStateError);
-    expect(() => createMatchMachine(makeConfig(13))).toThrow(/entre 3 e 12 participantes/);
-    expect(() => createMatchMachine(makeConfig(3, "s", "Partida X"))).toThrow(/id da partida/);
+    expectError(() => createMatchMachine(makeConfig(2)), MachineStateError, /entre 3 e 12/);
+    expectError(
+      () => createMatchMachine(makeConfig(13)),
+      MachineStateError,
+      /entre 3 e 12 participantes/,
+    );
+    expectError(
+      () => createMatchMachine(makeConfig(3, "s", "Partida X")),
+      MachineStateError,
+      /id da partida/,
+    );
     const dup = makeConfig(3);
-    expect(() =>
-      createMatchMachine({
-        ...dup,
-        participants: [...dup.participants.slice(0, 2), { ...dup.participants[0], id: "p0" }].map(
-          (p) => ({ ...(p as (typeof dup.participants)[number]) }),
-        ),
-      }),
-    ).toThrow(/Participante duplicado: p0/);
+    expectError(
+      () =>
+        createMatchMachine({
+          ...dup,
+          participants: [...dup.participants.slice(0, 2), { ...dup.participants[0], id: "p0" }].map(
+            (p) => ({ ...(p as (typeof dup.participants)[number]) }),
+          ),
+        }),
+      MachineStateError,
+      /Participante duplicado: p0/,
+    );
     const empty = makeConfig(3);
-    expect(() =>
-      createMatchMachine({
-        ...empty,
-        participants: empty.participants.map((p, i) => (i === 1 ? { ...p, name: "" } : p)),
-      }),
-    ).toThrow(/Participante inválido na posição 1/);
+    expectError(
+      () =>
+        createMatchMachine({
+          ...empty,
+          participants: empty.participants.map((p, i) => (i === 1 ? { ...p, name: "" } : p)),
+        }),
+      MachineStateError,
+      /Participante inválido na posição 1/,
+    );
     expect(createMatchMachine(makeConfig(12)).pending()).toHaveLength(12);
+  });
+
+  it("toMatch usa o id e a semente capturados na criação", () => {
+    const config = makeConfig(3, "semente-original", "partida-original");
+    const seating = config.participants.map((p) => p.id);
+    const machine = createMatchMachine(config);
+    config.id = "Id Inválido!";
+    config.seed = "outra-semente";
+    while (!machine.finished)
+      machine.submit(machine.pending().map((req) => answer(machine, seating, req, allHit)));
+    const match = machine.toMatch();
+    expect(match.id).toBe("partida-original");
+    expect(match.seed).toBe("semente-original");
+    expect(parseMatch(match)).toEqual(match);
   });
 
   it("permite toMatch durante a partida", () => {
