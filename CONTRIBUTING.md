@@ -53,7 +53,7 @@ Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são m
 
 ### Aliases
 
-`aliases` lista os nomes pelos quais o modelo pode ser reconhecido: o nome curto, o do laboratório, apelidos comuns e grafias alternativas. Servem ao bloqueio de vazamento: uma dica que contém um alias é barrada (sem diferenciar maiúsculas e acentos). Se faltar um, a dica pode entregar a resposta. Por isso, não repita `Alfa` e `álfa`: o validador rejeita duplicatas.
+`aliases` lista os nomes pelos quais o modelo pode ser reconhecido: o nome curto, o do laboratório, apelidos comuns e grafias alternativas. Servem ao bloqueio de vazamento: uma dica que contém um alias é barrada (sem diferenciar maiúsculas e acentos). Se faltar um, a dica pode entregar a resposta. Como a comparação ignora maiúsculas e acentos, não repita `Alfa` e `álfa`: o validador rejeita duplicatas.
 
 ### Persona e provocações
 
