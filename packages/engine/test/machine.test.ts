@@ -10,6 +10,7 @@ import {
   guessView,
   hintView,
   MachineStateError,
+  type Match,
   type MatchConfig,
   type MatchEvent,
   type MatchMachine,
@@ -670,5 +671,152 @@ describe("erros de estado", () => {
     expect(match.events.map((e) => e.type)).toEqual(["match_started", "draw_completed"]);
     expect(match).not.toHaveProperty("participants.0.profile");
     expect(machine.finished).toBe(false);
+  });
+});
+
+describe("submit atômico quando o relógio falha", () => {
+  type Fault = "throw" | "invalid";
+  const clockError = new Error("relógio quebrado");
+
+  // Relógio que falha uma única vez na k-ésima leitura a partir de `failAt`. As leituras boas
+  // feitas antes da falha avançam o relógio (ele não sabe que os eventos foram descartados), então
+  // a partida retomada tem `at` deslocados: a comparação com a partida sem falha tira os `at`.
+  function faultyConfig(n: number, seed: string) {
+    const config = makeConfig(n, seed);
+    const control = { reads: 0, countdown: 0, fault: "throw" as Fault };
+    config.clock = () => {
+      if (control.countdown > 0) {
+        control.countdown -= 1;
+        if (control.countdown === 0) {
+          if (control.fault === "throw") throw clockError;
+          return new Date(Number.NaN);
+        }
+      }
+      const date = new Date(BASE + control.reads * 1000);
+      control.reads += 1;
+      return date;
+    };
+    const failAt = (k: number, fault: Fault) => {
+      control.countdown = k;
+      control.fault = fault;
+    };
+    return { config, control, failAt };
+  }
+
+  const N = 4;
+  const SEED = "atomico";
+  // Turno 1 vai até a 3ª dica; nos outros todos acertam.
+  const hit: HitPolicy = ({ turn, round }) => turn !== 1 || round === 3;
+  // O primeiro palpiteiro de cada rodada erra o formato do alvo, então o RNG é consumido sempre
+  // que há mais de um candidato.
+  const overrides: Overrides = {
+    guess: (req, ctx) =>
+      ctx.index === 0 && ctx.candidates.length > 1
+        ? { requestId: req.requestId, value: { target: "fantasma" } }
+        : undefined,
+  };
+
+  type Step = { name: string; at: (m: MatchMachine<Profile>) => boolean };
+  const action = (m: MatchMachine<Profile>) => m.pending()[0]?.view;
+  const turnOf = (m: MatchMachine<Profile>) => ofType(m.events, "turn_started").at(-1)?.turn;
+  const steps: Step[] = [
+    { name: "presentes", at: (m) => action(m)?.action === "chooseGift" },
+    { name: "dica", at: (m) => action(m)?.action === "giveHint" },
+    {
+      name: "palpites com fallback sem fim de turno",
+      at: (m) => {
+        const view = action(m);
+        return view?.action === "guess" && turnOf(m) === 1 && view.round === 1;
+      },
+    },
+    {
+      name: "palpites com fallback que revelam e entregam",
+      at: (m) => {
+        const view = action(m);
+        return view?.action === "guess" && turnOf(m) === 1 && view.round === 3;
+      },
+    },
+    { name: "agradecimento", at: (m) => action(m)?.action === "thank" },
+    {
+      name: "último agradecimento",
+      at: (m) => action(m)?.action === "thank" && turnOf(m) === N,
+    },
+  ];
+
+  function answersFor(machine: MatchMachine<Profile>, config: MatchConfig<Profile>) {
+    const seating = config.participants.map((p) => p.id);
+    return machine.pending().map((req) => answer(machine, seating, req, hit, overrides));
+  }
+
+  // Joga até o passo escolhido, sem submeter o lote dele.
+  function reach(step: Step) {
+    const faulty = faultyConfig(N, SEED);
+    const machine = createMatchMachine(faulty.config);
+    for (let guard = 0; !step.at(machine); guard += 1) {
+      if (guard > 1000 || machine.finished) throw new Error(`passo ${step.name} não alcançado`);
+      machine.submit(answersFor(machine, faulty.config));
+    }
+    return { ...faulty, machine };
+  }
+
+  function finish(machine: MatchMachine<Profile>, config: MatchConfig<Profile>) {
+    while (!machine.finished) machine.submit(answersFor(machine, config));
+    return machine.toMatch();
+  }
+
+  const withoutAt = (match: Match) => ({
+    ...match,
+    events: match.events.map(({ at: _at, ...event }) => event),
+  });
+
+  const reference = play(faultyConfig(N, SEED).config, hit, overrides).toMatch();
+
+  it("o cenário consome o RNG e chega ao fim", () => {
+    const fallbacks = ofType(reference.events, "guess_made").filter((e) => e.meta?.fallback);
+    expect(fallbacks.filter((e) => e.turn === 1).map((e) => e.round)).toEqual([1, 2, 3]);
+    expect(ofType(reference.events, "match_finished")).toHaveLength(1);
+  });
+
+  it.each(
+    steps.flatMap((step) =>
+      (["throw", "invalid"] as const).map((fault) => ({ name: step.name, step, fault })),
+    ),
+  )("passo $name com falha $fault: volta ao estado anterior e retoma igual", ({ step, fault }) => {
+    // Quantas leituras do relógio o passo faz numa partida sem falha.
+    const probe = reach(step);
+    const before = probe.control.reads;
+    probe.machine.submit(answersFor(probe.machine, probe.config));
+    const readsInStep = probe.control.reads - before;
+    expect(readsInStep).toBeGreaterThan(0);
+
+    for (let k = 1; k <= readsInStep; k += 1) {
+      const { machine, config, failAt } = reach(step);
+      const answers = answersFor(machine, config);
+      const events = machine.events;
+      const pending = machine.pending();
+      const match = machine.toMatch();
+
+      failAt(k, fault);
+      let caught: unknown;
+      try {
+        machine.submit(answers);
+      } catch (error) {
+        caught = error;
+      }
+      if (fault === "throw") expect(caught).toBe(clockError);
+      else expect(caught).toBeInstanceOf(RangeError);
+
+      expect(machine.events).toEqual(events);
+      expect(machine.pending()).toEqual(pending);
+      expect(machine.toMatch()).toEqual(match);
+      expect(machine.finished).toBe(false);
+
+      machine.submit(answers);
+      const resumed = finish(machine, config);
+      expect(withoutAt(resumed)).toEqual(withoutAt(reference));
+      // Os `at` continuam crescentes: só pulam as leituras perdidas na tentativa que falhou.
+      const times = resumed.events.map((e) => Date.parse(e.at));
+      expect(times.every((t, i) => i === 0 || t > (times[i - 1] ?? t))).toBe(true);
+    }
   });
 });

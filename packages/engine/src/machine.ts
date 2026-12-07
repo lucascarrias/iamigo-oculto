@@ -153,8 +153,16 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   const readClock = (): string => clock().toISOString();
 
   const createdAt = readClock();
-  const rng = createRng(seed);
+  let rng = createRng(seed);
   const draw = drawCycle(seating, rng);
+  // Tamanho de cada lista passada a `rng.pick`, em ordem. Com a semente, o sorteio e esta lista
+  // dá para reconstruir o estado do RNG quando um `submit` falha no meio (ver `checkpoint`).
+  const picks: number[] = [];
+  const pick = <T>(items: readonly T[]): T => {
+    const item = rng.pick(items);
+    picks.push(items.length);
+    return item;
+  };
 
   const events: MatchEvent[] = [];
   const gifts: Record<ParticipantId, Gift> = {};
@@ -340,7 +348,7 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
     for (const { request: req, value, meta } of accepted) {
       const guess = value as GuessValue;
       const valid = isValidGuess(candidates, guess.target);
-      const target = valid ? guess.target : rng.pick(candidates);
+      const target = valid ? guess.target : pick(candidates);
       const eventMeta = valid ? meta : fallbackMeta(req.participant, meta);
       state.guesses.push({ round, by: req.participant, target });
       if (target === state.target) hits += 1;
@@ -397,6 +405,48 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
     emit({ type: "match_finished", scores: scoresFromEvents(seating, events) });
   };
 
+  // Guarda o estado mutável antes de aplicar um lote e devolve a função que o restaura. Assim um
+  // erro no meio do `submit` (por exemplo, o relógio falhando em `emit`) não deixa a partida pela
+  // metade: as funções apply* só acrescentam a listas ou trocam referências, então basta guardar
+  // tamanhos e referências.
+  const checkpoint = (): (() => void) => {
+    const saved = {
+      events: events.length,
+      gifts: { ...gifts },
+      revealedTargets: revealedTargets.length,
+      turn,
+      hints: turn?.hints.length ?? 0,
+      guesses: turn?.guesses.length ?? 0,
+      roundHits: turn?.roundHits.length ?? 0,
+      phase,
+      requests,
+      requestCounter,
+      picks: picks.length,
+    };
+    return () => {
+      events.length = saved.events;
+      for (const id of Object.keys(gifts)) delete gifts[id];
+      Object.assign(gifts, saved.gifts);
+      revealedTargets.length = saved.revealedTargets;
+      turn = saved.turn;
+      if (turn) {
+        turn.hints.length = saved.hints;
+        turn.guesses.length = saved.guesses;
+        turn.roundHits.length = saved.roundHits;
+      }
+      phase = saved.phase;
+      requests = saved.requests;
+      requestCounter = saved.requestCounter;
+      if (picks.length !== saved.picks) {
+        // O RNG não volta atrás: refaz o mesmo consumo desde a semente (`pick` usa `int`).
+        picks.length = saved.picks;
+        rng = createRng(seed);
+        drawCycle(seating, rng);
+        for (const size of picks) rng.int(size);
+      }
+    };
+  };
+
   emit({ type: "match_started", participants: [...seating], firstPresenter: draw.firstPresenter });
   emit({ type: "draw_completed", cycle: [...draw.cycle] });
   {
@@ -411,15 +461,19 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
       if (phase === "finished") throw new MachineStateError("A partida já terminou");
       // Valida o lote inteiro antes de emitir qualquer evento.
       const accepted = validateBatch(answers);
-      switch (phase) {
-        case "chooseGift":
-          return applyGifts(accepted);
-        case "giveHint":
-          return applyHint(accepted);
-        case "guess":
-          return applyGuesses(accepted);
-        case "thank":
-          return applyThanks(accepted);
+      const apply = {
+        chooseGift: applyGifts,
+        giveHint: applyHint,
+        guess: applyGuesses,
+        thank: applyThanks,
+      }[phase];
+      // Tudo ou nada: se algo falhar ao aplicar o lote, a partida volta a como estava.
+      const rollback = checkpoint();
+      try {
+        apply(accepted);
+      } catch (error) {
+        rollback();
+        throw error;
       }
     },
     get events() {
