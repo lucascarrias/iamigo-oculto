@@ -138,6 +138,17 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   const byId = new Map(participants.map((participant) => [participant.id, participant]));
   // Capturados na criação: mudar o `config` depois não altera a partida.
   const { id: matchId, seed } = config;
+  // Cópia dos perfis feita já na criação: se não for clonável, falha antes de qualquer evento.
+  const profiled = participants.map((participant, index) => {
+    try {
+      return {
+        id: participant.id,
+        profile: structuredClone(config.participants[index]?.profile) as P,
+      };
+    } catch {
+      throw new MachineStateError(`O perfil do participante ${participant.id} não é clonável`);
+    }
+  });
   const clock = config.clock;
   const readClock = (): string => clock().toISOString();
 
@@ -154,7 +165,7 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   let requestCounter = 0;
 
   const source = (): ViewSource<P> => ({
-    participants: config.participants.map((entry) => ({ id: entry.id, profile: entry.profile })),
+    participants: profiled,
     cycle: draw.cycle,
     gifts,
     revealedTargets,

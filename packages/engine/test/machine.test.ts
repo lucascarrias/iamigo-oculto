@@ -629,6 +629,41 @@ describe("erros de estado", () => {
     expect(parseMatch(match)).toEqual(match);
   });
 
+  it("não lê os participantes do config depois da criação", () => {
+    const play = (mutate: boolean) => {
+      const config = makeConfig(3, "semente-perfis");
+      const seating = config.participants.map((p) => p.id);
+      const machine = createMatchMachine(config);
+      if (mutate) {
+        config.participants.forEach((p) => {
+          p.id = "x";
+          p.profile.secret = "alterado";
+        });
+        (config.participants as unknown[]).length = 0;
+      }
+      while (!machine.finished)
+        machine.submit(machine.pending().map((req) => answer(machine, seating, req, allHit)));
+      return machine;
+    };
+    const mutated = play(true);
+    const plain = play(false);
+    expect(mutated.events).toEqual(plain.events);
+    const match = mutated.toMatch();
+    expect(parseMatch(match)).toEqual(match);
+    expect(match).toEqual(plain.toMatch());
+  });
+
+  it("falha na criação se o perfil não for clonável", () => {
+    const config = makeConfig(3);
+    const bad = {
+      ...config,
+      participants: config.participants.map((p, i) =>
+        i === 1 ? { ...p, profile: { secret: () => 1 } as unknown as Profile } : p,
+      ),
+    };
+    expectError(() => createMatchMachine(bad), MachineStateError, /perfil do participante p1/);
+  });
+
   it("permite toMatch durante a partida", () => {
     const machine = createMatchMachine(makeConfig(3));
     const match = machine.toMatch();

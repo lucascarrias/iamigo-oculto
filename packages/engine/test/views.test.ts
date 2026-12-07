@@ -176,11 +176,11 @@ describe("PlayerView", () => {
       expect(guessView(src, "b").round).toBe(n);
       expect(guessView(src, "b").previousRoundHits).toEqual(n === 1 ? null : { hits: 2, total: 4 });
     }
-    expectError(() => hintView(src, "a"), ViewError, /./);
+    expectError(() => hintView(src, "a"), ViewError, /rodada inválida/);
     turn.hints = ["1", "2", "3", "4"];
-    expectError(() => guessView(src, "b"), ViewError, /./);
+    expectError(() => guessView(src, "b"), ViewError, /rodada inválida/);
     turn.hints = [];
-    expectError(() => guessView(src, "b"), ViewError, /./);
+    expectError(() => guessView(src, "b"), ViewError, /rodada inválida/);
   });
   it("gera dados independentes da fonte e clonáveis", () => {
     const src = source();
