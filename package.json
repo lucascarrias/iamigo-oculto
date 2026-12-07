@@ -10,6 +10,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
+    "dossiers:check": "node packages/dossiers/src/check.ts",
     "prepare": "lefthook install"
   },
   "devDependencies": {

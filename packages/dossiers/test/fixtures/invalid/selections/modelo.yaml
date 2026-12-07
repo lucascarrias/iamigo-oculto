@@ -1,0 +1,5 @@
+id: modelo
+name: Modelo
+participants:
+  - { id: um, dossier: delta, model: alfa-1, provider: provedor }
+  - { id: dois, dossier: delta, model: alfa-9, provider: provedor }

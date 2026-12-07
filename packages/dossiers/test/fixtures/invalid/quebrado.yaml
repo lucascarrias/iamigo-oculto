@@ -1,0 +1,3 @@
+# YAML com chave repetida: o parser recusa.
+id: quebrado
+id: quebrado
