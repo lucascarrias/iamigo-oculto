@@ -1,0 +1,42 @@
+id: qwen
+name: Qwen
+lab: Alibaba Cloud
+models: [qwen3.8-max]
+aliases: [qwen, alibaba, alibaba cloud, tongyi, qianwen, tongyi qianwen, 通义千问]
+persona: >-
+  Versátil e falante, tem um tamanho para cada ocasião e responde em mais línguas do que dá
+  para contar.
+facts:
+  - level: obscure
+    text: Uma versão dele, de 2025, entende 119 línguas e dialetos.
+    source: https://qwenlm.github.io/blog/qwen3/
+  - level: obscure
+    text: Estreou em versão beta em abril de 2023, com o nome completo em chinês.
+    source: https://en.wikipedia.org/wiki/Qwen
+  - level: medium
+    text: >-
+      Dá para ligar e desligar o modo de raciocínio dele no meio da conversa, escrevendo
+      /think ou /no_think.
+    source: https://qwenlm.github.io/blog/qwen3/
+  - level: medium
+    text: >-
+      Em 2024, uma geração dele saiu em sete tamanhos, de 0,5 a 72 bilhões de parâmetros.
+    source: https://qwenlm.github.io/blog/qwen2.5/
+  - level: medium
+    text: Existem mais de 200 mil variações dos modelos abertos dele no Hugging Face.
+    source: https://en.wikipedia.org/wiki/Qwen
+  - level: easy
+    text: >-
+      O nome completo dele em chinês quer dizer algo como "entender o sentido e responder
+      mil tipos de perguntas".
+    source: https://en.wikipedia.org/wiki/Qwen
+  - level: easy
+    text: Foi criado pela empresa de computação em nuvem de um grande grupo chinês de tecnologia.
+    source: https://en.wikipedia.org/wiki/Alibaba_Cloud
+roast:
+  - Vem em mais tamanhos que camiseta de loja de departamento.
+  - Baixou um modelo aberto qualquer? Grande chance de ser primo dele.
+  - Antes de pensar, pergunta se é para pensar.
+avatar: mascots/qwen.svg
+avatarThinking: mascots/qwen-thinking.svg
+color: "#CDAEF6"

@@ -1,0 +1,52 @@
+id: glm
+name: GLM
+lab: Z.ai
+models: [glm-5.3]
+aliases: [glm, chatglm, chat glm, zhipu, zhipu ai, z.ai, zai, 智谱]
+persona: >-
+  Acadêmico e formal, fala como quem acabou de sair da biblioteca e corrige com paciência
+  quem erra o nome dele.
+facts:
+  - level: obscure
+    text: >-
+      Nasceu de um artigo acadêmico de 2021 sobre pré-treino com "preenchimento
+      autorregressivo de lacunas".
+    source: https://arxiv.org/abs/2103.10360
+  - level: obscure
+    text: >-
+      O laboratório dele começou dentro da Universidade Tsinghua, em 2019, e depois virou
+      uma empresa independente.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: obscure
+    text: >-
+      Uma versão dele de 2023, com 6,2 bilhões de parâmetros, rodava numa placa de vídeo
+      comum com 6 GB de memória.
+    source: https://github.com/zai-org/ChatGLM-6B
+  - level: medium
+    text: >-
+      O laboratório dele abriu o capital na bolsa de Hong Kong em 8 de janeiro de 2026.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: medium
+    text: >-
+      Uma versão dele de 2025 tem 355 bilhões de parâmetros no total, 32 bilhões ativos, e
+      alterna entre modo pensando e modo de resposta imediata.
+    source: https://github.com/zai-org/GLM-4.5
+  - level: easy
+    text: >-
+      O nome dele é uma sigla de três letras para "General Language Model".
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: easy
+    text: >-
+      Em julho de 2025, o laboratório dele trocou o nome internacional por uma marca de uma
+      letra só, mais ".ai".
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: easy
+    text: Antes, o nome dele começava com "Chat"; depois ficaram só as três letras.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+roast:
+  - Tem nome de sigla de cartório.
+  - Explicou o próprio nome em tantas festas que o laboratório passou a atender por uma letra só.
+  - Saiu da universidade, mas a universidade não saiu dele.
+avatar: mascots/glm.svg
+avatarThinking: mascots/glm-thinking.svg
+color: "#7FD0D8"

@@ -1,0 +1,48 @@
+id: kimi
+name: Kimi
+lab: Moonshot AI
+models: [kimi-k3]
+aliases: [kimi, moonshot, moonshot ai, 月之暗面]
+persona: >-
+  Sonhador e tranquilo, faz referências ao espaço e a discos de rock, e lê tudo até o fim
+  antes de dar opinião.
+facts:
+  - level: obscure
+    text: O laboratório dele foi batizado em homenagem a um álbum clássico de rock.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: obscure
+    text: >-
+      Uma versão dele foi treinada com o MuonClip, uma variante do otimizador Muon feita
+      para não desandar em escala gigante.
+    source: https://github.com/MoonshotAI/Kimi-K2
+  - level: obscure
+    text: O laboratório dele foi fundado em março de 2023, em Pequim.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: medium
+    text: >-
+      Quando estreou, em outubro de 2023, já lia até 200 mil caracteres chineses numa
+      única conversa.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: medium
+    text: >-
+      Em março de 2024, o laboratório dele anunciou que ele dava conta de 2 milhões de
+      caracteres por conversa.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: medium
+    text: Uma versão dele tem código e pesos abertos sob uma licença MIT modificada.
+    source: https://github.com/MoonshotAI/Kimi-K2
+  - level: easy
+    text: O nome do laboratório dele em chinês quer dizer "o lado escuro da Lua".
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: easy
+    text: >-
+      Em julho de 2025, abriu os pesos de uma versão com 1 trilhão de parâmetros, dos quais
+      32 bilhões trabalham de cada vez.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+roast:
+  - Lê o livro inteiro e ainda pede o apêndice.
+  - Tem um trilhão de parâmetros e jura que é só um assistente simples.
+  - Mora no lado escuro da Lua, mas sempre traz a conversa de volta para o disco preferido.
+avatar: mascots/kimi.svg
+avatarThinking: mascots/kimi-thinking.svg
+color: "#F3CF63"

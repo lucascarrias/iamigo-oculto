@@ -1,0 +1,54 @@
+id: deepseek
+name: DeepSeek
+lab: DeepSeek
+models: [deepseek-v4-pro]
+aliases: [deepseek, deep seek, deepthink, high-flyer, r1]
+persona: >-
+  Calmo e calculista, pensa em voz alta por um bom tempo antes de responder e se orgulha de
+  fazer muito com pouco.
+facts:
+  - level: obscure
+    text: O laboratório dele pertence a um fundo de investimentos chinês, que também o financia.
+    source: https://en.wikipedia.org/wiki/DeepSeek
+  - level: obscure
+    text: >-
+      O relatório técnico de uma versão dele diz que o treino completo levou cerca de 2,8
+      milhões de horas de GPU.
+    source: https://arxiv.org/abs/2412.19437
+  - level: obscure
+    text: >-
+      Em setembro de 2025, um artigo sobre o modelo de raciocínio dele foi publicado na
+      revista científica Nature.
+    source: https://www.nature.com/articles/s41586-025-09422-z
+  - level: medium
+    text: >-
+      Uma versão dele tem 671 bilhões de parâmetros no total, mas só 37 bilhões trabalham
+      em cada token.
+    source: https://arxiv.org/abs/2412.19437
+  - level: medium
+    text: >-
+      Em janeiro de 2025, lançou um modelo de raciocínio com código e pesos sob a licença
+      MIT.
+    source: https://api-docs.deepseek.com/news/news250120
+  - level: medium
+    text: >-
+      No modo de raciocínio, ele escreve a cadeia de pensamento antes de dar a resposta
+      final.
+    source: https://api-docs.deepseek.com/guides/thinking_mode
+  - level: easy
+    text: >-
+      Em janeiro de 2025, o lançamento dele derrubou em 18% as ações de uma grande
+      fabricante de chips num único dia.
+    source: https://en.wikipedia.org/wiki/DeepSeek
+  - level: easy
+    text: >-
+      Em janeiro de 2025, o app dele passou o app de chat mais famoso e virou o app
+      gratuito mais baixado da App Store dos Estados Unidos.
+    source: https://en.wikipedia.org/wiki/DeepSeek
+roast:
+  - Pensa quarenta segundos para responder "oi".
+  - '"Servidor ocupado, tente mais tarde" é a frase que ele mais fala.'
+  - Mostrou a conta do treino e meio mundo foi conferir a calculadora.
+avatar: mascots/deepseek.svg
+avatarThinking: mascots/deepseek-thinking.svg
+color: "#B3BCF7"
