@@ -85,13 +85,16 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 |--------------------|------------|------------------------------------------------------------------------------------------|
 | Escolher presente  | qualquer   | seu alvo, dossiê do alvo, lista de participantes                                         |
 | Dar dica           | apresentador | seu alvo, dossiê do alvo, dicas já dadas no turno, rodada atual, acertos da rodada anterior |
-| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, dossiês dos candidatos, **o próprio alvo**  |
+| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, dossiês dos candidatos, **o próprio alvo**, dossiê do apresentador, o próprio dossiê |
 | Agradecer          | alvo       | quem o tirou, o presente, dossiê do apresentador                                         |
 
 A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nunca lê; cada view
 contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
 O palpiteiro também recebe quem apresenta o turno, o número de acertos anunciado após a
 rodada anterior e seus próprios palpites anteriores no mesmo turno.
+Toda view traz também o dossiê do próprio jogador.
+Os "acertos da rodada anterior" valem por turno: recomeçam a cada turno, então a primeira
+dica de um turno e os palpites da rodada 1 não os recebem (a engine envia `null`, não 0).
 O palpiteiro não recebe palpites de outros jogadores, placares nem pares revelados além do
 que os candidatos implicam.
 
@@ -235,6 +238,18 @@ candidato sorteado com a semente da partida, e o evento recebe `meta.fallback = 
 os demais campos de `meta` do jogador. Texto inválido (vazio, sem o prefixo exigido, acima do
 limite ou da rodada errada) que chegar à engine viola o contrato do Player e gera erro. A
 verificação de vazamento de apelidos fica em `players`, pois depende do dossiê.
+
+Regras exatas que a engine aplica às respostas:
+- **Limite da dica:** os 200 caracteres contam pontos de código Unicode, não unidades UTF-16.
+  O `players` deve contar do mesmo jeito.
+- **Prefixo e texto:** o prefixo "O meu amigo oculto" é verificado no texto bruto (um espaço
+  no início é rejeitado). Os textos são guardados como foram enviados, sem `trim`.
+- **Formato exato:** o `value` deve ter exatamente o formato da ação, e a resposta deve ser
+  `{ requestId, value, meta? }`. Chave a mais no `value`, na resposta ou no `meta` viola o
+  contrato do Player e gera erro.
+- **Alvo do palpite:** se `target` é um texto que não é candidato (inclusive um id que não é
+  de nenhum participante), vale o palpite de emergência acima, com `meta.fallback = true`. Um
+  `target` que não é texto viola o contrato do Player e gera erro.
 
 ## 9. Dossiês e conteúdo
 
