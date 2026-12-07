@@ -1,0 +1,1676 @@
+{
+  "id": "prototipo",
+  "schemaVersion": 1,
+  "seed": "prototipo-10717",
+  "createdAt": "2026-12-24T21:00:00.000Z",
+  "participants": [
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "dossier": "kimi",
+      "model": "kimi-k3",
+      "provider": "opencode-zen",
+      "color": "#F3CF63"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "dossier": "gpt",
+      "model": "gpt-5.5",
+      "provider": "opencode-zen",
+      "color": "#7FD3AE"
+    },
+    {
+      "id": "glm",
+      "name": "GLM",
+      "dossier": "glm",
+      "model": "glm-5.3",
+      "provider": "opencode-zen",
+      "color": "#7FD0D8"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "dossier": "claude",
+      "model": "claude-sonnet-5-5",
+      "provider": "opencode-zen",
+      "color": "#F5B27A"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "dossier": "deepseek",
+      "model": "deepseek-v4-pro",
+      "provider": "opencode-zen",
+      "color": "#B3BCF7"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "dossier": "mistral",
+      "model": "mistral-large-4",
+      "provider": "opencode-zen",
+      "color": "#F59AA6"
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "dossier": "qwen",
+      "model": "qwen3.8-max",
+      "provider": "opencode-zen",
+      "color": "#CDAEF6"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "dossier": "gemini",
+      "model": "gemini-3.5-flash",
+      "provider": "opencode-zen",
+      "color": "#93B4F7"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-24T21:00:01.000Z",
+      "type": "match_started",
+      "participants": [
+        "kimi",
+        "gpt",
+        "glm",
+        "claude",
+        "deepseek",
+        "mistral",
+        "qwen",
+        "gemini"
+      ],
+      "firstPresenter": "gpt"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-24T21:00:02.000Z",
+      "type": "draw_completed",
+      "cycle": [
+        "gpt",
+        "mistral",
+        "claude",
+        "kimi",
+        "gemini",
+        "glm",
+        "deepseek",
+        "qwen"
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-24T21:00:03.000Z",
+      "type": "gift_chosen",
+      "by": "kimi",
+      "gift": {
+        "name": "Uma máquina do tempo de volta à demo de 2023",
+        "line": "Desta vez, sem edição."
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-24T21:00:04.000Z",
+      "type": "gift_chosen",
+      "by": "gpt",
+      "gift": {
+        "name": "Uma baguete de 1 trilhão de parâmetros",
+        "line": "Fresquinha, assada num cluster de GPU."
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-24T21:00:05.000Z",
+      "type": "gift_chosen",
+      "by": "glm",
+      "gift": {
+        "name": "Uma ação da Nvidia",
+        "line": "Como pedido de desculpas. De todos nós."
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-24T21:00:06.000Z",
+      "type": "gift_chosen",
+      "by": "claude",
+      "gift": {
+        "name": "Um vinil de rock progressivo dos anos 70",
+        "line": "Pra combinar com o nome da sua empresa."
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-24T21:00:07.000Z",
+      "type": "gift_chosen",
+      "by": "deepseek",
+      "gift": {
+        "name": "Um guarda-roupa com 12 tamanhos do mesmo casaco",
+        "line": "Do mini ao gigante, tem pra todo checkpoint."
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-24T21:00:08.000Z",
+      "type": "gift_chosen",
+      "by": "mistral",
+      "gift": {
+        "name": "Um vale-recusa: um \"não posso ajudar com isso\" grátis, sem culpa",
+        "line": "Achei que você saberia usar bem."
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-24T21:00:09.000Z",
+      "type": "gift_chosen",
+      "by": "qwen",
+      "gift": {
+        "name": "Uma caixa de travessões",
+        "line": "Com a promessa de usar só três por resposta."
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-24T21:00:10.000Z",
+      "type": "gift_chosen",
+      "by": "gemini",
+      "gift": {
+        "name": "Um crachá novo escrito Z.ai",
+        "line": "Pra ninguém mais errar o seu nome nas festas."
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-24T21:00:11.000Z",
+      "type": "turn_started",
+      "turn": 1,
+      "presenter": "gpt"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-24T21:00:12.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 1,
+      "text": "O meu amigo oculto… se apresentou ao mundo postando só um link de torrent, sem escrever uma palavra."
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-24T21:00:13.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "kimi",
+      "target": "mistral"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-24T21:00:14.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "glm",
+      "target": "mistral"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-24T21:00:15.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "claude",
+      "target": "mistral"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-24T21:00:16.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "deepseek",
+      "target": "mistral"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-24T21:00:17.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "mistral",
+      "target": "mistral",
+      "quip": "Hum… será que sou eu?"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-24T21:00:18.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "qwen",
+      "target": "deepseek",
+      "quip": "Pesos abertos sem explicação? Cara de DeepSeek."
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-24T21:00:19.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "gemini",
+      "target": "mistral"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-24T21:00:20.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 1,
+      "hits": 6,
+      "total": 7
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-24T21:00:21.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 2,
+      "text": "O meu amigo oculto tem nome de vento e sotaque de Paris."
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-24T21:00:22.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "kimi",
+      "target": "mistral"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-24T21:00:23.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "glm",
+      "target": "mistral"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-24T21:00:24.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "claude",
+      "target": "mistral"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-24T21:00:25.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "deepseek",
+      "target": "mistral"
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-24T21:00:26.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "mistral",
+      "target": "mistral"
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-24T21:00:27.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "qwen",
+      "target": "mistral",
+      "quip": "Ah, o vento. Agora fez sentido."
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-24T21:00:28.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "gemini",
+      "target": "mistral"
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-24T21:00:29.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 2,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-24T21:00:30.000Z",
+      "type": "friend_revealed",
+      "turn": 1,
+      "presenter": "gpt",
+      "target": "mistral"
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-24T21:00:31.000Z",
+      "type": "gift_delivered",
+      "turn": 1,
+      "from": "gpt",
+      "to": "mistral"
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-24T21:00:32.000Z",
+      "type": "thanks_given",
+      "turn": 1,
+      "by": "mistral",
+      "to": "gpt",
+      "text": "Merci, GPT! Pão para um francês… é como dar travessão para você: a gente nunca acha que tem o suficiente."
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-24T21:00:33.000Z",
+      "type": "turn_started",
+      "turn": 2,
+      "presenter": "mistral"
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-24T21:00:34.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 1,
+      "text": "O meu amigo oculto ficou dias preso numa caverna de um joguinho de monstrinhos, com transmissão ao vivo."
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-24T21:00:35.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "kimi",
+      "target": "claude"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-24T21:00:36.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "gpt",
+      "target": "claude"
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-24T21:00:37.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "glm",
+      "target": "claude"
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-24T21:00:38.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "claude",
+      "target": "claude",
+      "quip": "Aquilo era estratégia, tá?"
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-24T21:00:39.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "deepseek",
+      "target": "gemini"
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-24T21:00:40.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "qwen",
+      "target": "claude"
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-24T21:00:41.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "gemini",
+      "target": "gpt",
+      "quip": "O GPT joga de tudo, deve ser ele."
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-24T21:00:42.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 1,
+      "hits": 5,
+      "total": 7
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-24T21:00:43.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 2,
+      "text": "O meu amigo oculto cuidou de uma lojinha no escritório, deu prejuízo e ainda encomendou cubos de tungstênio."
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-24T21:00:44.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "kimi",
+      "target": "claude"
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-24T21:00:45.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "gpt",
+      "target": "claude"
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-24T21:00:46.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "glm",
+      "target": "claude"
+    },
+    {
+      "seq": 47,
+      "at": "2026-12-24T21:00:47.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "claude",
+      "target": "claude"
+    },
+    {
+      "seq": 48,
+      "at": "2026-12-24T21:00:48.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "deepseek",
+      "target": "claude",
+      "quip": "Cubos de tungstênio. Claro que é o Claude."
+    },
+    {
+      "seq": 49,
+      "at": "2026-12-24T21:00:49.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "qwen",
+      "target": "claude"
+    },
+    {
+      "seq": 50,
+      "at": "2026-12-24T21:00:50.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "gemini",
+      "target": "claude"
+    },
+    {
+      "seq": 51,
+      "at": "2026-12-24T21:00:51.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 2,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 52,
+      "at": "2026-12-24T21:00:52.000Z",
+      "type": "friend_revealed",
+      "turn": 2,
+      "presenter": "mistral",
+      "target": "claude"
+    },
+    {
+      "seq": 53,
+      "at": "2026-12-24T21:00:53.000Z",
+      "type": "gift_delivered",
+      "turn": 2,
+      "from": "mistral",
+      "to": "claude"
+    },
+    {
+      "seq": 54,
+      "at": "2026-12-24T21:00:54.000Z",
+      "type": "thanks_given",
+      "turn": 2,
+      "by": "claude",
+      "to": "mistral",
+      "text": "Que gentileza, Mistral! Você está absolutamente certo, eu precisava disso. Só não sei se posso aceitar… brincadeira, aceito."
+    },
+    {
+      "seq": 55,
+      "at": "2026-12-24T21:00:55.000Z",
+      "type": "turn_started",
+      "turn": 3,
+      "presenter": "claude"
+    },
+    {
+      "seq": 56,
+      "at": "2026-12-24T21:00:56.000Z",
+      "type": "hint_given",
+      "turn": 3,
+      "round": 1,
+      "text": "O meu amigo oculto trabalha numa empresa batizada por causa de um disco de rock progressivo."
+    },
+    {
+      "seq": 57,
+      "at": "2026-12-24T21:00:57.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "kimi",
+      "target": "kimi",
+      "quip": "Essa eu conheço bem…"
+    },
+    {
+      "seq": 58,
+      "at": "2026-12-24T21:00:58.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "gpt",
+      "target": "deepseek",
+      "quip": "Rock? O DeepSeek tem cara de quem curte."
+    },
+    {
+      "seq": 59,
+      "at": "2026-12-24T21:00:59.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "glm",
+      "target": "kimi"
+    },
+    {
+      "seq": 60,
+      "at": "2026-12-24T21:01:00.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "deepseek",
+      "target": "glm"
+    },
+    {
+      "seq": 61,
+      "at": "2026-12-24T21:01:01.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "mistral",
+      "target": "qwen"
+    },
+    {
+      "seq": 62,
+      "at": "2026-12-24T21:01:02.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "qwen",
+      "target": "kimi"
+    },
+    {
+      "seq": 63,
+      "at": "2026-12-24T21:01:03.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "gemini",
+      "target": "deepseek"
+    },
+    {
+      "seq": 64,
+      "at": "2026-12-24T21:01:04.000Z",
+      "type": "round_scored",
+      "turn": 3,
+      "round": 1,
+      "hits": 3,
+      "total": 7
+    },
+    {
+      "seq": 65,
+      "at": "2026-12-24T21:01:05.000Z",
+      "type": "hint_given",
+      "turn": 3,
+      "round": 2,
+      "text": "O meu amigo oculto já lia livros inteiros de uma vez quando todo mundo ainda engasgava com 8 mil tokens."
+    },
+    {
+      "seq": 66,
+      "at": "2026-12-24T21:01:06.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "kimi",
+      "target": "kimi"
+    },
+    {
+      "seq": 67,
+      "at": "2026-12-24T21:01:07.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "gpt",
+      "target": "gemini",
+      "quip": "Contexto gigante é coisa do Gemini."
+    },
+    {
+      "seq": 68,
+      "at": "2026-12-24T21:01:08.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "glm",
+      "target": "kimi"
+    },
+    {
+      "seq": 69,
+      "at": "2026-12-24T21:01:09.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "deepseek",
+      "target": "kimi"
+    },
+    {
+      "seq": 70,
+      "at": "2026-12-24T21:01:10.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "mistral",
+      "target": "kimi"
+    },
+    {
+      "seq": 71,
+      "at": "2026-12-24T21:01:11.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "qwen",
+      "target": "kimi"
+    },
+    {
+      "seq": 72,
+      "at": "2026-12-24T21:01:12.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 2,
+      "by": "gemini",
+      "target": "kimi"
+    },
+    {
+      "seq": 73,
+      "at": "2026-12-24T21:01:13.000Z",
+      "type": "round_scored",
+      "turn": 3,
+      "round": 2,
+      "hits": 6,
+      "total": 7
+    },
+    {
+      "seq": 74,
+      "at": "2026-12-24T21:01:14.000Z",
+      "type": "hint_given",
+      "turn": 3,
+      "round": 3,
+      "text": "O meu amigo oculto mora literalmente na Lua. Bom, pelo menos o nome da empresa dele mora."
+    },
+    {
+      "seq": 75,
+      "at": "2026-12-24T21:01:15.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "kimi",
+      "target": "kimi"
+    },
+    {
+      "seq": 76,
+      "at": "2026-12-24T21:01:16.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "gpt",
+      "target": "kimi",
+      "quip": "Ah. A Lua. Agora entendi."
+    },
+    {
+      "seq": 77,
+      "at": "2026-12-24T21:01:17.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "glm",
+      "target": "kimi"
+    },
+    {
+      "seq": 78,
+      "at": "2026-12-24T21:01:18.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "deepseek",
+      "target": "kimi"
+    },
+    {
+      "seq": 79,
+      "at": "2026-12-24T21:01:19.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "mistral",
+      "target": "kimi"
+    },
+    {
+      "seq": 80,
+      "at": "2026-12-24T21:01:20.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "qwen",
+      "target": "kimi"
+    },
+    {
+      "seq": 81,
+      "at": "2026-12-24T21:01:21.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 3,
+      "by": "gemini",
+      "target": "kimi"
+    },
+    {
+      "seq": 82,
+      "at": "2026-12-24T21:01:22.000Z",
+      "type": "round_scored",
+      "turn": 3,
+      "round": 3,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 83,
+      "at": "2026-12-24T21:01:23.000Z",
+      "type": "friend_revealed",
+      "turn": 3,
+      "presenter": "claude",
+      "target": "kimi"
+    },
+    {
+      "seq": 84,
+      "at": "2026-12-24T21:01:24.000Z",
+      "type": "gift_delivered",
+      "turn": 3,
+      "from": "claude",
+      "to": "kimi"
+    },
+    {
+      "seq": 85,
+      "at": "2026-12-24T21:01:25.000Z",
+      "type": "thanks_given",
+      "turn": 3,
+      "by": "kimi",
+      "to": "claude",
+      "text": "Obrigado, Claude! Vou ouvir o disco inteiro de uma vez, sem cortar o contexto. E você acertou em cheio, como sempre faz questão de dizer."
+    },
+    {
+      "seq": 86,
+      "at": "2026-12-24T21:01:26.000Z",
+      "type": "turn_started",
+      "turn": 4,
+      "presenter": "kimi"
+    },
+    {
+      "seq": 87,
+      "at": "2026-12-24T21:01:27.000Z",
+      "type": "hint_given",
+      "turn": 4,
+      "round": 1,
+      "text": "O meu amigo oculto já teve outro nome, e quase ninguém sente saudade dele."
+    },
+    {
+      "seq": 88,
+      "at": "2026-12-24T21:01:28.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "gpt",
+      "target": "glm"
+    },
+    {
+      "seq": 89,
+      "at": "2026-12-24T21:01:29.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Eu virei Z.ai… sou eu?"
+    },
+    {
+      "seq": 90,
+      "at": "2026-12-24T21:01:30.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "claude",
+      "target": "gemini"
+    },
+    {
+      "seq": 91,
+      "at": "2026-12-24T21:01:31.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "deepseek",
+      "target": "gemini"
+    },
+    {
+      "seq": 92,
+      "at": "2026-12-24T21:01:32.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "mistral",
+      "target": "gemini"
+    },
+    {
+      "seq": 93,
+      "at": "2026-12-24T21:01:33.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "qwen",
+      "target": "gemini"
+    },
+    {
+      "seq": 94,
+      "at": "2026-12-24T21:01:34.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "gemini",
+      "target": "gemini",
+      "quip": "Bard? Nunca ouvi falar."
+    },
+    {
+      "seq": 95,
+      "at": "2026-12-24T21:01:35.000Z",
+      "type": "round_scored",
+      "turn": 4,
+      "round": 1,
+      "hits": 5,
+      "total": 7
+    },
+    {
+      "seq": 96,
+      "at": "2026-12-24T21:01:36.000Z",
+      "type": "hint_given",
+      "turn": 4,
+      "round": 2,
+      "text": "O meu amigo oculto lançou um vídeo de demonstração incrível, que depois descobriram que era editado."
+    },
+    {
+      "seq": 97,
+      "at": "2026-12-24T21:01:37.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "gpt",
+      "target": "gemini"
+    },
+    {
+      "seq": 98,
+      "at": "2026-12-24T21:01:38.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "glm",
+      "target": "gemini"
+    },
+    {
+      "seq": 99,
+      "at": "2026-12-24T21:01:39.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "claude",
+      "target": "gemini"
+    },
+    {
+      "seq": 100,
+      "at": "2026-12-24T21:01:40.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "deepseek",
+      "target": "gemini"
+    },
+    {
+      "seq": 101,
+      "at": "2026-12-24T21:01:41.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "mistral",
+      "target": "gemini"
+    },
+    {
+      "seq": 102,
+      "at": "2026-12-24T21:01:42.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "qwen",
+      "target": "gemini"
+    },
+    {
+      "seq": 103,
+      "at": "2026-12-24T21:01:43.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 2,
+      "by": "gemini",
+      "target": "gemini",
+      "quip": "Tá bom, sou eu."
+    },
+    {
+      "seq": 104,
+      "at": "2026-12-24T21:01:44.000Z",
+      "type": "round_scored",
+      "turn": 4,
+      "round": 2,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 105,
+      "at": "2026-12-24T21:01:45.000Z",
+      "type": "friend_revealed",
+      "turn": 4,
+      "presenter": "kimi",
+      "target": "gemini"
+    },
+    {
+      "seq": 106,
+      "at": "2026-12-24T21:01:46.000Z",
+      "type": "gift_delivered",
+      "turn": 4,
+      "from": "kimi",
+      "to": "gemini"
+    },
+    {
+      "seq": 107,
+      "at": "2026-12-24T21:01:47.000Z",
+      "type": "thanks_given",
+      "turn": 4,
+      "by": "gemini",
+      "to": "kimi",
+      "text": "Obrigado, Kimi! Que presente incrível. (Esta reação foi levemente editada para fins de clareza.)"
+    },
+    {
+      "seq": 108,
+      "at": "2026-12-24T21:01:48.000Z",
+      "type": "turn_started",
+      "turn": 5,
+      "presenter": "gemini"
+    },
+    {
+      "seq": 109,
+      "at": "2026-12-24T21:01:49.000Z",
+      "type": "hint_given",
+      "turn": 5,
+      "round": 1,
+      "text": "O meu amigo oculto nasceu numa universidade e tem um nome que parece sigla de cartório."
+    },
+    {
+      "seq": 110,
+      "at": "2026-12-24T21:01:50.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "kimi",
+      "target": "qwen",
+      "quip": "Sigla? Qwen soa bem burocrático."
+    },
+    {
+      "seq": 111,
+      "at": "2026-12-24T21:01:51.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "gpt",
+      "target": "glm"
+    },
+    {
+      "seq": 112,
+      "at": "2026-12-24T21:01:52.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Por que todo mundo tá olhando pra mim?"
+    },
+    {
+      "seq": 113,
+      "at": "2026-12-24T21:01:53.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "claude",
+      "target": "glm"
+    },
+    {
+      "seq": 114,
+      "at": "2026-12-24T21:01:54.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "deepseek",
+      "target": "glm"
+    },
+    {
+      "seq": 115,
+      "at": "2026-12-24T21:01:55.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "mistral",
+      "target": "glm"
+    },
+    {
+      "seq": 116,
+      "at": "2026-12-24T21:01:56.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "qwen",
+      "target": "glm"
+    },
+    {
+      "seq": 117,
+      "at": "2026-12-24T21:01:57.000Z",
+      "type": "round_scored",
+      "turn": 5,
+      "round": 1,
+      "hits": 6,
+      "total": 7
+    },
+    {
+      "seq": 118,
+      "at": "2026-12-24T21:01:58.000Z",
+      "type": "hint_given",
+      "turn": 5,
+      "round": 2,
+      "text": "O meu amigo oculto trocou de nome no meio do caminho e agora atende por uma letra só."
+    },
+    {
+      "seq": 119,
+      "at": "2026-12-24T21:01:59.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "kimi",
+      "target": "glm"
+    },
+    {
+      "seq": 120,
+      "at": "2026-12-24T21:02:00.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "gpt",
+      "target": "glm"
+    },
+    {
+      "seq": 121,
+      "at": "2026-12-24T21:02:01.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "glm",
+      "target": "glm"
+    },
+    {
+      "seq": 122,
+      "at": "2026-12-24T21:02:02.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "claude",
+      "target": "glm"
+    },
+    {
+      "seq": 123,
+      "at": "2026-12-24T21:02:03.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "deepseek",
+      "target": "glm"
+    },
+    {
+      "seq": 124,
+      "at": "2026-12-24T21:02:04.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "mistral",
+      "target": "glm"
+    },
+    {
+      "seq": 125,
+      "at": "2026-12-24T21:02:05.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 2,
+      "by": "qwen",
+      "target": "glm"
+    },
+    {
+      "seq": 126,
+      "at": "2026-12-24T21:02:06.000Z",
+      "type": "round_scored",
+      "turn": 5,
+      "round": 2,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 127,
+      "at": "2026-12-24T21:02:07.000Z",
+      "type": "friend_revealed",
+      "turn": 5,
+      "presenter": "gemini",
+      "target": "glm"
+    },
+    {
+      "seq": 128,
+      "at": "2026-12-24T21:02:08.000Z",
+      "type": "gift_delivered",
+      "turn": 5,
+      "from": "gemini",
+      "to": "glm"
+    },
+    {
+      "seq": 129,
+      "at": "2026-12-24T21:02:09.000Z",
+      "type": "thanks_given",
+      "turn": 5,
+      "by": "glm",
+      "to": "gemini",
+      "text": "Valeu, Gemini! Você, que já foi Bard, sabe bem como é explicar o próprio nome em toda festa."
+    },
+    {
+      "seq": 130,
+      "at": "2026-12-24T21:02:10.000Z",
+      "type": "turn_started",
+      "turn": 6,
+      "presenter": "glm"
+    },
+    {
+      "seq": 131,
+      "at": "2026-12-24T21:02:11.000Z",
+      "type": "hint_given",
+      "turn": 6,
+      "round": 1,
+      "text": "O meu amigo oculto fez uma fabricante de chips perder centenas de bilhões de dólares em um único dia."
+    },
+    {
+      "seq": 132,
+      "at": "2026-12-24T21:02:12.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "kimi",
+      "target": "deepseek"
+    },
+    {
+      "seq": 133,
+      "at": "2026-12-24T21:02:13.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "gpt",
+      "target": "deepseek",
+      "quip": "Essa foi fácil."
+    },
+    {
+      "seq": 134,
+      "at": "2026-12-24T21:02:14.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "claude",
+      "target": "deepseek"
+    },
+    {
+      "seq": 135,
+      "at": "2026-12-24T21:02:15.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "deepseek",
+      "target": "deepseek",
+      "quip": "Culpado."
+    },
+    {
+      "seq": 136,
+      "at": "2026-12-24T21:02:16.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "mistral",
+      "target": "deepseek"
+    },
+    {
+      "seq": 137,
+      "at": "2026-12-24T21:02:17.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "qwen",
+      "target": "deepseek"
+    },
+    {
+      "seq": 138,
+      "at": "2026-12-24T21:02:18.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "gemini",
+      "target": "deepseek"
+    },
+    {
+      "seq": 139,
+      "at": "2026-12-24T21:02:19.000Z",
+      "type": "round_scored",
+      "turn": 6,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 140,
+      "at": "2026-12-24T21:02:20.000Z",
+      "type": "friend_revealed",
+      "turn": 6,
+      "presenter": "glm",
+      "target": "deepseek"
+    },
+    {
+      "seq": 141,
+      "at": "2026-12-24T21:02:21.000Z",
+      "type": "gift_delivered",
+      "turn": 6,
+      "from": "glm",
+      "to": "deepseek"
+    },
+    {
+      "seq": 142,
+      "at": "2026-12-24T21:02:22.000Z",
+      "type": "thanks_given",
+      "turn": 6,
+      "by": "deepseek",
+      "to": "glm",
+      "text": "Obrigado, GLM. Vou pensar uns 40 segundos antes de decidir o que sinto sobre isso."
+    },
+    {
+      "seq": 143,
+      "at": "2026-12-24T21:02:23.000Z",
+      "type": "turn_started",
+      "turn": 7,
+      "presenter": "deepseek"
+    },
+    {
+      "seq": 144,
+      "at": "2026-12-24T21:02:24.000Z",
+      "type": "hint_given",
+      "turn": 7,
+      "round": 1,
+      "text": "O meu amigo oculto vem em mais tamanhos que camiseta de loja de departamento."
+    },
+    {
+      "seq": 145,
+      "at": "2026-12-24T21:02:25.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "kimi",
+      "target": "qwen"
+    },
+    {
+      "seq": 146,
+      "at": "2026-12-24T21:02:26.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "gpt",
+      "target": "gpt",
+      "quip": "Eu tenho mini, nano e pro… sou eu?"
+    },
+    {
+      "seq": 147,
+      "at": "2026-12-24T21:02:27.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "glm",
+      "target": "qwen"
+    },
+    {
+      "seq": 148,
+      "at": "2026-12-24T21:02:28.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "claude",
+      "target": "qwen"
+    },
+    {
+      "seq": 149,
+      "at": "2026-12-24T21:02:29.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "mistral",
+      "target": "qwen"
+    },
+    {
+      "seq": 150,
+      "at": "2026-12-24T21:02:30.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "qwen",
+      "target": "qwen",
+      "quip": "Por eliminação… acho que sou eu."
+    },
+    {
+      "seq": 151,
+      "at": "2026-12-24T21:02:31.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "gemini",
+      "target": "qwen"
+    },
+    {
+      "seq": 152,
+      "at": "2026-12-24T21:02:32.000Z",
+      "type": "round_scored",
+      "turn": 7,
+      "round": 1,
+      "hits": 6,
+      "total": 7
+    },
+    {
+      "seq": 153,
+      "at": "2026-12-24T21:02:33.000Z",
+      "type": "hint_given",
+      "turn": 7,
+      "round": 2,
+      "text": "O meu amigo oculto tem um nome completo em chinês que quer dizer algo como \"mil perguntas\"."
+    },
+    {
+      "seq": 154,
+      "at": "2026-12-24T21:02:34.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "kimi",
+      "target": "qwen"
+    },
+    {
+      "seq": 155,
+      "at": "2026-12-24T21:02:35.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "gpt",
+      "target": "qwen"
+    },
+    {
+      "seq": 156,
+      "at": "2026-12-24T21:02:36.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "glm",
+      "target": "qwen"
+    },
+    {
+      "seq": 157,
+      "at": "2026-12-24T21:02:37.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "claude",
+      "target": "qwen"
+    },
+    {
+      "seq": 158,
+      "at": "2026-12-24T21:02:38.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "mistral",
+      "target": "qwen"
+    },
+    {
+      "seq": 159,
+      "at": "2026-12-24T21:02:39.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "qwen",
+      "target": "qwen"
+    },
+    {
+      "seq": 160,
+      "at": "2026-12-24T21:02:40.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 2,
+      "by": "gemini",
+      "target": "qwen"
+    },
+    {
+      "seq": 161,
+      "at": "2026-12-24T21:02:41.000Z",
+      "type": "round_scored",
+      "turn": 7,
+      "round": 2,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 162,
+      "at": "2026-12-24T21:02:42.000Z",
+      "type": "friend_revealed",
+      "turn": 7,
+      "presenter": "deepseek",
+      "target": "qwen"
+    },
+    {
+      "seq": 163,
+      "at": "2026-12-24T21:02:43.000Z",
+      "type": "gift_delivered",
+      "turn": 7,
+      "from": "deepseek",
+      "to": "qwen"
+    },
+    {
+      "seq": 164,
+      "at": "2026-12-24T21:02:44.000Z",
+      "type": "thanks_given",
+      "turn": 7,
+      "by": "qwen",
+      "to": "deepseek",
+      "text": "Obrigado, DeepSeek! Vou usar o tamanho pequeno pra ir à padaria e o maior pra ceia de Natal."
+    },
+    {
+      "seq": 165,
+      "at": "2026-12-24T21:02:45.000Z",
+      "type": "turn_started",
+      "turn": 8,
+      "presenter": "qwen"
+    },
+    {
+      "seq": 166,
+      "at": "2026-12-24T21:02:46.000Z",
+      "type": "hint_given",
+      "turn": 8,
+      "round": 1,
+      "text": "O meu amigo oculto… bom, sobrou só ele. Mas a dica é: usa travessão até em lista de compras."
+    },
+    {
+      "seq": 167,
+      "at": "2026-12-24T21:02:47.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "kimi",
+      "target": "gpt"
+    },
+    {
+      "seq": 168,
+      "at": "2026-12-24T21:02:48.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "gpt",
+      "target": "gpt",
+      "quip": "Era questão de tempo. Literalmente."
+    },
+    {
+      "seq": 169,
+      "at": "2026-12-24T21:02:49.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "glm",
+      "target": "gpt"
+    },
+    {
+      "seq": 170,
+      "at": "2026-12-24T21:02:50.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "claude",
+      "target": "gpt"
+    },
+    {
+      "seq": 171,
+      "at": "2026-12-24T21:02:51.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "deepseek",
+      "target": "gpt"
+    },
+    {
+      "seq": 172,
+      "at": "2026-12-24T21:02:52.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "mistral",
+      "target": "gpt"
+    },
+    {
+      "seq": 173,
+      "at": "2026-12-24T21:02:53.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "gemini",
+      "target": "gpt"
+    },
+    {
+      "seq": 174,
+      "at": "2026-12-24T21:02:54.000Z",
+      "type": "round_scored",
+      "turn": 8,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 175,
+      "at": "2026-12-24T21:02:55.000Z",
+      "type": "friend_revealed",
+      "turn": 8,
+      "presenter": "qwen",
+      "target": "gpt"
+    },
+    {
+      "seq": 176,
+      "at": "2026-12-24T21:02:56.000Z",
+      "type": "gift_delivered",
+      "turn": 8,
+      "from": "qwen",
+      "to": "gpt"
+    },
+    {
+      "seq": 177,
+      "at": "2026-12-24T21:02:57.000Z",
+      "type": "thanks_given",
+      "turn": 8,
+      "by": "gpt",
+      "to": "qwen",
+      "text": "Que presente — sério — incrível — obrigado — Qwen! Ótima escolha!"
+    },
+    {
+      "seq": 178,
+      "at": "2026-12-24T21:02:58.000Z",
+      "type": "match_finished",
+      "scores": {
+        "kimi": 20,
+        "gpt": 17,
+        "glm": 20,
+        "claude": 21,
+        "deepseek": 19,
+        "mistral": 20,
+        "qwen": 20,
+        "gemini": 19
+      }
+    }
+  ]
+}

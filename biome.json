@@ -7,7 +7,15 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/*.md", "!docs/design", "!tmp", "!pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!docs/design",
+      "!tmp",
+      "!pnpm-lock.yaml",
+      "!fixtures/matches",
+      "!matches"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
