@@ -66,7 +66,7 @@ Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são m
 ```text
 packages/dossiers/
   <id>.yaml          # um dossiê por modelo
-  mascots/<id>.svg   # avatar; opcionalmente <id>-pensando.svg
+  mascots/<id>.svg   # avatar; opcionalmente <id>-thinking.svg
   selections/*.yaml  # seleções de participantes (SPEC §10)
 ```
 
@@ -118,7 +118,7 @@ roast:
   - Pede desculpas antes de errar, para adiantar o serviço.
   - Responde em dez tópicos quando bastava um "sim".
 avatar: mascots/exemplo.svg
-avatarThinking: mascots/exemplo-pensando.svg
+avatarThinking: mascots/exemplo-thinking.svg
 color: "#7A5CFA"
 ```
 

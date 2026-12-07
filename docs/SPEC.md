@@ -354,7 +354,7 @@ facts:
 roast:
   - Lê tudo e não esquece nada.
 avatar: mascots/kimi.svg               # caminho relativo à pasta dos dossiês
-avatarThinking: mascots/kimi-pensando.svg  # opcional, expressão "pensando"
+avatarThinking: mascots/kimi-thinking.svg  # opcional, expressão "pensando"
 color: "#F3CF63"                       # cor do mascote, #RRGGBB
 ```
 
