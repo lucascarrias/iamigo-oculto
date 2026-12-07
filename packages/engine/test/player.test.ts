@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createRng,
   drawCycle,
+  type EventMeta,
   type GuessValue,
   type Match,
   type MatchConfig,
@@ -196,6 +197,59 @@ function createGate() {
   };
 }
 
+type Action = "chooseGift" | "giveHint" | "guess" | "thank";
+const ACTION_ATTEMPTS = { chooseGift: 1, giveHint: 2, guess: 3, thank: 4 } as const;
+
+// Meta distinto por jogador e por ação, como viria de um LlmPlayer.
+function metaFor(action: Action, id: ParticipantId): EventMeta {
+  return {
+    model: `modelo-${id}`,
+    provider: `provedor-${action}`,
+    attempts: ACTION_ATTEMPTS[action],
+    fallback: false,
+    usage: { inputTokens: 10, outputTokens: 5, costUsd: 0.001 },
+    latencyMs: 100 + ACTION_ATTEMPTS[action],
+  };
+}
+
+// Embrulha um jogador para devolver `{ value, meta }` nas quatro ações.
+function withMeta(player: Player<Profile>): Player<Profile> {
+  return {
+    id: player.id,
+    chooseGift: async (view) => ({
+      value: (await player.chooseGift(view)).value,
+      meta: metaFor("chooseGift", player.id),
+    }),
+    giveHint: async (view) => ({
+      value: (await player.giveHint(view)).value,
+      meta: metaFor("giveHint", player.id),
+    }),
+    guess: async (view) => ({
+      value: (await player.guess(view)).value,
+      meta: metaFor("guess", player.id),
+    }),
+    thank: async (view) => ({
+      value: (await player.thank(view)).value,
+      meta: metaFor("thank", player.id),
+    }),
+  };
+}
+
+// Estraga todos os campos de um objeto recebido, recursivamente.
+function corrupt(value: unknown): void {
+  if (Array.isArray(value)) {
+    for (const item of value) corrupt(item);
+    value.splice(0, value.length, "CORROMPIDO");
+    return;
+  }
+  if (typeof value !== "object" || value === null) return;
+  const record = value as Record<string, unknown>;
+  for (const key of Object.keys(record)) {
+    corrupt(record[key]);
+    record[key] = "CORROMPIDO";
+  }
+}
+
 describe("runMatch com ScriptedPlayer", () => {
   it("joga uma partida completa de 8 só com respostas roteirizadas", async () => {
     const plans: TurnPlan[] = [
@@ -300,6 +354,104 @@ describe("runMatch com ScriptedPlayer", () => {
 });
 
 describe("runMatch: chamadas e erros", () => {
+  it("repassa o meta de cada resposta para o evento correspondente", async () => {
+    const config = makeConfig(5);
+    const plans: TurnPlan[] = [{ rounds: 2 }];
+    const reference = await play(5, plans);
+    const players = scriptedPlayers(config, buildScripts(config, plans)).map(withMeta);
+    const match = await runMatch({ ...config, players });
+
+    // Mesmos valores da partida sem meta; só o meta muda.
+    const strip = (events: readonly MatchEvent[]) =>
+      events.map((event) => {
+        const { meta: _meta, ...rest } = event as MatchEvent & { meta?: EventMeta };
+        return rest;
+      });
+    expect(strip(match.events)).toEqual(strip(reference.events));
+
+    const presenterOf = new Map(
+      ofType(match.events, "turn_started").map((e) => [e.turn, e.presenter]),
+    );
+    let withMetaCount = 0;
+    for (const event of match.events) {
+      const expected =
+        event.type === "gift_chosen"
+          ? metaFor("chooseGift", event.by)
+          : event.type === "hint_given"
+            ? metaFor("giveHint", presenterOf.get(event.turn) as ParticipantId)
+            : event.type === "guess_made"
+              ? metaFor("guess", event.by)
+              : event.type === "thanks_given"
+                ? metaFor("thank", event.by)
+                : undefined;
+      if (expected) {
+        expect(event).toHaveProperty("meta", expected);
+        withMetaCount += 1;
+      } else expect("meta" in event).toBe(false);
+    }
+    // 5 presentes + 6 dicas + 6 × 4 palpites + 5 agradecimentos.
+    expect(withMetaCount).toBe(5 + 6 + 24 + 5);
+  });
+
+  it("troca o palpite inválido e mantém o meta do jogador com fallback", async () => {
+    const config = makeConfig(5);
+    const cycle = cycleOf(config);
+    const presenter = cycle[0] as ParticipantId;
+    const guesser = seatingOf(config).filter((id) => id !== presenter)[1] as ParticipantId;
+    // Turno 1 vai até a 3ª dica de qualquer jeito, então o palpite sorteado não muda o roteiro.
+    const scripts = buildScripts(config, [{ rounds: 3, fullHit: false }], (ctx) =>
+      ctx.turn === 1 && ctx.round === 1 && ctx.by === guesser
+        ? { target: presenter, quip: "chute no apresentador" }
+        : undefined,
+    );
+    const players = scriptedPlayers(config, scripts).map(withMeta);
+    const match = await runMatch({ ...config, players });
+
+    const event = ofType(match.events, "guess_made").find(
+      (e) => e.turn === 1 && e.round === 1 && e.by === guesser,
+    );
+    const candidates = validCandidates(seatingOf(config), presenter, []);
+    expect(event?.target).not.toBe(presenter);
+    expect(candidates).toContain(event?.target);
+    expect(event?.quip).toBe("chute no apresentador");
+    expect(event?.meta).toEqual({ ...metaFor("guess", guesser), fallback: true });
+    const others = ofType(match.events, "guess_made").filter((e) => e !== event);
+    expect(others.every((e) => e.meta?.fallback === false)).toBe(true);
+  });
+
+  it("ignora um jogador que altera a view recebida", async () => {
+    const plans: TurnPlan[] = [{ rounds: 2 }, { rounds: 3, fullHit: false }];
+    const reference = await play(6, plans);
+    const config = makeConfig(6);
+    const players = scriptedPlayers(config, buildScripts(config, plans)).map(
+      (player): Player<Profile> => ({
+        id: player.id,
+        chooseGift: (view) => {
+          const answer = player.chooseGift(view);
+          corrupt(view);
+          return answer;
+        },
+        giveHint: (view) => {
+          const answer = player.giveHint(view);
+          corrupt(view);
+          return answer;
+        },
+        guess: (view) => {
+          const answer = player.guess(view);
+          corrupt(view);
+          return answer;
+        },
+        thank: (view) => {
+          const answer = player.thank(view);
+          corrupt(view);
+          return answer;
+        },
+      }),
+    );
+    const match = await runMatch({ ...config, players });
+    expect(match).toEqual(reference);
+  });
+
   it("rejeita com o erro do jogador cuja promessa falha", async () => {
     const config = makeConfig(5);
     const players = scriptedPlayers(config, buildScripts(config, []));

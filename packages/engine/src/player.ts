@@ -57,8 +57,9 @@ async function ask<P>(player: Player<P>, req: ActionRequest<P>): Promise<ActionA
     throw new PlayerContractError(
       `${req.view.action}: participante ${req.participant}: a resposta deve ser { value, meta? }`,
     );
+  // Só `value` e `meta` seguem para a máquina, que valida os dois; outras chaves da resposta
+  // são descartadas de propósito.
   const { value, meta } = answer as Answer<unknown>;
-  // A validação do valor e do `meta` é da máquina; aqui só se troca o envelope.
   return { requestId: req.requestId, value, ...(meta === undefined ? {} : { meta }) };
 }
 
@@ -74,11 +75,8 @@ export async function runMatch<P>(config: RunMatchConfig<P>): Promise<Match> {
 
   while (!machine.finished) {
     const answers = await Promise.all(
-      machine.pending().map((req) => {
-        const player = byId.get(req.participant);
-        if (!player) throw new PlayerSetupError(`Participante sem jogador: ${req.participant}`);
-        return ask(player, req);
-      }),
+      // `playersById` garante um jogador para cada participante.
+      machine.pending().map((req) => ask(byId.get(req.participant) as Player<P>, req)),
     );
     machine.submit(answers);
   }
