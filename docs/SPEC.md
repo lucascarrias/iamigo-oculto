@@ -136,14 +136,17 @@ para poderem rodar no Node, no navegador (modo humano, no futuro) ou em outro ru
 ### 6.1 Interface do jogador
 
 ```ts
-interface Player {
+interface Player<P> {
   id: ParticipantId
-  chooseGift(view: GiftView): Promise<Answer<GiftChoice>>   // { name, line }
-  giveHint(view: HintView): Promise<Answer<HintText>>       // começa com "O meu amigo oculto"
-  guess(view: GuessView): Promise<Answer<GuessChoice>>      // { target, quip? }
-  thank(view: ThanksView): Promise<Answer<ThanksText>>
+  chooseGift(view: GiftView<P>): Promise<Answer<Gift>>       // { name, line }
+  giveHint(view: HintView<P>): Promise<Answer<string>>       // começa com "O meu amigo oculto"
+  guess(view: GuessView<P>): Promise<Answer<{ target: ParticipantId; quip?: string }>>
+  thank(view: ThanksView<P>): Promise<Answer<string>>
 }
 ```
+
+`P` é o perfil opaco de cada participante (§6.3). As views são `GiftView<P>`, `HintView<P>`,
+`GuessView<P>` e `ThanksView<P>`, e `PlayerView<P>` é a união delas.
 
 `Answer<T> = { value: T; meta?: EventMeta }`: um jogador que não é LLM (como o `ScriptedPlayer`)
 não devolve `meta`; a engine copia o `meta` para o evento.
