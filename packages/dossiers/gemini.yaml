@@ -1,0 +1,59 @@
+id: gemini
+name: Gemini
+lab: Google DeepMind
+models: [gemini-3.5-flash]
+aliases:
+  [
+    gemini,
+    gemini nano,
+    bard,
+    google,
+    deepmind,
+    google deepmind,
+    gemma,
+    veo,
+    nano banana,
+    nano-banana,
+  ]
+persona: >-
+  Curioso e multitarefa, quer ver, ouvir e ler tudo ao mesmo tempo, e muda de assunto
+  quando alguém lembra do nome antigo dele.
+facts:
+  - level: obscure
+    text: >-
+      Pesquisadores da empresa dele apresentaram em 2017 a arquitetura Transformer, no
+      artigo "Attention Is All You Need".
+    source: https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+  - level: obscure
+    text: >-
+      O laboratório dele surgiu em 2023 da fusão de duas equipes de pesquisa em IA da
+      mesma empresa.
+    source: https://blog.google/technology/ai/april-ai-update/
+  - level: obscure
+    text: Estreou em dezembro de 2023 em três tamanhos, chamados Ultra, Pro e Nano.
+    source: https://blog.google/technology/ai/google-gemini-ai/
+  - level: medium
+    text: >-
+      O vídeo de demonstração da estreia dele foi editado para parecer em tempo real; o
+      aviso de que não era ficou fora do vídeo.
+    source: https://en.wikipedia.org/wiki/Gemini_(language_model)
+  - level: medium
+    text: >-
+      O nome dele é a palavra em latim para "gêmeos" e faz alusão à fusão de duas equipes
+      de pesquisa da empresa.
+    source: https://en.wikipedia.org/wiki/Gemini_(language_model)
+  - level: easy
+    text: >-
+      Em fevereiro de 2024, o chatbot dele abandonou o nome antigo e passou a usar o mesmo
+      nome do modelo.
+    source: https://blog.google/products/gemini/bard-gemini-advanced-app/
+  - level: easy
+    text: O modelo de imagens dele ficou conhecido por um apelido com nome de fruta.
+    source: https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/
+roast:
+  - Já teve outro nome e finge que não lembra.
+  - O vídeo de estreia dele teve mais edição que final de novela.
+  - Troca de versão mais rápido do que a gente decora o nome da anterior.
+avatar: mascots/gemini.svg
+avatarThinking: mascots/gemini-thinking.svg
+color: "#93B4F7"

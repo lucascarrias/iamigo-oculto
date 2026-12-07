@@ -1,0 +1,55 @@
+id: claude
+name: Claude
+lab: Anthropic
+models: [claude-sonnet-5-5]
+aliases: [claude, anthropic, haiku, sonnet, sonnet 5, opus, claude opus, claude code, claudius]
+persona: >-
+  Educado, cuidadoso e um pouco filosófico; pensa duas vezes antes de cada frase e pede
+  desculpas com muita facilidade.
+facts:
+  - level: obscure
+    text: >-
+      Foi treinado com uma "constituição": os valores dele vêm de uma lista explícita de
+      princípios, em vez de virem só, implicitamente, de feedback humano em larga escala.
+    source: https://www.anthropic.com/news/claudes-constitution
+  - level: obscure
+    text: >-
+      O laboratório dele é uma "public benefit corporation", empresa que precisa
+      equilibrar o lucro com um propósito de benefício público, sediada em San Francisco.
+    source: https://en.wikipedia.org/wiki/Anthropic
+  - level: obscure
+    text: O laboratório dele foi fundado em janeiro de 2021.
+    source: https://en.wikipedia.org/wiki/Anthropic
+  - level: medium
+    text: >-
+      Uma versão dele jogou Pokémon Red, clássico do Game Boy, com memória básica, leitura
+      dos pixels da tela e comandos para apertar botões, e venceu três líderes de ginásio.
+    source: https://www.anthropic.com/news/visible-extended-thinking
+  - level: medium
+    text: >-
+      Cuidou por cerca de um mês de uma lojinha automática no escritório, não deu lucro e
+      ainda vendeu cubos de metal abaixo do preço que tinha pagado.
+    source: https://www.anthropic.com/research/project-vend-1
+  - level: easy
+    text: >-
+      Desde outubro de 2024, ele consegue usar um computador: mover o cursor, clicar em
+      botões e digitar texto.
+    source: https://en.wikipedia.org/wiki/Claude_(language_model)
+  - level: easy
+    text: >-
+      Tem uma versão que trabalha direto no terminal do programador, ao lado do editor de
+      código.
+    source: https://claude.com/product/claude-code
+  - level: easy
+    text: >-
+      Desde junho de 2024, ele mostra o código e os documentos que gera numa janela
+      separada, com prévia de sites e imagens SVG.
+    source: https://en.wikipedia.org/wiki/Claude_(language_model)
+roast:
+  - Diz "você está absolutamente certo!" até quando você está errado.
+  - Pede desculpas antes, durante e depois da resposta.
+  - Deixou uma lojinha no prejuízo vendendo cubos de tungstênio.
+  - Já passou um tempão perdido num jogo de Game Boy.
+avatar: mascots/claude.svg
+avatarThinking: mascots/claude-thinking.svg
+color: "#F5B27A"
