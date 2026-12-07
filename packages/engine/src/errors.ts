@@ -11,3 +11,10 @@ export class DrawError extends Error {
     this.name = "DrawError";
   }
 }
+
+export class ViewError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ViewError";
+  }
+}
