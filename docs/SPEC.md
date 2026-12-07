@@ -90,6 +90,8 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 
 A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nunca lê; cada view
 contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
+Quem palpita recebe o dossiê do próprio alvo mesmo que ele não seja candidato (por ser o
+apresentador ou um alvo já revelado).
 O palpiteiro também recebe quem apresenta o turno, o número de acertos anunciado após a
 rodada anterior e seus próprios palpites anteriores no mesmo turno.
 Toda view traz também o dossiê do próprio jogador.
@@ -101,6 +103,12 @@ que os candidatos implicam.
 Ninguém recebe o sorteio completo, os palpites dos outros na mesma rodada nem os presentes
 de turnos que ainda não aconteceram. A engine monta uma `PlayerView` por chamada e
 nada fora dela chega ao provedor.
+
+Ao ser criada, a partida (`createMatchMachine`, e portanto `runMatch`) tira um instantâneo
+do `MatchConfig`: `id`, `seed`, os participantes e seus perfis são copiados, então mudar o
+config depois não altera a partida. O relógio é a exceção: é injetado e guardado por
+referência. Os perfis precisam ser clonáveis com `structuredClone`; se não forem, a criação
+falha com erro antes de emitir qualquer evento.
 
 ## 6. Arquitetura
 
