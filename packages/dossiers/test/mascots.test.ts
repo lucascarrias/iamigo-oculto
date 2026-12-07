@@ -35,7 +35,32 @@ const TOKEN_COLORS = [
   "#E6C79C",
 ];
 
-const FORBIDDEN_ELEMENTS = ["image", "script", "style", "foreignObject", "iframe", "text", "a"];
+// Lista permitida: só formas simples. Qualquer outro elemento (script, image, use, filter,
+// animate, text…) reprova o arquivo.
+const ALLOWED_ELEMENTS = [
+  "svg",
+  "title",
+  "g",
+  "path",
+  "circle",
+  "ellipse",
+  "rect",
+  "line",
+  "polygon",
+  "polyline",
+];
+const INK = "#1F2433";
+// Traço mínimo, em unidades do viewBox de 64 (2 unidades ≈ 1,4 px a 44 px).
+const MIN_INK_STROKE = 2;
+
+/**
+ * Exceções documentadas à regra "corpo igual nas duas expressões": o `transform` do grupo
+ * que desaparece na versão feliz. No Mistral (coelho), a orelha direita, em pé no feliz,
+ * dobra no pensando.
+ */
+const BODY_EXCEPTIONS: Record<string, string> = {
+  mistral: "rotate(10 40 28)",
+};
 const COLOR_ATTRIBUTES = ["fill", "stroke", "color", "stop-color", "flood-color", "lighting-color"];
 
 const mascotsDir = new URL("../mascots/", import.meta.url);
@@ -167,6 +192,32 @@ function* walk(element: SvgElement): Generator<SvgElement> {
   for (const child of element.children) yield* walk(child);
 }
 
+type BodyPart = { signature: string; transforms: string[] };
+
+/**
+ * Partes do corpo: elementos preenchidos com a cor do mascote, com os `transform` dos
+ * grupos acima deles. O rosto (olhos, boca, bochechas, sobrancelha) nunca usa a cor do
+ * mascote, então fica de fora da comparação.
+ */
+function bodyParts(element: SvgElement, color: string, transforms: string[] = []): BodyPart[] {
+  const parts: BodyPart[] = [];
+  if (element.attributes.get("fill")?.toUpperCase() === color) {
+    const attributes = [...element.attributes].map(([key, value]) => `${key}=${value}`).sort();
+    parts.push({
+      signature: `${transforms.join(" > ")} | ${element.name} ${attributes.join(" ")}`,
+      transforms,
+    });
+  }
+  const transform = element.attributes.get("transform");
+  const inner = element.name === "g" && transform ? [...transforms, transform] : transforms;
+  for (const child of element.children) parts.push(...bodyParts(child, color, inner));
+  return parts;
+}
+
+function readSvg(file: string): SvgElement {
+  return parseXml(readFileSync(new URL(file, mascotsDir), "utf8"));
+}
+
 function hexColors(value: string): string[] {
   const colors: string[] = [];
   let index = value.indexOf("#");
@@ -216,7 +267,7 @@ describe("mascotes", () => {
         it("não tem construções proibidas", () => {
           const root = parseXml(readFileSync(url, "utf8"));
           for (const element of walk(root)) {
-            expect(FORBIDDEN_ELEMENTS).not.toContain(element.name);
+            expect(ALLOWED_ELEMENTS, `<${element.name}>`).toContain(element.name);
             for (const [attribute, value] of element.attributes) {
               expect(attribute.toLowerCase().startsWith("on"), attribute).toBe(false);
               expect(attribute).not.toBe("style");
@@ -244,7 +295,43 @@ describe("mascotes", () => {
           for (const color of used) expect(allowed.has(color), color).toBe(true);
           expect(used.has(mascot.color)).toBe(true);
         });
+
+        it("tem traços legíveis a 44 px", () => {
+          const root = parseXml(readFileSync(url, "utf8"));
+          for (const element of walk(root)) {
+            const stroke = element.attributes.get("stroke")?.toUpperCase();
+            if (stroke === undefined || stroke === "NONE") continue;
+            // sem stroke-width o SVG usa 1, fino demais
+            const width = Number(element.attributes.get("stroke-width") ?? "1");
+            if (stroke === INK) {
+              expect(width, `<${element.name}> traço ink`).toBeGreaterThanOrEqual(MIN_INK_STROKE);
+            }
+          }
+        });
       });
     }
+
+    it(`${mascot.id}: corpo igual nas duas expressões (só o rosto muda)`, () => {
+      const happy = bodyParts(readSvg(`${mascot.id}.svg`), mascot.color);
+      const thinking = bodyParts(readSvg(`${mascot.id}-thinking.svg`), mascot.color);
+      const exception = BODY_EXCEPTIONS[mascot.id];
+      const thinkingSignatures = thinking.map((part) => part.signature);
+      const happySignatures = happy.map((part) => part.signature);
+      const onlyHappy = happy.filter((part) => !thinkingSignatures.includes(part.signature));
+      const onlyThinking = thinking.filter((part) => !happySignatures.includes(part.signature));
+      expect(happy.length).toBeGreaterThan(0);
+
+      if (exception === undefined) {
+        expect(happySignatures).toEqual(thinkingSignatures);
+        return;
+      }
+      // Exceção: só as partes do grupo indicado somem, e o pensando troca por uma forma nova.
+      expect(onlyHappy.length).toBeGreaterThan(0);
+      for (const part of onlyHappy) expect(part.transforms).toContain(exception);
+      expect(onlyThinking).toHaveLength(1);
+      expect(happySignatures.filter((signature) => thinkingSignatures.includes(signature))).toEqual(
+        thinkingSignatures.filter((signature) => happySignatures.includes(signature)),
+      );
+    });
   }
 });
