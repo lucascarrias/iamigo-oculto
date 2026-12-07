@@ -92,8 +92,9 @@ A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nun
 contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
 O palpiteiro também recebe quem apresenta o turno, o número de acertos anunciado após a
 rodada anterior e seus próprios palpites anteriores no mesmo turno.
-Os "acertos da rodada anterior" valem por turno: zeram no começo de cada turno, e a primeira
-dica de um turno não os recebe.
+Toda view traz também o dossiê do próprio jogador.
+Os "acertos da rodada anterior" valem por turno: recomeçam a cada turno, então a primeira
+dica de um turno e os palpites da rodada 1 não os recebem (a engine envia `null`, não 0).
 O palpiteiro não recebe palpites de outros jogadores, placares nem pares revelados além do
 que os candidatos implicam.
 
@@ -244,8 +245,8 @@ Regras exatas que a engine aplica às respostas:
 - **Prefixo e texto:** o prefixo "O meu amigo oculto" é verificado no texto bruto (um espaço
   no início é rejeitado). Os textos são guardados como foram enviados, sem `trim`.
 - **Formato exato:** o `value` deve ter exatamente o formato da ação, e a resposta deve ser
-  `{ requestId, value, meta? }`. Chave a mais no `value` ou na resposta viola o contrato do
-  Player e gera erro.
+  `{ requestId, value, meta? }`. Chave a mais no `value`, na resposta ou no `meta` viola o
+  contrato do Player e gera erro.
 - **Alvo do palpite:** se `target` é um texto que não é candidato (inclusive um id que não é
   de nenhum participante), vale o palpite de emergência acima, com `meta.fallback = true`. Um
   `target` que não é texto viola o contrato do Player e gera erro.
