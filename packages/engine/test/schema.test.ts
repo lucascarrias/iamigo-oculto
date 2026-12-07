@@ -275,6 +275,76 @@ describe("schema de partida", () => {
     Object.assign(required(match.events[index]), { [field]: value });
     expect(() => parseMatch(match)).toThrow(path);
   });
+  it.each([
+    [
+      "participantes do início em outra ordem",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[0]), { participants: ["b", "a", "c"] });
+      },
+      "events.0.participants: Participantes do início diferem dos participantes da partida",
+    ],
+    [
+      "participante faltando no início",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[0]), { participants: ["a", "b"] });
+      },
+      "events.0.participants: Participantes do início diferem dos participantes da partida",
+    ],
+    [
+      "primeiro apresentador fora do início",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[0]), { firstPresenter: "x" });
+      },
+      "events.0.firstPresenter: Primeiro apresentador não está entre os participantes",
+    ],
+    [
+      "ciclo com repetição",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[1]), { cycle: ["a", "b", "b"] });
+      },
+      "events.1.cycle: O ciclo do sorteio deve ser uma permutação dos participantes",
+    ],
+    [
+      "ciclo incompleto",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[1]), { cycle: ["a", "b"] });
+      },
+      "events.1.cycle: O ciclo do sorteio deve ser uma permutação dos participantes",
+    ],
+    [
+      "ciclo que não começa no primeiro apresentador",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[1]), { cycle: ["b", "c", "a"] });
+      },
+      "events.1.cycle.0: O ciclo do sorteio deve começar no primeiro apresentador",
+    ],
+    [
+      "acertos acima do total",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[6]), { hits: 3 });
+      },
+      "events.6.hits: Os acertos da rodada não podem passar do total",
+    ],
+    [
+      "total diferente de participantes menos um",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[6]), { total: 3 });
+      },
+      "events.6.total: O total da rodada deve ser o número de participantes menos um",
+    ],
+    [
+      "pontuação faltando participante",
+      (m: ReturnType<typeof validMatch>) => {
+        Object.assign(required(m.events[10]), { scores: { a: 0, b: 3 } });
+      },
+      "events.10.scores: Pontuação ausente para c",
+    ],
+  ])("rejeita invariante entre eventos: %s", (_name, mutate, path) => {
+    const match = validMatch();
+    mutate(match);
+    expect(() => parseMatch(match)).toThrow(MatchValidationError);
+    expect(() => parseMatch(match)).toThrow(`Partida inválida: ${path}`);
+  });
   it("informa o caminho do erro em português", () => {
     const match = validMatch();
     required(match.events[1]).seq = 4;

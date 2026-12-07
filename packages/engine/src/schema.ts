@@ -146,6 +146,68 @@ export const matchSchema = z
         });
       ids.add(participant.id);
     });
+    const seating = match.participants.map((participant) => participant.id);
+    const started = match.events.find((event) => event.type === "match_started");
+    const invariant = (message: string, ...path: (string | number)[]) => {
+      ctx.addIssue({ code: "custom", path: ["events", ...path], message });
+    };
+    match.events.forEach((event, index) => {
+      // Invariantes entre eventos e a lista de participantes.
+      switch (event.type) {
+        case "match_started":
+          if (
+            event.participants.length !== seating.length ||
+            event.participants.some((id, i) => id !== seating[i])
+          )
+            invariant(
+              "Participantes do início diferem dos participantes da partida",
+              index,
+              "participants",
+            );
+          if (!event.participants.includes(event.firstPresenter))
+            invariant(
+              "Primeiro apresentador não está entre os participantes",
+              index,
+              "firstPresenter",
+            );
+          break;
+        case "draw_completed":
+          if (
+            event.cycle.length !== seating.length ||
+            new Set(event.cycle).size !== event.cycle.length ||
+            !seating.every((id) => event.cycle.includes(id))
+          )
+            invariant(
+              "O ciclo do sorteio deve ser uma permutação dos participantes",
+              index,
+              "cycle",
+            );
+          if (started && event.cycle[0] !== started.firstPresenter)
+            invariant(
+              "O ciclo do sorteio deve começar no primeiro apresentador",
+              index,
+              "cycle",
+              0,
+            );
+          break;
+        case "round_scored":
+          if (event.total !== seating.length - 1)
+            invariant(
+              "O total da rodada deve ser o número de participantes menos um",
+              index,
+              "total",
+            );
+          if (event.hits > event.total)
+            invariant("Os acertos da rodada não podem passar do total", index, "hits");
+          break;
+        case "match_finished": {
+          const missing = seating.filter((id) => !Object.hasOwn(event.scores, id));
+          if (missing.length > 0)
+            invariant(`Pontuação ausente para ${missing.join(", ")}`, index, "scores");
+          break;
+        }
+      }
+    });
     match.events.forEach((event, index) => {
       if (event.seq !== index + 1)
         ctx.addIssue({
