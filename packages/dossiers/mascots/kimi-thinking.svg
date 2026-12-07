@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do Kimi, pensando</title>
+  <path d="M30 17 C26 12 26 7 29 5 C31 9 32 12 32 16 Z" fill="#F3CF63" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M33 16 C34 10 38 7 42 8 C40 12 37 15 35 17 Z" fill="#F3CF63" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="11.5" cy="41" rx="5" ry="8" transform="rotate(20 11.5 41)" fill="#F3CF63" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="52.5" cy="41" rx="5" ry="8" transform="rotate(-20 52.5 41)" fill="#F3CF63" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="37" r="21.5" fill="#F3CF63" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="25.7" cy="32.6" r="3.1" fill="#1F2433"/><circle cx="26.785" cy="31.36" r="1.12" fill="#FFFFFF"/><circle cx="40.7" cy="32.6" r="3.1" fill="#1F2433"/><circle cx="41.785000000000004" cy="31.36" r="1.12" fill="#FFFFFF"/>
+  <path d="M36.5 27.5 Q40.5 24 44.5 26.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 41 L36.5 41 L32 46 Z" fill="#C2601B" stroke="#1F2433" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

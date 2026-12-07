@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do DeepSeek, feliz</title>
+  <path d="M14 26 L12 8 L27 17 Z" fill="#B3BCF7" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 26 L52 8 L37 17 Z" fill="#B3BCF7" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="10" y="14" width="44" height="45" rx="20" fill="#B3BCF7" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25 50 L28 52.5 L31 50" fill="none" stroke="#1F2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 50 L36 52.5 L39 50" fill="none" stroke="#1F2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23" cy="32" r="8" fill="#FFFFFF" stroke="#1F2433" stroke-width="2.6"/>
+  <circle cx="41" cy="32" r="8" fill="#FFFFFF" stroke="#1F2433" stroke-width="2.6"/>
+  <circle cx="23" cy="32" r="3.6" fill="#1F2433"/><circle cx="24.26" cy="30.56" r="1.30" fill="#FFFFFF"/>
+  <circle cx="41" cy="32" r="3.6" fill="#1F2433"/><circle cx="42.26" cy="30.56" r="1.30" fill="#FFFFFF"/>
+  <ellipse cx="14.5" cy="42" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="49.5" cy="42" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/>
+  <path d="M29 39.5 L35 39.5 L32 44.5 Z" fill="#C2601B" stroke="#1F2433" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
