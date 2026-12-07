@@ -426,6 +426,43 @@ describe("máquina de estados da partida", () => {
     expect(JSON.stringify(machine.events)).not.toContain("SENTINELA");
   });
 
+  it("não deixa quem chama alterar o estado pelos pedidos de pending()", () => {
+    // Estraga tudo o que é alcançável a partir de um valor: campos, arrays e perfis.
+    const vandalize = (value: unknown): void => {
+      if (Array.isArray(value)) {
+        value.forEach(vandalize);
+        value.push("intruso");
+        return;
+      }
+      if (value === null || typeof value !== "object") return;
+      const record = value as Record<string, unknown>;
+      for (const [key, item] of Object.entries(record)) {
+        if (item !== null && typeof item === "object") vandalize(item);
+        else if (typeof item === "string") record[key] = "c";
+        else if (typeof item === "number") record[key] = 99;
+      }
+    };
+    const hit: HitPolicy = ({ round, index }) => round === 2 || index === 0;
+    const run = (mutate: boolean) => {
+      const config = makeConfig(5, "mutacao");
+      const seating = config.participants.map((p) => p.id);
+      const machine = createMatchMachine(config);
+      while (!machine.finished) {
+        const answers = machine.pending().map((req) => answer(machine, seating, req, hit));
+        if (mutate) {
+          const handed = machine.pending();
+          vandalize(handed);
+        }
+        machine.submit(answers);
+      }
+      return { events: machine.events, profiles: config.participants.map((p) => p.profile) };
+    };
+    const clean = run(false);
+    const mutated = run(true);
+    expect(mutated.events).toEqual(clean.events);
+    expect(mutated.profiles).toEqual(clean.profiles);
+  });
+
   it("calcula a pontuação final com todos os participantes", () => {
     const machine = play(makeConfig(4, "placar"), ({ round, seat }) => round === 1 && seat === 0);
     const [finished] = ofType(machine.events, "match_finished");

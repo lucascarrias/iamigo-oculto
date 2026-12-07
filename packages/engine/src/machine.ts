@@ -392,7 +392,8 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   }
 
   return {
-    pending: () => [...requests],
+    // Cópia profunda: quem chama nunca recebe os pedidos internos usados na validação.
+    pending: () => structuredClone(requests),
     submit(answers) {
       if (phase === "finished") throw new MachineStateError("A partida já terminou");
       // Valida o lote inteiro antes de emitir qualquer evento.
