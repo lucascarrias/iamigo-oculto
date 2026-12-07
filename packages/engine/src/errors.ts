@@ -32,3 +32,10 @@ export class PlayerContractError extends Error {
     this.name = "PlayerContractError";
   }
 }
+
+export class PlayerSetupError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PlayerSetupError";
+  }
+}
