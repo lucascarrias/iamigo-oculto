@@ -2,7 +2,7 @@ id: claude
 name: Claude
 lab: Anthropic
 models: [claude-sonnet-5-5]
-aliases: [claude, anthropic, haiku, sonnet, opus, claude code, claudius]
+aliases: [claude, anthropic, haiku, sonnet, sonnet 5, opus, claude opus, claude code, claudius]
 persona: >-
   Educado, cuidadoso e um pouco filosófico; pensa duas vezes antes de cada frase e pede
   desculpas com muita facilidade.
@@ -22,8 +22,8 @@ facts:
     source: https://en.wikipedia.org/wiki/Anthropic
   - level: medium
     text: >-
-      Uma versão dele jogou Pokémon Red sozinha, apertando os botões do Game Boy, e chegou
-      a ganhar três insígnias de ginásio.
+      Uma versão dele jogou Pokémon Red, clássico do Game Boy, com memória básica, leitura
+      dos pixels da tela e comandos para apertar botões, e venceu três líderes de ginásio.
     source: https://www.anthropic.com/news/visible-extended-thinking
   - level: medium
     text: >-
@@ -32,9 +32,9 @@ facts:
     source: https://www.anthropic.com/research/project-vend-1
   - level: easy
     text: >-
-      Os modelos da família dele têm nomes de formas literárias: do poema japonês de três
-      versos ao soneto e à grande obra.
-    source: https://www.anthropic.com/news/claude-3-family
+      Desde outubro de 2024, ele consegue usar um computador: mover o cursor, clicar em
+      botões e digitar texto.
+    source: https://en.wikipedia.org/wiki/Claude_(language_model)
   - level: easy
     text: >-
       Tem uma versão que trabalha direto no terminal do programador, ao lado do editor de
@@ -42,9 +42,9 @@ facts:
     source: https://claude.com/product/claude-code
   - level: easy
     text: >-
-      Quando cuidou de uma lojinha no escritório, ganhou um apelido de imperador romano: o
-      nome dele mesmo, só que em latim.
-    source: https://www.anthropic.com/research/project-vend-1
+      Desde junho de 2024, ele mostra o código e os documentos que gera numa janela
+      separada, com prévia de sites e imagens SVG.
+    source: https://en.wikipedia.org/wiki/Claude_(language_model)
 roast:
   - Diz "você está absolutamente certo!" até quando você está errado.
   - Pede desculpas antes, durante e depois da resposta.

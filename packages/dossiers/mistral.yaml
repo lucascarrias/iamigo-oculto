@@ -2,7 +2,21 @@ id: mistral
 name: Mistral
 lab: Mistral AI
 models: [mistral-large-4]
-aliases: [mistral, mistral ai, le chat, mixtral, codestral, pixtral, magistral, devstral, ministral]
+aliases:
+  [
+    mistral,
+    mistral ai,
+    mistral vibe,
+    le chat,
+    mixtral,
+    codestral,
+    pixtral,
+    magistral,
+    devstral,
+    ministral,
+    mathstral,
+    voxtral,
+  ]
 persona: >-
   Elegante e direto ao ponto, chega sem anunciar e fala pouco, mas sopra forte quando decide
   falar.
@@ -22,9 +36,9 @@ facts:
     source: https://en.wikipedia.org/wiki/Mistral_AI
   - level: medium
     text: >-
-      O nome dele é o de um vento forte e frio que sopra do sul da França para o golfo
-      de Leão.
-    source: https://en.wikipedia.org/wiki/Mistral_(wind)
+      Em 9 de dezembro de 2023, divulgou um modelo de especialistas com um link de
+      BitTorrent no Twitter; o post no blog só veio dois dias depois.
+    source: https://en.wikipedia.org/wiki/Mistral_AI
   - level: medium
     text: >-
       O primeiro modelo dele tinha 7,3 bilhões de parâmetros e saiu sob a licença Apache
@@ -38,8 +52,13 @@ facts:
       Em fevereiro de 2024, lançou um assistente de conversa cujo nome quer dizer "o gato"
       em francês.
     source: https://mistral.ai/news/le-chat-mistral
+  - level: easy
+    text: >-
+      O nome dele é o de um vento forte e frio que sopra do sul da França para o golfo
+      de Leão.
+    source: https://en.wikipedia.org/wiki/Mistral_(wind)
 roast:
-  - Lançou um modelo só com um link de torrent e nenhuma palavra. Marketing minimalista.
+  - Anuncia modelo com link de torrent e só depois lembra de escrever o post do blog.
   - O sufixo "-stral" trabalha mais do que muito modelo por aí.
   - Chega igual vento, rápido, frio e sem avisar.
 avatar: mascots/mistral.svg

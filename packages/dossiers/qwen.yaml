@@ -2,7 +2,7 @@ id: qwen
 name: Qwen
 lab: Alibaba Cloud
 models: [qwen3.8-max]
-aliases: [qwen, alibaba, alibaba cloud, tongyi, qianwen, tongyi qianwen, 通义千问]
+aliases: [qwen, qwen3, qwq, alibaba, alibaba cloud, tongyi, qianwen, tongyi qianwen, 通义千问]
 persona: >-
   Versátil e falante, tem um tamanho para cada ocasião e responde em mais línguas do que dá
   para contar.
@@ -25,7 +25,7 @@ facts:
   - level: medium
     text: Existem mais de 200 mil variações dos modelos abertos dele no Hugging Face.
     source: https://en.wikipedia.org/wiki/Qwen
-  - level: easy
+  - level: medium
     text: >-
       O nome completo dele em chinês quer dizer algo como "entender o sentido e responder
       mil tipos de perguntas".
@@ -33,6 +33,11 @@ facts:
   - level: easy
     text: Foi criado pela empresa de computação em nuvem de um grande grupo chinês de tecnologia.
     source: https://en.wikipedia.org/wiki/Alibaba_Cloud
+  - level: easy
+    text: >-
+      Em novembro de 2024, o laboratório dele lançou um modelo focado em raciocínio com
+      nome de três letras: um "w" minúsculo entre dois "Q".
+    source: https://en.wikipedia.org/wiki/Qwen
 roast:
   - Vem em mais tamanhos que camiseta de loja de departamento.
   - Baixou um modelo aberto qualquer? Grande chance de ser primo dele.

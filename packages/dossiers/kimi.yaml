@@ -2,7 +2,7 @@ id: kimi
 name: Kimi
 lab: Moonshot AI
 models: [kimi-k3]
-aliases: [kimi, moonshot, moonshot ai, 月之暗面]
+aliases: [kimi, kimi k2, moonshot, moonshot ai, 月之暗面]
 persona: >-
   Sonhador e tranquilo, faz referências ao espaço e a discos de rock, e lê tudo até o fim
   antes de dar opinião.
@@ -36,13 +36,18 @@ facts:
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: easy
     text: >-
+      O laboratório dele foi lançado no aniversário de 50 anos de "The Dark Side of the
+      Moon", o disco do Pink Floyd que inspirou o nome da empresa.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
+  - level: medium
+    text: >-
       Em julho de 2025, abriu os pesos de uma versão com 1 trilhão de parâmetros, dos quais
       32 bilhões trabalham de cada vez.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
 roast:
   - Lê o livro inteiro e ainda pede o apêndice.
   - Tem um trilhão de parâmetros e jura que é só um assistente simples.
-  - Mora no lado escuro da Lua, mas sempre traz a conversa de volta para o disco preferido.
+  - Mora no lado escuro da Lua e sempre dá um jeito de puxar a conversa para um disco de rock.
 avatar: mascots/kimi.svg
 avatarThinking: mascots/kimi-thinking.svg
 color: "#F3CF63"

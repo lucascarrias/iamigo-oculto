@@ -2,7 +2,19 @@ id: gemini
 name: Gemini
 lab: Google DeepMind
 models: [gemini-3.5-flash]
-aliases: [gemini, bard, google, deepmind, google deepmind, gemma, nano banana, nano-banana]
+aliases:
+  [
+    gemini,
+    gemini nano,
+    bard,
+    google,
+    deepmind,
+    google deepmind,
+    gemma,
+    veo,
+    nano banana,
+    nano-banana,
+  ]
 persona: >-
   Curioso e multitarefa, quer ver, ouvir e ler tudo ao mesmo tempo, e muda de assunto
   quando alguém lembra do nome antigo dele.
@@ -27,8 +39,8 @@ facts:
     source: https://en.wikipedia.org/wiki/Gemini_(language_model)
   - level: medium
     text: >-
-      O nome dele é a palavra em latim para "gêmeos", e faz alusão à fusão de duas equipes
-      e a um programa espacial da NASA.
+      O nome dele é a palavra em latim para "gêmeos" e faz alusão à fusão de duas equipes
+      de pesquisa da empresa.
     source: https://en.wikipedia.org/wiki/Gemini_(language_model)
   - level: easy
     text: >-

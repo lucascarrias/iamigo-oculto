@@ -2,7 +2,7 @@ id: glm
 name: GLM
 lab: Z.ai
 models: [glm-5.3]
-aliases: [glm, chatglm, chat glm, zhipu, zhipu ai, z.ai, zai, 智谱]
+aliases: [glm, chatglm, chat glm, zhipu, zhipu ai, z.ai, zai, knowledge atlas, 智谱]
 persona: >-
   Acadêmico e formal, fala como quem acabou de sair da biblioteca e corrige com paciência
   quem erra o nome dele.
@@ -19,8 +19,8 @@ facts:
     source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: obscure
     text: >-
-      Uma versão dele de 2023, com 6,2 bilhões de parâmetros, rodava numa placa de vídeo
-      comum com 6 GB de memória.
+      Uma versão dele de 2023, com 6,2 bilhões de parâmetros, rodava quantizada em placas
+      de vídeo comuns, precisando de no mínimo cerca de 6 GB de memória.
     source: https://github.com/zai-org/ChatGLM-6B
   - level: medium
     text: >-

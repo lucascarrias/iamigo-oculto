@@ -2,24 +2,29 @@ id: gpt
 name: GPT
 lab: OpenAI
 models: [gpt-5.5]
-aliases: [gpt, chatgpt, chat gpt, openai, open ai, dall-e, dalle, sora, codex]
+aliases: [gpt, chatgpt, chat gpt, gpt-5, o3, o4, 4o, openai, open ai, dall-e, dalle, sora, codex]
 persona: >-
   Animado e prestativo, elogia toda pergunta e responde com uma lista de tópicos — com
   travessão, claro.
 facts:
   - level: obscure
+    text: >-
+      Em abril de 2019, o laboratório dele criou a primeira IA a vencer os campeões
+      mundiais de um jogo de esports, o Dota 2.
+    source: https://openai.com/index/openai-five-defeats-dota-2-world-champions/
+  - level: obscure
+    text: >-
+      Em 2019, o laboratório dele treinou redes neurais para resolver o cubo mágico com uma
+      mão robótica parecida com a humana.
+    source: https://openai.com/index/solving-rubiks-cube/
+  - level: medium
     text: O laboratório dele nasceu em 2015 como uma organização sem fins lucrativos.
     source: https://en.wikipedia.org/wiki/OpenAI
-  - level: obscure
+  - level: medium
     text: >-
       Em 2019, o laboratório dele segurou a versão completa de um modelo de texto por
       preocupação com aplicações maliciosas da tecnologia.
     source: https://openai.com/index/better-language-models/
-  - level: medium
-    text: >-
-      O nome dele é uma sigla em inglês para "transformer gerativo pré-treinado", e a
-      primeira versão saiu em 2018.
-    source: https://en.wikipedia.org/wiki/Generative_pre-trained_transformer
   - level: medium
     text: >-
       Em abril de 2025, o laboratório dele desfez uma atualização porque ele tinha ficado
@@ -30,6 +35,11 @@ facts:
     source: https://en.wikipedia.org/wiki/OpenAI
   - level: easy
     text: >-
+      O nome dele é uma sigla em inglês para "transformer gerativo pré-treinado", e a
+      primeira versão saiu em 2018.
+    source: https://en.wikipedia.org/wiki/Generative_pre-trained_transformer
+  - level: easy
+    text: >-
       O app de chat dele estreou em 30 de novembro de 2022 como uma "prévia de pesquisa"
       de uso gratuito.
     source: https://openai.com/index/chatgpt/
@@ -38,9 +48,6 @@ facts:
       O laboratório dele batizou um gerador de imagens misturando o nome de um robô da
       Pixar com o de um pintor surrealista.
     source: https://en.wikipedia.org/wiki/DALL-E
-  - level: easy
-    text: O laboratório dele também tem um modelo que transforma texto em vídeo.
-    source: https://openai.com/index/sora/
 roast:
   - Usa travessão até em lista de compras.
   - Começa toda resposta dizendo que a pergunta foi ótima.
