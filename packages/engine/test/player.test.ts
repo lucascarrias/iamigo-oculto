@@ -524,8 +524,13 @@ describe("runMatch: chamadas e erros", () => {
           scriptedPlayers(config, buildScripts(config, [])).map((p) => counted(p, counter)),
         );
         const run = runMatch({ ...config, players });
-        await expect(run).rejects.toThrow(PlayerSetupError);
-        await expect(run).rejects.toThrow(message);
+        await expect(run).rejects.toSatisfy(
+          (error: unknown) =>
+            error instanceof PlayerSetupError &&
+            (message instanceof RegExp
+              ? message.test(error.message)
+              : error.message.includes(message)),
+        );
         expect(counter.calls).toBe(0);
       });
   });

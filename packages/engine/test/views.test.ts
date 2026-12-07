@@ -9,6 +9,23 @@ import {
   validCandidates,
 } from "../src/index.ts";
 
+// Confere a classe e o trecho da mensagem do erro lançado.
+function expectError(
+  fn: () => unknown,
+  ErrorClass: new (...args: never[]) => Error,
+  message: RegExp | string,
+): void {
+  let caught: unknown;
+  try {
+    fn();
+  } catch (error) {
+    caught = error;
+  }
+  expect(caught).toBeInstanceOf(ErrorClass);
+  if (typeof message === "string") expect((caught as Error).message).toContain(message);
+  else expect((caught as Error).message).toMatch(message);
+}
+
 const ids = ["a", "b", "c", "d", "e"];
 function source(): ViewSource<{ secret: string; nested: { value: string } }> {
   return {
@@ -159,11 +176,11 @@ describe("PlayerView", () => {
       expect(guessView(src, "b").round).toBe(n);
       expect(guessView(src, "b").previousRoundHits).toEqual(n === 1 ? null : { hits: 2, total: 4 });
     }
-    expect(() => hintView(src, "a")).toThrow(ViewError);
+    expectError(() => hintView(src, "a"), ViewError, /rodada inválida/);
     turn.hints = ["1", "2", "3", "4"];
-    expect(() => guessView(src, "b")).toThrow(ViewError);
+    expectError(() => guessView(src, "b"), ViewError, /rodada inválida/);
     turn.hints = [];
-    expect(() => guessView(src, "b")).toThrow(ViewError);
+    expectError(() => guessView(src, "b"), ViewError, /rodada inválida/);
   });
   it("gera dados independentes da fonte e clonáveis", () => {
     const src = source();
@@ -193,14 +210,18 @@ describe("PlayerView", () => {
   it("rejeita participante desconhecido, turno ausente, papéis incorretos e presente ausente", () => {
     const src = source();
     for (const fn of [giftView, hintView, guessView, thanksView])
-      expect(() => fn(src, "desconhecido")).toThrow(/participante desconhecido desconhecido/);
-    expect(() => hintView(src, "b")).toThrow(/participante b: não é o apresentador/);
-    expect(() => guessView(src, "a")).toThrow(/participante a: é o apresentador/);
-    expect(() => thanksView(src, "b")).toThrow(/não é o alvo do apresentador/);
+      expectError(
+        () => fn(src, "desconhecido"),
+        ViewError,
+        /participante desconhecido desconhecido/,
+      );
+    expectError(() => hintView(src, "b"), ViewError, /participante b: não é o apresentador/);
+    expectError(() => guessView(src, "a"), ViewError, /participante a: é o apresentador/);
+    expectError(() => thanksView(src, "b"), ViewError, /não é o alvo do apresentador/);
     const missing = { ...src, gifts: {} };
-    expect(() => thanksView(missing, "c")).toThrow(/presente indisponível/);
+    expectError(() => thanksView(missing, "c"), ViewError, /presente indisponível/);
     const closed = { ...src, turn: null };
     for (const fn of [hintView, guessView, thanksView])
-      expect(() => fn(closed, "a")).toThrow(/não há turno aberto/);
+      expectError(() => fn(closed, "a"), ViewError, /não há turno aberto/);
   });
 });

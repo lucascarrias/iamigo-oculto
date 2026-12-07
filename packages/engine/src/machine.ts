@@ -136,11 +136,24 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   const participants = validateConfig(config);
   const seating = participants.map((participant) => participant.id);
   const byId = new Map(participants.map((participant) => [participant.id, participant]));
+  // Capturados na criação: mudar o `config` depois não altera a partida.
+  const { id: matchId, seed } = config;
+  // Cópia dos perfis feita já na criação: se não for clonável, falha antes de qualquer evento.
+  const profiled = participants.map((participant, index) => {
+    try {
+      return {
+        id: participant.id,
+        profile: structuredClone(config.participants[index]?.profile) as P,
+      };
+    } catch {
+      throw new MachineStateError(`O perfil do participante ${participant.id} não é clonável`);
+    }
+  });
   const clock = config.clock;
   const readClock = (): string => clock().toISOString();
 
   const createdAt = readClock();
-  const rng = createRng(config.seed);
+  const rng = createRng(seed);
   const draw = drawCycle(seating, rng);
 
   const events: MatchEvent[] = [];
@@ -152,7 +165,7 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
   let requestCounter = 0;
 
   const source = (): ViewSource<P> => ({
-    participants: config.participants.map((entry) => ({ id: entry.id, profile: entry.profile })),
+    participants: profiled,
     cycle: draw.cycle,
     gifts,
     revealedTargets,
@@ -419,9 +432,9 @@ export function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P> {
       if (events[0]?.type !== "match_started")
         throw new MachineStateError("A partida ainda não começou");
       return parseMatch({
-        id: config.id,
+        id: matchId,
         schemaVersion: SCHEMA_VERSION,
-        seed: config.seed,
+        seed,
         createdAt,
         participants,
         events,
