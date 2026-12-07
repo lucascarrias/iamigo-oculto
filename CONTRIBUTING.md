@@ -27,4 +27,99 @@ Abra um pull request com o item do [roadmap](docs/ROADMAP.md), mostre como cada 
 
 O conteúdo oficial deve provocar o modelo, nunca pessoas. Não inclua política, fatos sobre fundadores ou funcionários além do nome, nem fatos sem fonte.
 
-## Guia de dossiês: em breve (M2-05)
+## Guia de dossiês
+
+Um dossiê é o arquivo que reúne o que o jogo sabe sobre um modelo: persona, fatos para as dicas e provocações. Para adicionar ou mudar um, edite `packages/dossiers/<id>.yaml` (o `id` é o nome do arquivo) e rode `pnpm dossiers:check`. O formato completo está no [SPEC §9](docs/SPEC.md).
+
+### Regra: provocar o modelo, nunca pessoas
+
+| Pode | Não pode |
+|---|---|
+| "O modelo erra a conta de letras em palavras longas." | Qualquer fato sobre fundador ou funcionário além do nome. |
+| "O laboratório lançou o modelo em março de 2024." | Opinião ou piada sobre política, partido ou governo. |
+| Zoar o jeito de responder, a verbosidade, a mania de pedir desculpas. | Fato sem fonte, boato ou "dizem que". |
+| Fato estável e verificável. | Dado instável: ranking, placar de benchmark, preço, número de usuários. |
+
+Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são modelos; pessoas ficam de fora.
+
+### Fatos e fontes
+
+- Todo fato tem `level`, `text` e `source`. A `source` é uma URL `https` que sustenta o fato.
+- Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Evite redes sociais, fóruns e blogs que não citam a origem.
+- Prefira links estáveis. O CI não busca os links, então fontes podem apodrecer; se você notar um link quebrado, corrija a fonte ou troque o fato.
+- Cada dossiê precisa de pelo menos 2 fatos de cada nível. A dica vira mais fácil a cada rodada:
+  - `obscure`: detalhe que quase ninguém sabe, por exemplo "O nome do laboratório vem de um termo de astronomia."
+  - `medium`: conhecido por quem acompanha o assunto, por exemplo "O modelo aceita janelas de contexto longas."
+  - `easy`: quase entrega a resposta, por exemplo "O laboratório fica no Vale do Silício." Mesmo assim, sem citar o nome do modelo (veja os aliases).
+
+### Aliases
+
+`aliases` lista os nomes pelos quais o modelo pode ser reconhecido: o nome curto, o do laboratório, apelidos comuns e grafias alternativas. Servem ao bloqueio de vazamento: uma fala que contém um alias é barrada, então esqueça um e a dica entrega a resposta. A comparação ignora maiúsculas e acentos, então não repita `Alfa` e `álfa`: o validador rejeita duplicatas.
+
+### Persona e provocações
+
+- `persona` descreve como o modelo fala e age no jogo, em uma ou duas frases. O jogador usa isso para interpretar o personagem.
+- `roast` é uma lista de provocações curtas, sobre o comportamento do modelo. O tom é de zoeira entre amigos: específico, bem-humorado, nunca cruel.
+- Todo texto é em português brasileiro.
+
+### Arquivos e mascotes
+
+```text
+packages/dossiers/
+  <id>.yaml          # um dossiê por modelo
+  mascots/<id>.svg   # avatar; opcionalmente <id>-pensando.svg
+  selections/*.yaml  # seleções de participantes (SPEC §10)
+```
+
+`avatar` e `avatarThinking` são caminhos relativos à pasta dos dossiês e os arquivos precisam existir. `color` é a cor do mascote, no formato `#RRGGBB`. Os mascotes são desenhos originais, licenciados como o resto do projeto (MIT): o repositório não distribui logos de empresas e não os aceita em pull requests.
+
+### Validar
+
+```sh
+pnpm dossiers:check
+```
+
+Sem erros, a saída é `Dossiês OK: N dossiê(s) e M seleção(ões) válidos.` Com erros, cada linha tem o formato `arquivo: campo: mensagem`, por exemplo `packages/dossiers/kimi.yaml: facts[2].source: source precisa ser uma URL https`. O campo indica onde corrigir (`facts[2]` é o terceiro fato). Os erros mais comuns: menos de 2 fatos em algum nível, `id` diferente do nome do arquivo, avatar que não existe no disco e alias duplicado.
+
+### Instâncias próprias
+
+Quem roda a própria instância pode apontar para outra pasta de dossiês: `node packages/dossiers/src/check.ts <pasta>` valida essa pasta. Nesse caso o conteúdo é responsabilidade de quem o usa, e o avatar aceita qualquer arquivo ([SPEC §9](docs/SPEC.md)). Estas regras valem para o conteúdo oficial deste repositório.
+
+### Exemplo completo
+
+O modelo e o laboratório abaixo são fictícios, e as fontes são URLs de exemplo. Num dossiê real, cada `source` precisa ser uma página que sustenta o fato.
+
+```yaml
+id: exemplo
+name: Exemplo
+lab: Laboratório Exemplo
+models: [exemplo-1, exemplo-mini]
+aliases: [exemplo, exemplo 1, Laboratório Exemplo, lab exemplo]
+persona: Animado e meio prolixo, adora listas numeradas e pede desculpas por tudo.
+facts:
+  - level: obscure
+    text: O nome do laboratório vem de uma palavra usada em livros de matemática.
+    source: https://example.com/laboratorio/nome
+  - level: obscure
+    text: O primeiro protótipo foi treinado só com textos em domínio público.
+    source: https://example.com/laboratorio/prototipo
+  - level: medium
+    text: A versão mini foi criada para rodar com custo menor.
+    source: https://example.com/modelos/mini
+  - level: medium
+    text: O modelo aceita contextos longos, de centenas de milhares de tokens.
+    source: https://example.com/modelos/contexto
+  - level: easy
+    text: O modelo foi anunciado em um evento aberto ao público.
+    source: https://example.com/noticias/anuncio
+  - level: easy
+    text: O laboratório mantém uma documentação pública para desenvolvedores.
+    source: https://example.com/docs
+roast:
+  - Pede desculpas antes de errar, para adiantar o serviço.
+  - Responde em dez tópicos quando bastava um "sim".
+avatar: mascots/exemplo.svg
+avatarThinking: mascots/exemplo-pensando.svg
+color: "#7A5CFA"
+```
+
