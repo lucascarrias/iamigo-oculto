@@ -1,0 +1,31 @@
+# Dossiê fictício, só para testes.
+id: epsilon
+name: Alfa
+lab: Laboratório Fictício
+models: [alfa-1, alfa-2]
+aliases: [alfa, Álfa Lab]
+persona: Calmo e metódico, fala devagar.
+facts:
+  - level: obscure
+    text: Fato obscuro um.
+    source: https://example.com/obscuro-1
+  - level: obscure
+    text: Fato obscuro dois.
+    source: https://example.com/obscuro-2
+  - level: medium
+    text: Fato médio um.
+    source: https://example.com/medio-1
+  - level: medium
+    text: Fato médio dois.
+    source: https://example.com/medio-2
+  - level: easy
+    text: Fato fácil um.
+    source: https://example.com/facil-1
+  - level: easy
+    text: Fato fácil dois.
+    source: https://example.com/facil-2
+roast:
+  - Responde antes de você terminar a pergunta.
+avatar: mascots/alfa.svg
+color: "#4F7CFF"
+avatarThinking: mascots/epsilon-pensando.svg

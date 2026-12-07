@@ -1,0 +1,5 @@
+id: ruim
+name: Ruim
+participants:
+  - { id: um, dossier: gama, model: alfa-1, provider: provedor }
+  - { id: dois, dossier: inexistente, model: x, provider: provedor }

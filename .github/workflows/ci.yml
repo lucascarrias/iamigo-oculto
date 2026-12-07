@@ -57,6 +57,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm dossiers:check
 
   commits:
     if: github.event_name == 'pull_request'

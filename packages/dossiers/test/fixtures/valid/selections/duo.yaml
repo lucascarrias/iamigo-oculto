@@ -1,0 +1,5 @@
+id: duo
+name: Duo
+participants:
+  - { id: alfa-a, dossier: alfa, model: alfa-1, provider: provedor }
+  - { id: alfa-b, dossier: alfa, model: alfa-2, provider: provedor }

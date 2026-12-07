@@ -353,8 +353,14 @@ facts:
     source: https://...
 roast:
   - Lê tudo e não esquece nada.
-avatar: mascots/kimi.svg
+avatar: mascots/kimi.svg               # caminho relativo à pasta dos dossiês
+avatarThinking: mascots/kimi-pensando.svg  # opcional, expressão "pensando"
+color: "#F3CF63"                       # cor do mascote, #RRGGBB
 ```
+
+- O `id` é igual ao nome do arquivo, e cada dossiê tem pelo menos 2 fatos de cada nível.
+- `color`, `avatar` e `avatarThinking` alimentam o player: `color` e `avatar` são copiados
+  para o participante na geração (§7); `avatar` e `avatarThinking` precisam existir no disco.
 
 - **Regra do repositório:** provocar o modelo, nunca pessoas. Não entram fatos sobre
   fundadores ou funcionários além do nome, política, nem nada que não tenha fonte.
