@@ -133,12 +133,15 @@ para poderem rodar no Node, no navegador (modo humano, no futuro) ou em outro ru
 ```ts
 interface Player {
   id: ParticipantId
-  chooseGift(view: GiftView): Promise<GiftChoice>      // { name, line }
-  giveHint(view: HintView): Promise<HintText>          // começa com "O meu amigo oculto"
-  guess(view: GuessView): Promise<GuessChoice>         // { target, quip? }
-  thank(view: ThanksView): Promise<ThanksText>
+  chooseGift(view: GiftView): Promise<Answer<GiftChoice>>   // { name, line }
+  giveHint(view: HintView): Promise<Answer<HintText>>       // começa com "O meu amigo oculto"
+  guess(view: GuessView): Promise<Answer<GuessChoice>>      // { target, quip? }
+  thank(view: ThanksView): Promise<Answer<ThanksText>>
 }
 ```
+
+`Answer<T> = { value: T; meta?: EventMeta }`: um jogador que não é LLM (como o `ScriptedPlayer`)
+não devolve `meta`; a engine copia o `meta` para o evento.
 
 ### 6.2 Interface do provedor
 

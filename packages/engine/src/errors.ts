@@ -18,3 +18,17 @@ export class ViewError extends Error {
     this.name = "ViewError";
   }
 }
+
+export class MachineStateError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MachineStateError";
+  }
+}
+
+export class PlayerContractError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PlayerContractError";
+  }
+}
