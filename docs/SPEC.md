@@ -193,11 +193,12 @@ function runMatch<P>(config: MatchConfig<P> & { players: readonly Player<P>[] })
 
 `createMatchMachine` é o núcleo síncrono: `pending()` devolve os pedidos do momento atual, cada
 um com a `PlayerView` da ação (§5), e `submit()` responde o lote inteiro, em qualquer ordem. O
-lote é validado por completo antes de emitir qualquer evento; resposta inválida gera erro e a
-partida não avança. `runMatch` é o laço assíncrono sobre a máquina: chama em paralelo os
-`Player`s de cada lote, entrega as respostas e devolve `toMatch()` ao fim. Quem emite os eventos
-é sempre a máquina, na ordem dos assentos, e não na ordem em que os jogadores respondem. `pending()` e
-`events` devolvem cópias, então alterá-las não afeta a partida.
+lote é validado por completo antes de emitir qualquer evento; resposta fora do contrato (§8)
+gera erro e a partida não avança; palpite com alvo fora dos candidatos não é erro (§8).
+`runMatch` é o laço assíncrono sobre a máquina: chama em paralelo os `Player`s de cada lote,
+entrega as respostas e devolve `toMatch()` ao fim. Quem emite os eventos é sempre a máquina, na
+ordem dos assentos, e não na ordem em que os jogadores respondem. `pending()` e `events`
+devolvem cópias, então alterá-las não afeta a partida.
 
 O `value` de cada resposta tem o formato da ação: `chooseGift` é `{ name, line }`; `giveHint` é
 um texto (§8); `guess` é `{ target, quip? }`; `thank` é um texto. Um `value` que foge disso,
@@ -212,20 +213,22 @@ falha com erro antes de emitir qualquer evento.
 
 O relógio é lido uma vez na criação, para o `createdAt` da partida, e depois uma vez por evento
 emitido, para o `at` dele (a criação já emite dois: `match_started` e `draw_completed`). Se o
-relógio lançar erro ou devolver um `Date` inválido, a criação falha com esse erro e nenhuma
-partida é devolvida.
+relógio lançar erro, a criação falha com esse mesmo erro; se devolver um `Date` inválido, falha
+com o `RangeError` de `toISOString`. Nos dois casos o erro não é embrulhado em
+`MachineStateError` e nenhuma partida é devolvida.
 
-Erros da engine, todos subclasses de `Error` com o nome da classe em `name`:
+Erros próprios da engine, todos subclasses de `Error` com o nome da classe em `name`:
 
 - `MatchValidationError`: `parseMatch` (e `toMatch`) recebeu uma partida fora do schema (§7).
-- `MachineStateError`: config inválido (id, semente, relógio, participantes ou perfil não
-  clonável) ou uso indevido da máquina (resposta a pedido desconhecido, duplicada ou lote
+- `MachineStateError`: config inválido (id, semente, relógio que não é função, participantes ou
+  perfil não clonável) ou uso indevido da máquina (resposta a pedido desconhecido, duplicada ou lote
   incompleto, `submit` depois do fim).
-- `PlayerContractError`: um `Player` violou o contrato (§8): `value` ou `meta` fora do formato.
+- `PlayerContractError`: um `Player` violou o contrato (§8): a resposta, o `value` ou o `meta`
+  fora do formato.
 - `PlayerSetupError`: `runMatch` recebeu jogadores que não casam com os participantes (sem id,
   duplicado, desconhecido ou faltando).
 - `ViewError`: a engine tentou montar uma `PlayerView` inconsistente com o estado da partida.
-- `DrawError`: o sorteio recebeu participantes inválidos (por exemplo, ids duplicados).
+- `DrawError`: `drawCycle`/`targetOf` receberam entrada inválida (por exemplo, ids duplicados).
 
 Para testes, `@iamigo/engine/testing` exporta `createScriptedPlayer(id, script)`: um `Player`
 que devolve respostas de um roteiro (listas `gifts`, `hints`, `guesses` e `thanks`, consumidas em
@@ -311,10 +314,10 @@ Regras exatas que a engine aplica às respostas:
 - **Limite da dica:** os 200 caracteres contam pontos de código Unicode, não unidades UTF-16.
   O `players` deve contar do mesmo jeito.
 - **Vazio:** um texto (dica, agradecimento, nome e frase do presente, `quip`) é vazio quando só
-  tem espaços em branco (`trim().length === 0`), inclusive a string vazia. O texto continua
-  guardado como foi enviado, sem `trim`. Um `quip` presente e vazio viola o contrato do Player;
-  um `quip` ausente é válido. O schema de eventos (§7) exige só `min(1)`: a engine nunca grava
-  um texto só de espaços, mas `parseMatch` aceita um arquivo que o contenha.
+  tem espaços em branco (`trim().length === 0`), inclusive a string vazia. Um `quip` presente e
+  vazio viola o contrato do Player; um `quip` ausente (ou `undefined`) é válido. O schema de
+  eventos (§7) exige só `min(1)`: a engine nunca grava um desses textos só com espaços, mas
+  `parseMatch` aceita um arquivo que o contenha.
 - **Prefixo e texto:** o prefixo "O meu amigo oculto" é verificado no texto bruto (um espaço
   no início é rejeitado). Os textos são guardados como foram enviados, sem `trim`.
 - **Formato exato:** o `value` deve ter exatamente o formato da ação, e a resposta deve ser
