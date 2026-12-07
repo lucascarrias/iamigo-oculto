@@ -88,7 +88,7 @@ describe("PlayerView", () => {
       expect(giftData.participants).toEqual(ids);
       expect(giftData.participants).not.toEqual(src.cycle);
       expect(giftData.target.id).toBe(next);
-      const gift = JSON.stringify(giftView(src, self));
+      const gift = JSON.stringify(giftData);
       expect(gift).toContain(`profile-${self}`);
       expect(gift).toContain(`profile-${next}`);
       for (const id of ids) {
@@ -193,14 +193,14 @@ describe("PlayerView", () => {
   it("rejeita participante desconhecido, turno ausente, papéis incorretos e presente ausente", () => {
     const src = source();
     for (const fn of [giftView, hintView, guessView, thanksView])
-      expect(() => fn(src, "desconhecido")).toThrow(ViewError);
-    expect(() => hintView(src, "b")).toThrow(ViewError);
-    expect(() => guessView(src, "a")).toThrow(ViewError);
-    expect(() => thanksView(src, "b")).toThrow(ViewError);
+      expect(() => fn(src, "desconhecido")).toThrow(/participante desconhecido desconhecido/);
+    expect(() => hintView(src, "b")).toThrow(/participante b: não é o apresentador/);
+    expect(() => guessView(src, "a")).toThrow(/participante a: é o apresentador/);
+    expect(() => thanksView(src, "b")).toThrow(/não é o alvo do apresentador/);
     const missing = { ...src, gifts: {} };
-    expect(() => thanksView(missing, "b")).toThrow(ViewError);
+    expect(() => thanksView(missing, "c")).toThrow(/presente indisponível/);
     const closed = { ...src, turn: null };
     for (const fn of [hintView, guessView, thanksView])
-      expect(() => fn(closed, "a")).toThrow(ViewError);
+      expect(() => fn(closed, "a")).toThrow(/não há turno aberto/);
   });
 });
