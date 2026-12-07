@@ -4,5 +4,5 @@
     "lib": ["es2024", "DOM"],
     "types": []
   },
-  "include": ["src", "test"]
+  "include": ["src/index.ts", "src/schema.ts", "test/schema.test.ts"]
 }

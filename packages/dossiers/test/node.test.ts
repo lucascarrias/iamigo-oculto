@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -55,12 +56,14 @@ describe("checkDossiersDir", () => {
     expect(checkDossiersDir(join(valid, "mascots"))).toMatchObject({ ok: true, dossiers: 0 });
   });
 
-  it("reporta uma linha por problema, com arquivo e campo", () => {
+  // A ordem dos arquivos é alfabética (readdir não garante ordem), então a lista é fixa.
+  it("reporta uma linha por problema, com arquivo e campo, em ordem alfabética de arquivo", () => {
     const result = checkDossiersDir(invalid);
     expect(result.ok).toBe(false);
     expect(result.dossiers).toBe(1);
     expect(lines(result.problems)).toEqual([
       "invalid/alfa.yaml: id: id precisa ser igual ao nome do arquivo (alfa)",
+      "invalid/epsilon.yaml: avatarThinking: arquivo não encontrado: mascots/epsilon-pensando.svg",
       "invalid/gama.yaml: avatar: arquivo não encontrado: mascots/gama.svg",
       expect.stringMatching(/^invalid\/quebrado\.yaml: \(arquivo\): YAML inválido: /),
       "invalid/selections/modelo.yaml: participants[1].model: modelo alfa-9 não está em models do dossiê delta",

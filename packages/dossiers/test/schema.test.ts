@@ -223,6 +223,17 @@ describe("selectionSchema", () => {
     });
   });
 
+  it("rejeita campo desconhecido dentro de um participante", () => {
+    const result = validateSelection({
+      ...validSelection(),
+      participants: [{ ...participant("a"), x: 1 }, participant("b")],
+    });
+    expect(result).toEqual({
+      ok: false,
+      problems: [{ path: "participants[0].x", message: "campo desconhecido" }],
+    });
+  });
+
   it("é estrita e exige todos os campos do participante", () => {
     const result = validateSelection({
       ...validSelection(),

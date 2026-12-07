@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // CLI `pnpm dossiers:check`: valida os dossiês e as seleções da pasta do pacote (ou da pasta
 // passada como argumento). Roda direto no Node 24, sem build: `node packages/dossiers/src/check.ts`.
 import { dirname, resolve } from "node:path";
