@@ -220,6 +220,12 @@ relógio lançar erro, a criação falha com esse mesmo erro; se devolver um `Da
 com o `RangeError` de `toISOString`. Nos dois casos o erro não é embrulhado em
 `MachineStateError` e nenhuma partida é devolvida.
 
+Um `submit()` que falha, por resposta fora do contrato ou por erro do relógio, deixa a máquina
+como estava: eventos, `pending()` e o estado do RNG não mudam, e o mesmo lote pode ser reenviado.
+Como as leituras do relógio feitas antes da falha não são reaproveitadas, o `at` dos eventos do
+reenvio é posterior ao de uma execução sem falha; por isso "mesma semente + mesmas respostas =
+mesmo log" vale salvo o `at`.
+
 Erros próprios da engine, todos subclasses de `Error` com o nome da classe em `name`:
 
 - `MatchValidationError`: `parseMatch` (e `toMatch`) recebeu uma partida fora do schema (§7).
