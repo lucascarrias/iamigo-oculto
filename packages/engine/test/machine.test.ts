@@ -759,11 +759,6 @@ describe("submit atômico quando o relógio falha", () => {
     return { ...faulty, machine };
   }
 
-  function finish(machine: MatchMachine<Profile>, config: MatchConfig<Profile>) {
-    while (!machine.finished) machine.submit(answersFor(machine, config));
-    return machine.toMatch();
-  }
-
   const withoutAt = (match: Match) => ({
     ...match,
     events: match.events.map(({ at: _at, ...event }) => event),
@@ -777,6 +772,66 @@ describe("submit atômico quando o relógio falha", () => {
     expect(ofType(reference.events, "match_finished")).toHaveLength(1);
   });
 
+  // Continua a partida retomada lado a lado com uma partida sem falha que chegou ao mesmo passo e
+  // recebeu as mesmas respostas: os pedidos (views e requestIds) têm de ser iguais a cada lote.
+  function lockstep(
+    step: Step,
+    answers: readonly ActionAnswer[],
+    machine: MatchMachine<Profile>,
+    config: MatchConfig<Profile>,
+  ): void {
+    const control = reach(step);
+    control.machine.submit(answers);
+    for (let guard = 0; !control.machine.finished; guard += 1) {
+      if (guard > 1000) throw new Error("partida de controle não terminou");
+      expect(machine.finished).toBe(false);
+      expect(machine.pending()).toEqual(control.machine.pending());
+      machine.submit(answersFor(machine, config));
+      control.machine.submit(answersFor(control.machine, control.config));
+    }
+    expect(machine.finished).toBe(true);
+    expect(machine.pending()).toEqual([]);
+    const resumed = machine.toMatch();
+    expect(withoutAt(resumed)).toEqual(withoutAt(control.machine.toMatch()));
+    expect(withoutAt(resumed)).toEqual(withoutAt(reference));
+    // Os `at` continuam crescentes: só pulam as leituras perdidas na tentativa que falhou.
+    const times = resumed.events.map((e) => Date.parse(e.at));
+    expect(times.every((t, i) => i === 0 || t > (times[i - 1] ?? t))).toBe(true);
+  }
+
+  // Submete com a falha armada, confere que a partida ficou exatamente como antes e retoma.
+  function failAndResume(
+    step: Step,
+    arm: (ctx: ReturnType<typeof reach>) => () => void,
+    expectError: (caught: unknown) => void,
+  ): void {
+    const ctx = reach(step);
+    const { machine, config } = ctx;
+    const answers = answersFor(machine, config);
+    const events = machine.events;
+    const pending = machine.pending();
+    const match = machine.toMatch();
+
+    const disarm = arm(ctx);
+    let caught: unknown;
+    try {
+      machine.submit(answers);
+    } catch (error) {
+      caught = error;
+    } finally {
+      disarm();
+    }
+    expectError(caught);
+
+    expect(machine.events).toEqual(events);
+    expect(machine.pending()).toEqual(pending);
+    expect(machine.toMatch()).toEqual(match);
+    expect(machine.finished).toBe(false);
+
+    machine.submit(answers);
+    lockstep(step, answers, machine, config);
+  }
+
   it.each(
     steps.flatMap((step) =>
       (["throw", "invalid"] as const).map((fault) => ({ name: step.name, step, fault })),
@@ -789,34 +844,58 @@ describe("submit atômico quando o relógio falha", () => {
     const readsInStep = probe.control.reads - before;
     expect(readsInStep).toBeGreaterThan(0);
 
-    for (let k = 1; k <= readsInStep; k += 1) {
-      const { machine, config, failAt } = reach(step);
-      const answers = answersFor(machine, config);
-      const events = machine.events;
-      const pending = machine.pending();
-      const match = machine.toMatch();
-
-      failAt(k, fault);
-      let caught: unknown;
-      try {
-        machine.submit(answers);
-      } catch (error) {
-        caught = error;
-      }
-      if (fault === "throw") expect(caught).toBe(clockError);
-      else expect(caught).toBeInstanceOf(RangeError);
-
-      expect(machine.events).toEqual(events);
-      expect(machine.pending()).toEqual(pending);
-      expect(machine.toMatch()).toEqual(match);
-      expect(machine.finished).toBe(false);
-
-      machine.submit(answers);
-      const resumed = finish(machine, config);
-      expect(withoutAt(resumed)).toEqual(withoutAt(reference));
-      // Os `at` continuam crescentes: só pulam as leituras perdidas na tentativa que falhou.
-      const times = resumed.events.map((e) => Date.parse(e.at));
-      expect(times.every((t, i) => i === 0 || t > (times[i - 1] ?? t))).toBe(true);
-    }
+    for (let k = 1; k <= readsInStep; k += 1)
+      failAndResume(
+        step,
+        ({ failAt }) => {
+          failAt(k, fault);
+          return () => failAt(0, fault);
+        },
+        (caught) => {
+          if (fault === "throw") expect(caught).toBe(clockError);
+          else expect(caught).toBeInstanceOf(RangeError);
+        },
+      );
   });
+
+  // Falha sem relógio: `structuredClone` (usado pelas views ao copiar perfis) lança na k-ésima
+  // chamada dentro do `submit`. Na dica, a falha no 2º palpiteiro vem depois de `request()` já ter
+  // contado o pedido do 1º, então também cobre a restauração de `requestCounter`.
+  const cloneError = new Error("clone quebrado");
+  function spyClone(failOn: number) {
+    const original = globalThis.structuredClone;
+    const counter = { calls: 0 };
+    globalThis.structuredClone = ((value: unknown, options?: StructuredSerializeOptions) => {
+      counter.calls += 1;
+      if (counter.calls === failOn) throw cloneError;
+      return original(value, options);
+    }) as typeof structuredClone;
+    return { counter, restore: () => (globalThis.structuredClone = original) };
+  }
+
+  it.each(steps.map((step) => ({ name: step.name, step })))(
+    "passo $name com falha fora do relógio: volta ao estado anterior e retoma igual",
+    ({ step }) => {
+      const probe = reach(step);
+      const answers = answersFor(probe.machine, probe.config);
+      const spy = spyClone(0);
+      try {
+        probe.machine.submit(answers);
+      } finally {
+        spy.restore();
+      }
+      const clonesInStep = spy.counter.calls;
+      // O último agradecimento não monta views; os outros passos montam.
+      if (step.name === "último agradecimento") expect(clonesInStep).toBe(0);
+      else expect(clonesInStep).toBeGreaterThan(0);
+      if (step.name === "dica") expect(clonesInStep).toBeGreaterThan(N);
+
+      for (let k = 1; k <= clonesInStep; k += 1)
+        failAndResume(
+          step,
+          () => spyClone(k).restore,
+          (caught) => expect(caught).toBe(cloneError),
+        );
+    },
+  );
 });
