@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do Mistral, feliz</title>
+  <g transform="rotate(-10 24 28)"><rect x="18.5" y="3" width="11" height="28" rx="5.5" fill="#F59AA6" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/><rect x="21.8" y="8" width="4.4" height="17" rx="2.2" fill="#FFFFFF" fill-opacity="0.55"/></g>
+  <g transform="rotate(10 40 28)"><rect x="34.5" y="3" width="11" height="28" rx="5.5" fill="#F59AA6" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/><rect x="37.8" y="8" width="4.4" height="17" rx="2.2" fill="#FFFFFF" fill-opacity="0.55"/></g>
+  <ellipse cx="32" cy="41" rx="21" ry="17.5" fill="#F59AA6" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24.5" cy="38" r="3.1" fill="#1F2433"/><circle cx="25.585" cy="36.76" r="1.12" fill="#FFFFFF"/><circle cx="39.5" cy="38" r="3.1" fill="#1F2433"/><circle cx="40.585" cy="36.76" r="1.12" fill="#FFFFFF"/>
+  <ellipse cx="19" cy="45" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="45" cy="45" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/>
+  <path d="M29.8 43.3 L34.2 43.3 L32 45.8 Z" fill="#C8432F" stroke="#C8432F" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M28 48 Q30 50.5 32 47.5 Q34 50.5 36 48" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

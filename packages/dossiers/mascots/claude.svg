@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do Claude, feliz</title>
+  <ellipse cx="17" cy="15" rx="4.5" ry="5" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="47" cy="15" rx="4.5" ry="5" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 23 Q14 12 32 12 Q50 12 50 23 L52 46 Q52 58 32 58 Q12 58 12 46 Z" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="32" cy="46.5" rx="15" ry="9.5" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="25.5" y="38.5" width="13" height="5.5" rx="2.75" fill="#1F2433"/>
+  <path d="M32 44 L32 47" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.5 29 Q22 25 25.5 29" fill="none" stroke="#1F2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 29 Q42 25 45.5 29" fill="none" stroke="#1F2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="16.5" cy="35" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="47.5" cy="35" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/>
+  <path d="M27.5 47 Q30 50.5 32 47 Q34 50.5 36.5 47" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

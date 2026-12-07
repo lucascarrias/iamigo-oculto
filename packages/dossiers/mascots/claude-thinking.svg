@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do Claude, pensando</title>
+  <ellipse cx="17" cy="15" rx="4.5" ry="5" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="47" cy="15" rx="4.5" ry="5" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 23 Q14 12 32 12 Q50 12 50 23 L52 46 Q52 58 32 58 Q12 58 12 46 Z" fill="#F5B27A" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="32" cy="46.5" rx="15" ry="9.5" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="25.5" y="38.5" width="13" height="5.5" rx="2.75" fill="#1F2433"/>
+  <path d="M32 44 L32 47" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23.2" cy="26.6" r="2.6" fill="#1F2433"/><circle cx="24.11" cy="25.560000000000002" r="0.94" fill="#FFFFFF"/><circle cx="43.2" cy="26.6" r="2.6" fill="#1F2433"/><circle cx="44.11" cy="25.560000000000002" r="0.94" fill="#FFFFFF"/><path d="M18.5 25.5 L25.5 25.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.5 25.5 L45.5 25.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20 Q43 16.5 47 19" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.5 49 L35 48.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
