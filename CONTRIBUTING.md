@@ -36,9 +36,8 @@ Um dossiê é o arquivo que reúne o que o jogo sabe sobre um modelo: persona, f
 | Pode | Não pode |
 |---|---|
 | "O modelo erra a conta de letras em palavras longas." | Qualquer fato sobre fundador ou funcionário além do nome. |
-| "O laboratório lançou o modelo em março de 2024." | Opinião ou piada sobre política, partido ou governo. |
+| "O laboratório lançou o modelo em março de 2024." | Qualquer coisa sobre política. |
 | Zoar o jeito de responder, a verbosidade, a mania de pedir desculpas. | Fato sem fonte, boato ou "dizem que". |
-| Fato estável e verificável. | Dado instável: ranking, placar de benchmark, preço, número de usuários. |
 
 Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são modelos; pessoas ficam de fora.
 
@@ -46,15 +45,15 @@ Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são m
 
 - Todo fato tem `level`, `text` e `source`. A `source` é uma URL `https` que sustenta o fato.
 - Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Evite redes sociais, fóruns e blogs que não citam a origem.
-- Prefira links estáveis. O CI não busca os links, então fontes podem apodrecer; se você notar um link quebrado, corrija a fonte ou troque o fato.
+- Evite dados instáveis (ranking, placar de benchmark, preço, número de usuários) e prefira links estáveis. O CI não busca os links, então fontes podem apodrecer; se você notar um link quebrado, corrija a fonte ou troque o fato.
 - Cada dossiê precisa de pelo menos 2 fatos de cada nível. A dica vira mais fácil a cada rodada:
   - `obscure`: detalhe que quase ninguém sabe, por exemplo "O nome do laboratório vem de um termo de astronomia."
   - `medium`: conhecido por quem acompanha o assunto, por exemplo "O modelo aceita janelas de contexto longas."
-  - `easy`: quase entrega a resposta, por exemplo "O laboratório fica no Vale do Silício." Mesmo assim, sem citar o nome do modelo (veja os aliases).
+  - `easy`: quase entrega a resposta, por exemplo "O laboratório fica no Vale do Silício." Mesmo assim, evite citar o nome ou apelidos do modelo: uma dica derivada disso seria barrada (veja os aliases).
 
 ### Aliases
 
-`aliases` lista os nomes pelos quais o modelo pode ser reconhecido: o nome curto, o do laboratório, apelidos comuns e grafias alternativas. Servem ao bloqueio de vazamento: uma fala que contém um alias é barrada, então esqueça um e a dica entrega a resposta. A comparação ignora maiúsculas e acentos, então não repita `Alfa` e `álfa`: o validador rejeita duplicatas.
+`aliases` lista os nomes pelos quais o modelo pode ser reconhecido: o nome curto, o do laboratório, apelidos comuns e grafias alternativas. Servem ao bloqueio de vazamento: uma dica que contém um alias é barrada (sem diferenciar maiúsculas e acentos). Se faltar um, a dica pode entregar a resposta. Por isso, não repita `Alfa` e `álfa`: o validador rejeita duplicatas.
 
 ### Persona e provocações
 
@@ -79,11 +78,11 @@ packages/dossiers/
 pnpm dossiers:check
 ```
 
-Sem erros, a saída é `Dossiês OK: N dossiê(s) e M seleção(ões) válidos.` Com erros, cada linha tem o formato `arquivo: campo: mensagem`, por exemplo `packages/dossiers/kimi.yaml: facts[2].source: source precisa ser uma URL https`. O campo indica onde corrigir (`facts[2]` é o terceiro fato). Os erros mais comuns: menos de 2 fatos em algum nível, `id` diferente do nome do arquivo, avatar que não existe no disco e alias duplicado.
+Sem erros, a saída é `Dossiês OK: N dossiê(s) e M seleção(ões) válidos.` Com erros, cada linha tem o formato `arquivo: campo: mensagem`, por exemplo `packages/dossiers/kimi.yaml: facts[2].source: source precisa ser uma URL https`; a última linha resume: `Dossiês com N problema(s).` O campo indica onde corrigir (`facts[2]` é o terceiro fato). Os erros mais comuns: menos de 2 fatos em algum nível, `id` diferente do nome do arquivo, avatar que não existe no disco e alias duplicado.
 
 ### Instâncias próprias
 
-Quem roda a própria instância pode apontar para outra pasta de dossiês: `node packages/dossiers/src/check.ts <pasta>` valida essa pasta. Nesse caso o conteúdo é responsabilidade de quem o usa, e o avatar aceita qualquer arquivo ([SPEC §9](docs/SPEC.md)). Estas regras valem para o conteúdo oficial deste repositório.
+Quem roda a própria instância pode apontar para outra pasta de dossiês: `node packages/dossiers/src/check.ts <pasta>` valida essa pasta. Nesse caso o conteúdo é responsabilidade de quem o usa, e o avatar aceita qualquer arquivo ([SPEC §9](docs/SPEC.md)). As regras de conteúdo acima valem para o conteúdo oficial deste repositório; o formato continua sendo checado pelo validador.
 
 ### Exemplo completo
 
