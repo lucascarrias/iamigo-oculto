@@ -145,3 +145,69 @@ button,
   padding: 16px;
   color: var(--muted);
 }
+
+/* Lista de partidas e estados de carga */
+.estado {
+  margin: 16px 0;
+  color: var(--muted);
+}
+
+.estado .btn,
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: var(--shadow-chapada);
+  cursor: pointer;
+}
+
+.voltar {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+}
+
+.partidas {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.partida {
+  display: grid;
+  gap: 8px;
+  min-height: var(--touch-min);
+  padding: 12px 16px;
+  background: var(--surface);
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-chapada);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 2px 10px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  background: var(--stage-floor);
+  font-size: 14px;
+  font-weight: 700;
+}

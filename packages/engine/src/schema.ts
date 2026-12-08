@@ -5,6 +5,7 @@ export const SCHEMA_VERSION = 1 as const;
 export const MIN_PARTICIPANTS = 3;
 export const MAX_PARTICIPANTS = 12;
 
+export const matchIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 export const participantIdSchema = z.string().min(1);
 export const participantSchema = z.strictObject({
   id: participantIdSchema,
@@ -128,7 +129,7 @@ export const matchEventSchema = z.discriminatedUnion("type", [
 
 export const matchSchema = z
   .strictObject({
-    id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+    id: matchIdSchema,
     schemaVersion: z.literal(SCHEMA_VERSION),
     seed: z.string(),
     createdAt: z.iso.datetime(),
@@ -289,6 +290,53 @@ export function parseMatch(input: unknown): Match {
   if (!result.success) {
     throw new MatchValidationError(
       `Partida inválida: ${result.error.issues.map((issue) => `${issue.path.join(".") || "raiz"}: ${issue.code === "custom" ? issue.message : "valor inválido"}`).join("; ")}`,
+    );
+  }
+  return result.data;
+}
+
+// Índice de partidas (`matches/index.json`, SPEC §7): lido pelo `web` para listar partidas.
+export const matchIndexEntrySchema = z.strictObject({
+  id: matchIdSchema,
+  createdAt: z.iso.datetime(),
+  participants: z
+    .array(
+      z.strictObject({
+        id: participantIdSchema,
+        name: z.string().min(1),
+        color: z
+          .string()
+          .regex(/^#[0-9A-Fa-f]{6}$/)
+          .optional(),
+      }),
+    )
+    .min(1),
+});
+export const matchIndexSchema = z
+  .strictObject({
+    version: z.literal(SCHEMA_VERSION),
+    matches: z.array(matchIndexEntrySchema),
+  })
+  .superRefine((index, ctx) => {
+    const seen = new Set<string>();
+    index.matches.forEach((entry, i) => {
+      if (seen.has(entry.id))
+        ctx.addIssue({
+          code: "custom",
+          path: ["matches", i, "id"],
+          message: "Identificador de partida duplicado",
+        });
+      seen.add(entry.id);
+    });
+  });
+export type MatchIndexEntry = z.infer<typeof matchIndexEntrySchema>;
+export type MatchIndex = z.infer<typeof matchIndexSchema>;
+
+export function parseMatchIndex(input: unknown): MatchIndex {
+  const result = matchIndexSchema.safeParse(input);
+  if (!result.success) {
+    throw new MatchValidationError(
+      `Índice de partidas inválido: ${result.error.issues.map((issue) => `${issue.path.join(".") || "raiz"}: ${issue.code === "custom" ? issue.message : "valor inválido"}`).join("; ")}`,
     );
   }
   return result.data;
