@@ -21,4 +21,8 @@ describe("stage.css", () => {
   it("palco parado (saltos) não tem transição", () => {
     expect(css).toMatch(/\.stage--still \.seat\s*\{\s*transition:\s*none;/);
   });
+
+  it("altura fixa de 470 px, a mesma da geometria", () => {
+    expect(css).toMatch(/\.stage\s*\{[^}]*height:\s*470px;/);
+  });
 });

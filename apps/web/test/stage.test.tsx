@@ -80,6 +80,8 @@ describe("Stage", () => {
     expect(styleVar(seatEl(container, presenter), "--x")).toBe("135px");
     expect(styleVar(seatEl(container, target), "--x")).toBe("255px");
     expect(styleVar(seatEl(container, target), "--y")).toBe("420px");
+    expect(styleVar(seatEl(container, presenter), "--s")).toBe("1.15");
+    expect(styleVar(seatEl(container, target), "--s")).toBe("1");
     const empty = [...container.querySelectorAll("[data-empty-seat]")].map((e) =>
       e.getAttribute("data-empty-seat"),
     );
@@ -251,7 +253,8 @@ describe("posições no palco", () => {
           const spot = front.findIndex((p) => at.x === `${p.x}px` && at.y === `${p.y}px`);
           if (spot >= 0 && scene.center.length > 0) {
             atFront[spot] = seat.id;
-            expect(styleVar(el, "--s")).toBe("1.15");
+            // Apresentador (primeiro da frente) em 1,15; o alvo fica em 1.
+            expect(styleVar(el, "--s")).toBe(spot === 0 ? "1.15" : "1");
           } else {
             const point = home[index] as { x: number; y: number };
             expect(at, `passo ${i}, ${seat.id}`).toEqual({ x: `${point.x}px`, y: `${point.y}px` });

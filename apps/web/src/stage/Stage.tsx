@@ -57,7 +57,8 @@ export function Stage({ scene, participants, animate = true }: StageProps) {
               seat={seat}
               dossier={dossierOf.get(seat.id) ?? null}
               position={position}
-              scale={atCenter ? CENTER_SCALE : 1}
+              // Só o apresentador cresce na frente (tela 3); o alvo fica em 1 e é marcado pelo anel azul.
+              scale={centerIndex === 0 ? CENTER_SCALE : 1}
               center={atCenter}
               highlight={scene.target !== null && scene.target === seat.id}
             />

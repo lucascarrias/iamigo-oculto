@@ -3,8 +3,8 @@ import type { SceneSeat } from "../scene/scene.ts";
 import type { Point } from "./geometry.ts";
 import { mascotUrl } from "./mascots.ts";
 
-// Cor neutra quando o participante não tem cor.
-const FALLBACK_COLOR = "#DCE2EF";
+// Cor neutra (token --track) quando o participante não tem cor.
+const FALLBACK_COLOR = "var(--track)";
 
 const STATE_LABEL: Record<SceneSeat["state"], string | null> = {
   idle: null,

@@ -1,9 +1,11 @@
 /* Palco mobile em ferradura (docs/design/README.md e docs/design/mobile/*.html). */
 .stage {
   position: relative;
-  /* 390 x 470 fixos (coordenadas do design); centralizado no slot do palco. */
+  /* 390 x 470 fixos (coordenadas do design); centralizado no slot do palco. A geometria
+     (geometry.ts, STAGE_WIDTH/STAGE_HEIGHT) assume exatamente 470 px: não depende de
+     --palco-height, para mudar esse token sem deslocar os assentos. */
   width: 390px;
-  height: var(--palco-height, 470px);
+  height: 470px;
   left: 50%;
   margin-left: -195px;
   background: var(--surface);

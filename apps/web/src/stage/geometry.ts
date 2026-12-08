@@ -4,8 +4,11 @@
 export type Point = { x: number; y: number };
 
 export const STAGE_WIDTH = 390;
+// Altura fixa do palco: as posições de referência só valem com 470 px (o mesmo valor de
+// --palco-height em tokens.css e da altura de .stage em stage.css).
 export const STAGE_HEIGHT = 470;
 export const AVATAR_SIZE = 44;
+// Escala do apresentador na frente do palco (o alvo ao lado dele fica em 1).
 export const CENTER_SCALE = 1.15;
 export const MIN_SEATS = 3;
 export const MAX_SEATS = 12;
