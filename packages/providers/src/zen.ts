@@ -4,6 +4,8 @@
 // - Família do modelo: override `models` → catálogo `/models` (buscado uma vez) → tabela estática.
 // - Saída estruturada nativa quando o catálogo diz que o modelo suporta; senão, JSON pedido no
 //   prompt e extraído de forma tolerante.
+// - Família `responses` (OpenAI, modo estrito): todas as propriedades vão em `required`, e as
+//   opcionais viram anuláveis (`zen/strict.ts`).
 // - Custo: `usage.cost` informado pelo Zen; na falta, calculado com o preço do catálogo
 //   (aproximado: sem cache nem contexto longo); sem preço, `costUsd` é omitido.
 // - A chave só vai nos cabeçalhos HTTP; nunca em mensagens de erro, `cause` ou logs.
@@ -32,6 +34,7 @@ import {
 import { parseError, toProviderError } from "./zen/errors.ts";
 import { extractJson } from "./zen/json.ts";
 import { createSemaphore } from "./zen/semaphore.ts";
+import { toOpenAIStrictSchema } from "./zen/strict.ts";
 
 export {
   parseZenCatalog,
@@ -43,6 +46,7 @@ export {
 } from "./zen/catalog.ts";
 export { parseRetryAfter } from "./zen/errors.ts";
 export { extractJson } from "./zen/json.ts";
+export { toOpenAIStrictSchema } from "./zen/strict.ts";
 
 export const ZEN_PROVIDER_ID = "opencode-zen";
 /** Base dos endpoints de inferência (doc: Console › Inference API). */
@@ -109,6 +113,11 @@ export function stripSchemaKeyword(schema: Record<string, unknown>): Record<stri
   if (!Object.hasOwn(schema, "$schema")) return schema;
   const { $schema: _ignored, ...rest } = schema;
   return rest;
+}
+
+/** Schema da saída nativa: a família `responses` (OpenAI) exige o formato do modo estrito. */
+function nativeSchema(schema: Record<string, unknown>, family: ZenFamily): Record<string, unknown> {
+  return family === "responses" ? toOpenAIStrictSchema(schema) : schema;
 }
 
 function toUsage(usage: LanguageModelUsage | undefined, info: ZenModelInfo): Usage {
@@ -262,7 +271,7 @@ export function createZenProvider(options: ZenProviderOptions): LlmProvider {
           // Sem log global do SDK: o pacote não escreve no console.
           onWarning: () => {},
           ...(native && schema !== undefined
-            ? { output: Output.object({ schema: jsonSchema(schema) }) }
+            ? { output: Output.object({ schema: jsonSchema(nativeSchema(schema, info.family)) }) }
             : {}),
         });
         text = result.text;
