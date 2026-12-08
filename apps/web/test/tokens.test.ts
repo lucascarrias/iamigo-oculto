@@ -28,6 +28,19 @@ describe("tokens.css", () => {
     expect(match?.[1]).toMatch(value);
   });
 
+  it("botões dos controles: voltar/avançar 48 px, play 60 px (alvo >= 44 px)", () => {
+    const size = (selector: string) => {
+      const block = new RegExp(`\\.${selector}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+      return [/(?<!-)width:\s*(\d+)px/, /(?<!-)height:\s*(\d+)px/].map((re) =>
+        Number(re.exec(block)?.[1]),
+      );
+    };
+    expect(size("ctrl-step")).toEqual([48, 48]);
+    expect(size("ctrl-play")).toEqual([60, 60]);
+    expect(/\.progress\s*\{[^}]*height:\s*6px/.test(css)).toBe(true);
+    expect(/\.controles\s*\{[^}]*height:\s*var\(--controles-height\)/.test(css)).toBe(true);
+  });
+
   it("respeita prefers-reduced-motion", () => {
     expect(css).toContain("prefers-reduced-motion");
   });
