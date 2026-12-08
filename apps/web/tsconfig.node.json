@@ -4,12 +4,6 @@
     "lib": ["es2024"],
     "types": ["node", "vite/client"]
   },
-  "include": [
-    "vite.config.ts",
-    "scripts",
-    "test/load.test.ts",
-    "test/matches-plugin.test.ts",
-    "test/route.test.ts",
-    "test/tokens.test.ts"
-  ]
+  "include": ["vite.config.ts", "scripts", "test/**/*.ts"],
+  "exclude": ["test/components.test.tsx"]
 }
