@@ -5,6 +5,7 @@ import { usePlayer } from "../hooks/usePlayer.ts";
 import { buildBeats } from "../scene/beats.ts";
 import { type Scene, sceneAt } from "../scene/scene.ts";
 import { Controls } from "./Controls.tsx";
+import { FaixaCards } from "./FaixaCards.tsx";
 import { ErrorState, useLoad } from "./MatchList.tsx";
 import { PalcoPlaceholder } from "./PalcoPlaceholder.tsx";
 
@@ -76,9 +77,12 @@ function MatchPlayer({ match }: { match: Match }) {
       rodada={<TurnBadge scene={scene} />}
       palco={<PalcoPlaceholder scene={scene} />}
       faixa={
-        <p className="narracao" aria-live="polite">
-          {scene.narration}
-        </p>
+        <>
+          <p className="narracao" aria-live="polite">
+            {scene.narration}
+          </p>
+          <FaixaCards scene={scene} />
+        </>
       }
       controles={<Controls {...player} />}
     />

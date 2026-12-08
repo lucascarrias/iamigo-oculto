@@ -162,11 +162,15 @@ describe("Stage", () => {
     expect(intro.container.querySelectorAll("[data-mark='revealed']")).toHaveLength(0);
   });
 
-  it("tem a camada vazia dos balões (M5-05)", () => {
-    const { container } = renderStage(match, firstBeat("hint"));
+  it("a camada dos balões tem um mini-balão por item da cena e o balão principal", () => {
+    const { scene, container } = renderStage(match, firstBeat("hint"));
     const layer = container.querySelector("[data-layer='balloons']");
     expect(layer).not.toBeNull();
-    expect(layer?.childElementCount).toBe(0);
+    expect(layer?.querySelectorAll("[data-mini]")).toHaveLength(scene.miniBalloons.length);
+    expect(layer?.querySelectorAll("[data-balloon]")).toHaveLength(1);
+    cleanup();
+    const intro = renderStage(match, 0);
+    expect(intro.container.querySelector("[data-layer='balloons']")?.childElementCount).toBe(0);
   });
 
   it.each(FIXTURE_NAMES)("renderiza todos os passos de %s sem erro", (name) => {
@@ -188,11 +192,11 @@ describe("Stage só mostra a cena", () => {
     expect(Object.keys(props).sort()).toEqual(["participants", "scene"]);
   });
 
-  it("o texto do palco é só o nome dos assentos, em todos os passos", () => {
+  it("o texto dos assentos é só o nome deles, em todos os passos (balões: balloons.test.tsx)", () => {
     const names = match.participants.map((p) => p.name);
     for (let i = 0; i < beats.length; i++) {
       const { container, unmount } = renderStage(match, i);
-      expect(container.textContent).toBe(names.join(""));
+      expect(container.querySelector(".stage__seats")?.textContent).toBe(names.join(""));
       unmount();
     }
   });

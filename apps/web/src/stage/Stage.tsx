@@ -1,5 +1,7 @@
 import type { ParticipantId } from "@iamigo/engine";
 import type { CSSProperties } from "react";
+import { Balloon } from "../components/Balloon.tsx";
+import { MiniBalloon } from "../components/MiniBalloon.tsx";
 import type { Scene } from "../scene/scene.ts";
 import { CENTER_SCALE, centerPositions, seatPositions } from "./geometry.ts";
 import { Seat } from "./Seat.tsx";
@@ -65,8 +67,20 @@ export function Stage({ scene, participants, animate = true }: StageProps) {
           );
         })}
       </ul>
-      {/* Camada dos balões: preenchida na M5-05. */}
-      <div className="stage__balloons" data-layer="balloons" />
+      {/* Camada dos balões: mini-balões sobre os assentos e o balão principal. A chave inclui o
+          passo para o "pop" tocar a cada passo. Sem aria-live: quem anuncia é a narração. */}
+      <div className="stage__balloons" data-layer="balloons">
+        {scene.miniBalloons.map((balloon) => (
+          <MiniBalloon
+            key={`${scene.progress.index}-${balloon.seat}`}
+            scene={scene}
+            balloon={balloon}
+          />
+        ))}
+        {scene.mainBalloon ? (
+          <Balloon key={scene.progress.index} scene={scene} balloon={scene.mainBalloon} />
+        ) : null}
+      </div>
     </div>
   );
 }
