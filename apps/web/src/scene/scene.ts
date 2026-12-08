@@ -260,6 +260,7 @@ export function sceneAt(match: Match, beatIndex: number): Scene {
   if (afterReveal && target !== null) {
     for (const id of ids) {
       if (id === presenter || !turnGuesses.some((event) => event.by === id)) continue;
+      // Acerto = qualquer rodada do turno acertou o alvo (primeiro acerto pontua, SPEC 4.6); o protótipo colore pela última rodada.
       const hit = turnGuesses.some((event) => event.by === id && event.target === target);
       guessResults.push({ seat: id, result: hit ? "hit" : "miss" });
     }
