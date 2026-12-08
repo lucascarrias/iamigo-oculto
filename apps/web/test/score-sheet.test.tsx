@@ -382,12 +382,44 @@ describe("bottom sheet", () => {
 });
 
 describe("MatchPage", () => {
-  it("topo tem o botão Placar e a seção do desktop vem depois da faixa", async () => {
+  // matchMedia falso com largura fixa (o happy-dom responde como desktop).
+  const original = window.matchMedia;
+  const fakeWidth = (desktop: boolean) => {
+    window.matchMedia = ((query: string) => ({
+      matches: query === DESKTOP_QUERY && desktop,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+  };
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
+  it("mobile: topo tem o botão Placar, sem a seção do desktop", async () => {
+    fakeWidth(false);
     render(<MatchPage id="prototipo" fetchFn={async () => new Response(fixture)} />);
     const button = await screen.findByRole("button", { name: "Placar" });
     expect(button.closest('[data-slot="placar"]')).toBeTruthy();
+    expect(document.querySelector('[data-slot="placar-secao"]')).toBeNull();
+    expect(document.querySelector(".placar--secao")).toBeNull();
+    expect(document.querySelector(".stage")?.getAttribute("data-layout")).toBe("mobile");
+  });
+
+  it("desktop: seção fixa depois da faixa e dos controles, sem botão Placar nem diálogo", async () => {
+    fakeWidth(true);
+    render(<MatchPage id="prototipo" fetchFn={async () => new Response(fixture)} />);
+    await screen.findByRole("list", { name: "Assentos" });
+    expect(screen.queryByRole("button", { name: "Placar" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
     const section = document.querySelector('[data-slot="placar-secao"]');
     expect(section?.querySelector(".placar--secao")).toBeTruthy();
-    expect(section?.previousElementSibling?.getAttribute("data-slot")).toBe("faixa");
+    expect(screen.getByRole("region", { name: "Placar de detetives" })).toBeTruthy();
+    // Ordem do DOM = ordem visual: faixa, controles (ao lado) e o placar embaixo.
+    expect(section?.previousElementSibling?.getAttribute("data-slot")).toBe("controles");
+    expect(section?.previousElementSibling?.previousElementSibling?.getAttribute("data-slot")).toBe(
+      "faixa",
+    );
+    expect(document.querySelector(".stage")?.getAttribute("data-layout")).toBe("desktop");
   });
 });

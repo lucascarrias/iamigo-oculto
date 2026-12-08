@@ -3,7 +3,13 @@ import { type CSSProperties, useEffect, useRef } from "react";
 import { Balloon } from "../components/Balloon.tsx";
 import { MiniBalloon } from "../components/MiniBalloon.tsx";
 import type { Scene } from "../scene/scene.ts";
-import { CENTER_SCALE, centerPositions, seatPositions } from "./geometry.ts";
+import {
+  centerPositions,
+  STAGE_LAYOUTS,
+  type StageLayoutName,
+  seatPositions,
+  seatScale,
+} from "./geometry.ts";
 import { Seat } from "./Seat.tsx";
 import "./stage.css";
 
@@ -11,10 +17,13 @@ import "./stage.css";
 // Nada de eventos da partida: tudo o que aparece vem da `Scene` (SPEC §7).
 export type StageParticipant = { id: ParticipantId; dossier: string };
 // `animate: false` troca de lugar sem a transição (saltos na reprodução, capturas de tela).
+// `layout`: "mobile" (ferradura, 390 x 470) ou "desktop" (semicírculo, 1200 x 720); só muda a
+// geometria e as medidas (classe stage--desktop), o comportamento é o mesmo.
 export type StageProps = {
   scene: Scene;
   participants: readonly StageParticipant[];
   animate?: boolean;
+  layout?: StageLayoutName;
 };
 
 // Extrai só os campos que o palco usa (o chamador não precisa passar o participante inteiro).
@@ -44,25 +53,36 @@ function useBalloonsAfterMove(scene: Scene, animate: boolean): boolean {
   return delayed;
 }
 
-export function Stage({ scene, participants, animate = true }: StageProps) {
+export function Stage({ scene, participants, animate = true, layout = "mobile" }: StageProps) {
   const afterMove = useBalloonsAfterMove(scene, animate);
-  const home = seatPositions(scene.seats.length);
-  const front = centerPositions(scene.center.length);
+  const geometry = STAGE_LAYOUTS[layout];
+  const home = seatPositions(scene.seats.length, geometry);
+  const front = centerPositions(scene.center.length, geometry);
+  // Escala dos assentos fora da frente: 1, menos no desktop com 11 ou 12 assentos.
+  const homeScale = seatScale(scene.seats.length, geometry);
   const dossierOf = new Map(participants.map((p) => [p.id, p.dossier]));
+  const className = [
+    "stage",
+    layout === "desktop" ? "stage--desktop" : "",
+    animate ? "" : "stage--still",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className={animate ? "stage" : "stage stage--still"} data-kind={scene.kind}>
+    <div className={className} data-kind={scene.kind} data-layout={layout}>
       <div className="stage__light" aria-hidden="true" />
       <div className="stage__floor" aria-hidden="true" />
       {scene.seats.map((seat, index) => {
         const point = home[index];
         if (!point || !scene.center.includes(seat.id)) return null;
-        const style = { "--x": `${point.x}px`, "--y": `${point.y}px` } as CSSProperties;
+        const style = { "--x": `${point.x}px`, "--y": `${point.y}px` } as Record<string, string>;
+        if (layout === "desktop") style["--s"] = String(homeScale);
         return (
           <div
             key={`empty-${seat.id}`}
             className="seat-empty"
-            style={style}
+            style={style as CSSProperties}
             data-empty-seat={seat.id}
             aria-hidden="true"
           />
@@ -81,7 +101,7 @@ export function Stage({ scene, participants, animate = true }: StageProps) {
               dossier={dossierOf.get(seat.id) ?? null}
               position={position}
               // Só o apresentador cresce na frente (tela 3); o alvo fica em 1 e é marcado pelo anel azul.
-              scale={centerIndex === 0 ? CENTER_SCALE : 1}
+              scale={centerIndex === 0 ? geometry.centerScale : atCenter ? 1 : homeScale}
               center={atCenter}
               highlight={scene.target !== null && scene.target === seat.id}
             />
@@ -100,10 +120,16 @@ export function Stage({ scene, participants, animate = true }: StageProps) {
             key={`${scene.progress.index}-${balloon.seat}`}
             scene={scene}
             balloon={balloon}
+            layout={geometry}
           />
         ))}
         {scene.mainBalloon ? (
-          <Balloon key={scene.progress.index} scene={scene} balloon={scene.mainBalloon} />
+          <Balloon
+            key={scene.progress.index}
+            scene={scene}
+            balloon={scene.mainBalloon}
+            layout={geometry}
+          />
         ) : null}
       </div>
     </div>

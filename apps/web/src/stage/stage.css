@@ -366,6 +366,141 @@
   }
 }
 
+/* Palco desktop em semicírculo (docs/design/desktop/prototipo-desktop.dc.html): os mesmos
+   componentes com outra geometria (geometry.ts e balloons.ts, DESKTOP_LAYOUT). Coordenadas de
+   1200 x 720; a página reduz o palco inteiro com --stage-scale (0,7 a 1) para caber na tela
+   (useStageScale). Por isso o menor texto do palco desktop tem 16 px (>= 11 px na tela). */
+.stage--desktop {
+  width: 1200px;
+  height: 720px;
+  margin-left: -600px;
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: 50% 0;
+}
+
+.stage--desktop .stage__light {
+  top: 0;
+  height: auto;
+  background: radial-gradient(ellipse 60% 45% at 50% 100%, #fff1da 0%, rgba(255, 241, 218, 0) 70%);
+}
+
+.stage--desktop .stage__floor {
+  left: 600px;
+  top: 640px;
+  width: 340px;
+  height: 70px;
+}
+
+/* Assento vazio: avatar de 72 px, centro 16 px acima do ponto; encolhe com --s (11-12 assentos). */
+.stage--desktop .seat-empty {
+  width: 72px;
+  height: 72px;
+  border-width: 3px;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50% - 16px * var(--s, 1)))
+    scale(var(--s, 1));
+}
+
+/* Coluna: avatar 72 + 6 + crachá 26 = 104 px (DESKTOP_LAYOUT.seatHalfHeight = 52). */
+.stage--desktop .seat {
+  width: 130px;
+  gap: 6px;
+}
+
+.stage--desktop .avatar {
+  width: 72px;
+  height: 72px;
+  border-width: 3px;
+  box-shadow: 0 5px 0 rgba(31, 36, 51, 0.18);
+}
+
+.stage--desktop .avatar__mascot {
+  width: 62px;
+  height: 62px;
+}
+
+.stage--desktop .avatar__initial {
+  font-size: 32px;
+}
+
+.stage--desktop .avatar--target {
+  box-shadow:
+    0 0 0 6px var(--surface),
+    0 0 0 10px var(--blue);
+}
+
+.stage--desktop .avatar__hat {
+  top: -30px;
+  width: 34px;
+  height: 36px;
+}
+
+/* Crachá do nome, como no protótipo. */
+.stage--desktop .seat__name {
+  gap: 5px;
+  height: 26px;
+  padding: 2px 10px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.stage--desktop .seat__name svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stage--desktop .balloon {
+  padding: 12px 18px;
+}
+
+.stage--desktop .balloon__head {
+  gap: 6px;
+  font-size: 16px;
+}
+
+.stage--desktop .balloon__speaker {
+  padding: 1px 9px;
+  border-width: var(--outline);
+}
+
+.stage--desktop .balloon__line {
+  margin-top: 10px;
+  padding: 6px 10px;
+  font-size: 16px;
+}
+
+/* Mini-balão de palpite (~156 px no protótipo): no máximo 150 px (balloons.ts, miniMaxWidth). */
+.stage--desktop .mini-balloon {
+  max-width: 150px;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+.stage--desktop .mini-balloon::after {
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+}
+
+.stage--desktop .mini-balloon__icon {
+  width: 14px;
+  height: 14px;
+}
+
+.stage--desktop .mini-balloon__dots {
+  gap: 5px;
+  padding: 5px 4px;
+}
+
+.stage--desktop .mini-balloon__dots span {
+  width: 8px;
+  height: 8px;
+}
+
 /* Sem transição: saltos de vários passos chegam direto ao lugar final. */
 .stage--still .seat {
   transition: none;
