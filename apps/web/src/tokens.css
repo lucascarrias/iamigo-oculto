@@ -29,6 +29,7 @@
   --topo-height: 60px;
   --palco-height: 470px;
   --touch-min: 44px;
+  --controles-height: 108px; /* barra fixa e reserva no fim da casca */
 }
 
 *,
@@ -60,8 +61,9 @@ h3 {
   font-weight: 600;
 }
 
-a,
-button {
+button,
+.btn,
+.topo a {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
 }
@@ -86,7 +88,7 @@ button {
   max-width: 480px;
   margin: 0 auto;
   min-height: 100dvh;
-  padding-bottom: 96px; /* espaço para os controles fixos */
+  padding-bottom: var(--controles-height);
 }
 
 .topo {
@@ -113,11 +115,11 @@ button {
 
 .palco {
   position: relative;
+  width: 100%;
   height: var(--palco-height);
-  background: var(--stage-floor);
-  border: var(--outline) solid var(--stage-floor-border);
-  border-radius: var(--radius-card);
-  margin: 0 8px;
+  background: var(--surface);
+  border-bottom: var(--outline) solid var(--ink);
+  overflow: hidden;
 }
 
 .faixa {
@@ -133,7 +135,7 @@ button {
   bottom: 0;
   max-width: 480px;
   margin: 0 auto;
-  min-height: 80px;
+  height: var(--controles-height);
   background: var(--surface);
   border-top: var(--outline) solid var(--ink);
 }
