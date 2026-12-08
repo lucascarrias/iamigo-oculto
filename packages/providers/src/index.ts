@@ -1,5 +1,26 @@
 // Interface dos provedores de LLM (SPEC §6.2). Só tipos e erro: sem código de rede.
 
+export {
+  assertNoSecrets,
+  type Cassette,
+  CassetteError,
+  type CassetteErrorRecord,
+  type CassetteInteraction,
+  type CassetteMode,
+  type CassetteOptions,
+  type CassetteRequest,
+  type CassetteResponse,
+  type CassetteStore,
+  canonicalJson,
+  createMemoryCassetteStore,
+  findSecrets,
+  normalizeRequest,
+  parseCassette,
+  requestKey,
+  serializeCassette,
+  withCassette,
+} from "./cassette.ts";
+
 export type Message = { role: "user" | "assistant"; content: string };
 
 export type JsonSchema = Record<string, unknown>;
