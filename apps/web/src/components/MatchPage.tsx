@@ -8,6 +8,7 @@ import { Stage, stageParticipants } from "../stage/Stage.tsx";
 import { Controls } from "./Controls.tsx";
 import { FaixaCards } from "./FaixaCards.tsx";
 import { ErrorState, useLoad } from "./MatchList.tsx";
+import { ScoreSheet, ScoreSheetHost } from "./ScoreSheet.tsx";
 
 // Casca do player (slots da M5-01): topo / palco / faixa / controles.
 function Shell({
@@ -15,11 +16,15 @@ function Shell({
   palco,
   faixa,
   controles,
+  placar,
+  placarSecao,
 }: {
   rodada?: ReactNode;
   palco: ReactNode;
   faixa?: ReactNode;
   controles?: ReactNode;
+  placar?: ReactNode;
+  placarSecao?: ReactNode;
 }) {
   return (
     <div className="shell">
@@ -34,7 +39,9 @@ function Shell({
         <div className="slot slot-rodada" data-slot="rodada">
           {rodada}
         </div>
-        <div className="slot slot-placar" data-slot="placar" />
+        <div className="slot slot-placar" data-slot="placar">
+          {placar}
+        </div>
       </header>
       <section className="palco" data-slot="palco" aria-label="Palco">
         {palco}
@@ -42,6 +49,11 @@ function Shell({
       <section className="faixa" data-slot="faixa" aria-label="Narração">
         {faixa}
       </section>
+      {placarSecao ? (
+        <div className="placar-secao" data-slot="placar-secao">
+          {placarSecao}
+        </div>
+      ) : null}
       <footer className="controles" data-slot="controles">
         {controles}
       </footer>
@@ -86,6 +98,8 @@ function MatchPlayer({ match }: { match: Match }) {
         </>
       }
       controles={<Controls {...player} />}
+      placar={<ScoreSheetHost scene={scene} participants={match.participants} />}
+      placarSecao={<ScoreSheet scene={scene} participants={match.participants} variant="section" />}
     />
   );
 }

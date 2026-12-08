@@ -34,6 +34,15 @@
   /* Controles (telas mobile): trilho do progresso e borda do botão de play */
   --track: #dce2ef;
   --coral-border: #8e2c1e;
+
+  /* Placar (bottom sheet) e breakpoint do desktop. Media queries não leem variáveis, então o
+     valor de --desktop-min é repetido só no único @media do desktop, no fim deste arquivo
+     (o mesmo que a M5-08 vai usar). */
+  --sheet-max-height: 600px;
+  --sheet-slide: 0.3s;
+  --desktop-min: 900px;
+  --grip: #c9d0e0;
+  --blue-dark: #1a3f96;
 }
 
 *,
@@ -115,6 +124,25 @@ button,
 
 .slot-rodada {
   margin-left: auto;
+}
+
+/* Topo em 390 px: voltar (44) + logo + "Turno N/T" + "Placar" não cabem sempre lado a lado.
+   Só o logo encolhe (com reticências); voltar, turno e placar nunca encolhem nem se sobrepõem.
+   `.topo .logo` vence o min-width de 44 px de `.topo a`. */
+.topo .logo {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: var(--touch-min);
+  font-size: clamp(16px, 4.6vw, 20px);
+}
+
+.slot-rodada,
+.slot-placar {
+  flex: none;
 }
 
 .palco {
@@ -416,4 +444,288 @@ button,
 .ctrl:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
+}
+
+/* Só para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Botão "Placar" no topo (alvo >= 44 px) */
+.placar-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: var(--shadow-chapada);
+  cursor: pointer;
+}
+
+.placar-botao svg,
+.placar__fechar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.placar-botao:focus-visible,
+.placar__fechar:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Placar mobile: painel que sobe de baixo, sobre um fundo escurecido */
+.sheet-camada {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.sheet-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 36, 51, 0.45);
+}
+
+.placar--sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 480px;
+  max-height: min(var(--sheet-max-height), calc(100dvh - 24px));
+  margin: 0 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 18px 24px;
+  background: var(--surface);
+  border-top: var(--outline) solid var(--ink);
+  border-radius: 24px 24px 0 0;
+  animation: sheet-sobe var(--sheet-slide) ease-out;
+}
+
+/* O painel recebe foco (tabIndex -1) quando se clica num texto dentro dele. */
+.placar--sheet:focus {
+  outline: none;
+}
+
+@keyframes sheet-sobe {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placar--sheet {
+    animation: none;
+  }
+}
+
+.placar__alca {
+  width: 44px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: var(--grip);
+}
+
+.placar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.placar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.placar__head h2 {
+  font-size: 20px;
+}
+
+.placar__fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--outline) solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(31, 36, 51, 0.18);
+  cursor: pointer;
+}
+
+.placar__regras {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.placar__detetive {
+  padding: 10px 14px;
+  border: var(--outline) solid var(--blue);
+  border-radius: var(--radius-card);
+  color: var(--blue-dark);
+}
+
+.placar__detetive h3 {
+  font-size: 17px;
+}
+
+.placar__detetive p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.placar__ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.placar__linha {
+  display: grid;
+  grid-template-columns: 24px 28px 74px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.placar__pos {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.placar__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: var(--outline) solid var(--ink);
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 14px;
+}
+
+.placar__avatar img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.placar__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placar__barra {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ground);
+  overflow: hidden;
+}
+
+.placar__barra > span {
+  display: block;
+  height: 100%;
+  border-right: var(--outline) solid var(--ink);
+}
+
+.placar__pts {
+  text-align: right;
+}
+
+.placar__subtitulo {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.festa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.festa__item {
+  padding: 5px 10px;
+  border: var(--outline) solid var(--grip);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.festa__item--done {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.festa__item--now {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: var(--surface);
+}
+
+/* Placar desktop: seção fixa abaixo do palco (a M5-08 posiciona). */
+.placar-secao {
+  display: none;
+}
+
+.placar--secao {
+  margin: 0 16px 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: var(--outline) solid var(--ink);
+  border-radius: 22px;
+}
+
+/* Desktop: a partir de --desktop-min (900px). Único @media de largura; a M5-08 usa o mesmo. */
+@media (min-width: 900px) {
+  .placar-secao {
+    display: block;
+  }
+
+  .slot-placar {
+    display: none;
+  }
 }
