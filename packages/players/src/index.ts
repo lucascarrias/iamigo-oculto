@@ -6,3 +6,4 @@ export * from "./prompts/hint.ts";
 export * from "./prompts/system.ts";
 export * from "./prompts/thanks.ts";
 export * from "./schemas.ts";
+export * from "./validate.ts";

@@ -314,8 +314,14 @@ Toda resposta de LLM passa por validação antes de virar evento:
 - **Formato:** JSON conforme o schema da ação.
 - **Dica:** começa com "O meu amigo oculto"; não contém o nome nem os apelidos do alvo
   (campo `aliases` do dossiê, sem diferenciar maiúsculas de acentos); até 200 caracteres.
+  O apelido casa como palavra inteira, sem diferenciar maiúsculas nem acentos; `professora`
+  não casa com `sora`.
 - **Palpite:** alvo dentro dos candidatos (4.5).
 - **Textos:** tamanho máximo por ação; nenhum conteúdo vazio.
+
+Limites do `players` (guia para o modelo e validados por ele; a engine só impõe o da dica): nome
+do presente 80, frase do presente 120, comentário do palpite 100, agradecimento 240 (pontos de
+código).
 
 Fluxo: tentativa → falhou (erro de rede, timeout, validação) → **até 3 novas tentativas**
 com backoff → **fala de emergência**: uma frase engraçada sorteada de um banco por ação
