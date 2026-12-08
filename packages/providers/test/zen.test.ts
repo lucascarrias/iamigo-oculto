@@ -9,6 +9,7 @@ import {
   parseZenCatalog,
   stripSchemaKeyword,
   tokenCount,
+  toOpenAIStrictSchema,
   ZEN_BASE_URL,
   ZEN_MODELS_URL,
   type ZenFamily,
@@ -404,6 +405,110 @@ describe("`$schema` no caminho do prompt", () => {
     const top = { $schema: "x", ...nested };
     expect(stripSchemaKeyword(top)).toEqual(nested);
     expect(top.$schema).toBe("x");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Modo estrito da OpenAI (família `responses`)
+
+// Cópia do schema do palpite gerado por `packages/players` (`quip` opcional e anulável).
+const guessSchema = {
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  type: "object",
+  properties: {
+    target: { type: "string", minLength: 1 },
+    quip: { anyOf: [{ type: "string", minLength: 1 }, { type: "null" }] },
+  },
+  required: ["target"],
+  additionalProperties: false,
+};
+
+describe("schema estrito da OpenAI", () => {
+  it("família responses: palpite vai com todas as propriedades em `required`", async () => {
+    const stub = stubFetch(() =>
+      json(
+        familyBody("responses", "m-responses", '{"target":"Kimi","quip":null}', {
+          input: 1,
+          output: 1,
+        }),
+      ),
+    );
+    const snapshot = structuredClone(guessSchema);
+    const result = await provider(stub.fetch).generate(
+      request("m-responses", { schema: guessSchema }),
+    );
+    const format = ((stub.calls[0]?.body ?? {}) as AnyBody).text?.format;
+    expect(format.type).toBe("json_schema");
+    expect(format.strict).toBe(true);
+    expect(format.schema.required).toEqual(["target", "quip"]);
+    expect(format.schema.properties).toEqual({
+      target: { type: "string", minLength: 1 },
+      quip: { anyOf: [{ type: "string", minLength: 1 }, { type: "null" }] },
+    });
+    expect(format.schema.additionalProperties).toBe(false);
+    expect(guessSchema).toEqual(snapshot);
+    expect(result.json).toEqual({ target: "Kimi", quip: null });
+  });
+
+  it.each(families.filter((c) => c.family !== "responses"))(
+    "família $family: schema do palpite vai sem mudança",
+    async (c) => {
+      const stub = stubFetch(() =>
+        json(familyBody(c.family, c.model, '{"target":"Kimi"}', { input: 1, output: 1 })),
+      );
+      await provider(stub.fetch).generate(request(c.model, { schema: guessSchema }));
+      const structured = JSON.stringify(c.structured(stub.calls[0]?.body ?? {}));
+      expect(structured).toContain('"required":["target"]');
+      expect(structured).not.toContain('"required":["target","quip"]');
+    },
+  );
+
+  it("toOpenAIStrictSchema: opcional vira obrigatório e anulável, em qualquer nível", () => {
+    const input = {
+      type: "object",
+      properties: {
+        a: { type: "string" },
+        b: { type: ["string", "null"] },
+        list: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { x: { type: "number" }, y: { type: "number" } },
+            required: ["x"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["list"],
+      additionalProperties: false,
+    };
+    const snapshot = structuredClone(input);
+    expect(toOpenAIStrictSchema(input)).toEqual({
+      type: "object",
+      properties: {
+        a: { anyOf: [{ type: "string" }, { type: "null" }] },
+        b: { type: ["string", "null"] },
+        list: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              x: { type: "number" },
+              y: { anyOf: [{ type: "number" }, { type: "null" }] },
+            },
+            required: ["x", "y"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["list", "a", "b"],
+      additionalProperties: false,
+    });
+    expect(input).toEqual(snapshot);
+  });
+
+  it("toOpenAIStrictSchema: schema já completo sai igual", () => {
+    expect(toOpenAIStrictSchema(schema)).toEqual(schema);
   });
 });
 
