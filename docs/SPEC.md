@@ -169,7 +169,7 @@ interface LlmProvider {
 }
 
 type ProviderErrorKind = "timeout" | "rate_limit" | "auth" | "http" | "parse"
-// ProviderError extends Error: kind, retryable, status?, retryAfterMs?, cause
+// ProviderError extends Error: kind, retryable, status?, retryAfterMs?, usage?, cause
 // retryable padrão: timeout, rate_limit e parse = true; auth = false;
 // http = true só para status 5xx (ou quando passado explicitamente).
 ```

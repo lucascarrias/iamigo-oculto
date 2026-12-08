@@ -17,6 +17,9 @@ describe("tipos", () => {
     expectTypeOf<LlmProvider["generate"]>().toEqualTypeOf<
       (req: GenerateRequest) => Promise<GenerateResult>
     >();
+    expectTypeOf<GenerateRequest["model"]>().toEqualTypeOf<string>();
+    expectTypeOf<GenerateRequest["messages"]>().toEqualTypeOf<Message[]>();
+    expectTypeOf<GenerateResult["text"]>().toEqualTypeOf<string>();
     expectTypeOf<Message["role"]>().toEqualTypeOf<"user" | "assistant">();
     expectTypeOf<GenerateRequest["schema"]>().toEqualTypeOf<Record<string, unknown> | undefined>();
     expectTypeOf<GenerateRequest["timeoutMs"]>().toEqualTypeOf<number>();
@@ -80,6 +83,12 @@ describe("ProviderError", () => {
     expect(error.cause).toBe(cause);
   });
 
+  it("guarda o usage da chamada que falhou", () => {
+    const usage = { inputTokens: 5, outputTokens: 7, costUsd: 0.01 };
+    expect(new ProviderError({ kind: "parse", usage }).usage).toEqual(usage);
+    expect(new ProviderError({ kind: "parse" }).usage).toBeUndefined();
+  });
+
   it("mensagem padrão em português", () => {
     expect(new ProviderError({ kind: "timeout" }).message).toMatch(/a tempo/);
     expect(new ProviderError({ kind: "auth" }).message).toMatch(/credencial/);
@@ -95,6 +104,7 @@ describe("isRetryable", () => {
     expect(isRetryable(null)).toBe(false);
     expect(isRetryable(undefined)).toBe(false);
     expect(isRetryable({ retryable: true })).toBe(false);
+    expect(isRetryable(Object.assign(new Error("x"), { retryable: true }))).toBe(false);
   });
 });
 

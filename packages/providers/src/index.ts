@@ -48,6 +48,8 @@ export type ProviderErrorOptions = {
   retryAfterMs?: number;
   /** Sobrescreve o padrão do `kind`. */
   retryable?: boolean;
+  /** Consumo de uma chamada que falhou mas já gastou tokens (SPEC §11). */
+  usage?: Usage;
   cause?: unknown;
 };
 
@@ -84,6 +86,7 @@ export class ProviderError extends Error {
   readonly retryable: boolean;
   readonly status?: number;
   readonly retryAfterMs?: number;
+  readonly usage?: Usage;
 
   constructor(options: ProviderErrorOptions) {
     super(options.message ?? defaultMessages[options.kind], { cause: options.cause });
@@ -91,6 +94,7 @@ export class ProviderError extends Error {
     this.kind = options.kind;
     this.status = options.status;
     this.retryAfterMs = options.retryAfterMs;
+    this.usage = options.usage;
     this.retryable = options.retryable ?? defaultRetryable(options.kind, options.status);
   }
 }
