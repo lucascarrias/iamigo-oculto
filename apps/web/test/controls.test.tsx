@@ -1,0 +1,162 @@
+// @vitest-environment happy-dom
+import { parseMatch } from "@iamigo/engine";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import fixture from "../../../fixtures/matches/prototipo.json?raw";
+import { Controls } from "../src/components/Controls.tsx";
+import { MatchPage } from "../src/components/MatchPage.tsx";
+import { buildBeats } from "../src/scene/beats.ts";
+import { sceneAt } from "../src/scene/scene.ts";
+
+afterEach(cleanup);
+
+function renderControls(props: Partial<Parameters<typeof Controls>[0]> = {}) {
+  const handlers = { next: vi.fn(), prev: vi.fn(), toggle: vi.fn() };
+  const all = {
+    index: 2,
+    total: 10,
+    playing: false,
+    atStart: false,
+    atEnd: false,
+    ...handlers,
+    ...props,
+  };
+  render(<Controls {...all} />);
+  return handlers;
+}
+
+const button = (name: string) => screen.getByRole("button", { name }) as HTMLButtonElement;
+const key = (target: EventTarget, init: KeyboardEventInit) => {
+  const event = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
+  act(() => {
+    target.dispatchEvent(event);
+  });
+  return event;
+};
+
+describe("Controls", () => {
+  it("tem nomes acessíveis em pt-BR e chama as ações", () => {
+    const handlers = renderControls();
+    fireEvent.click(button("Voltar"));
+    fireEvent.click(button("Reproduzir"));
+    fireEvent.click(button("Avançar"));
+    expect(handlers.prev).toHaveBeenCalledOnce();
+    expect(handlers.toggle).toHaveBeenCalledOnce();
+    expect(handlers.next).toHaveBeenCalledOnce();
+  });
+
+  it("mostra Pausar enquanto reproduz", () => {
+    renderControls({ playing: true });
+    expect(button("Pausar")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Reproduzir" })).toBeNull();
+  });
+
+  it("desabilita voltar no início e avançar no fim", () => {
+    renderControls({ index: 0, atStart: true });
+    expect(button("Voltar").disabled).toBe(true);
+    expect(button("Avançar").disabled).toBe(false);
+    cleanup();
+    renderControls({ index: 9, atEnd: true });
+    expect(button("Voltar").disabled).toBe(false);
+    expect(button("Avançar").disabled).toBe(true);
+    // No fim o play continua ativo: recomeça a partida.
+    expect(button("Reproduzir").disabled).toBe(false);
+  });
+
+  it("barra de progresso acessível com o passo atual", () => {
+    renderControls({ index: 2, total: 10 });
+    const bar = screen.getByRole("progressbar", { name: "Progresso da partida" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("3");
+    expect(bar.getAttribute("aria-valuemin")).toBe("1");
+    expect(bar.getAttribute("aria-valuemax")).toBe("10");
+    expect(bar.getAttribute("aria-valuetext")).toBe("passo 3 de 10");
+    expect((bar.firstElementChild as HTMLElement).style.width).toBe("30%");
+  });
+
+  it("teclado: Espaço alterna sem rolar, setas andam um passo", () => {
+    const handlers = renderControls();
+    const space = key(document.body, { key: " ", code: "Space" });
+    expect(handlers.toggle).toHaveBeenCalledOnce();
+    expect(space.defaultPrevented).toBe(true);
+    key(document.body, { key: "ArrowRight" });
+    key(document.body, { key: "ArrowLeft" });
+    expect(handlers.next).toHaveBeenCalledOnce();
+    expect(handlers.prev).toHaveBeenCalledOnce();
+  });
+
+  it("teclado: ignora atalhos com foco em campo de texto e com modificadores", () => {
+    const handlers = renderControls();
+    const input = document.createElement("input");
+    document.body.append(input);
+    const space = key(input, { key: " ", code: "Space" });
+    key(input, { key: "ArrowRight" });
+    key(document.body, { key: "ArrowLeft", altKey: true });
+    expect(space.defaultPrevented).toBe(false);
+    expect(handlers.toggle).not.toHaveBeenCalled();
+    expect(handlers.next).not.toHaveBeenCalled();
+    expect(handlers.prev).not.toHaveBeenCalled();
+    input.remove();
+  });
+
+  it("Espaço num botão fica com o próprio botão (sem alternar duas vezes)", () => {
+    const handlers = renderControls();
+    key(button("Avançar"), { key: " ", code: "Space" });
+    expect(handlers.toggle).not.toHaveBeenCalled();
+  });
+
+  it("botões usam as classes de tamanho (medidas checadas em tokens.test.ts)", () => {
+    renderControls();
+    expect(button("Voltar").classList.contains("ctrl-step")).toBe(true);
+    expect(button("Avançar").classList.contains("ctrl-step")).toBe(true);
+    expect(button("Reproduzir").classList.contains("ctrl-play")).toBe(true);
+  });
+});
+
+describe("MatchPage com controles", () => {
+  const match = parseMatch(JSON.parse(fixture));
+  const beats = buildBeats(match);
+  const narrationAt = (index: number) => sceneAt(match, index).narration;
+  const json = (body: string) => new Response(body, { status: 200 });
+
+  async function open() {
+    render(<MatchPage id="prototipo" fetchFn={async () => json(fixture)} />);
+    await screen.findByTestId("palco-placeholder");
+    return { live: () => document.querySelector("[aria-live='polite']") as HTMLElement };
+  }
+
+  it("mostra a narração do primeiro passo numa região aria-live, sem alvo nem turno", async () => {
+    const page = await open();
+    expect(page.live().textContent).toBe(narrationAt(0));
+    expect(sceneAt(match, 0).target).toBeNull();
+    // Nenhum nome aparece no primeiro passo: nem alvo nem apresentador.
+    const shown = `${document.querySelector(".palco")?.textContent}${page.live().textContent}`;
+    for (const participant of match.participants) expect(shown).not.toContain(participant.name);
+    expect(document.querySelector(".turno")).toBeNull();
+    expect(button("Voltar").disabled).toBe(true);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe(
+      `passo 1 de ${beats.length}`,
+    );
+  });
+
+  it("avançar e voltar trocam a narração, o passo e o turno do topo", async () => {
+    const page = await open();
+    const walk = beats.findIndex((beat) => beat.kind === "walk");
+    for (let i = 0; i < walk; i++) fireEvent.click(button("Avançar"));
+    expect(page.live().textContent).toBe(narrationAt(walk));
+    expect(screen.getByTestId("palco-placeholder").textContent).toBe(`Passo ${walk + 1}: walk`);
+    expect(document.querySelector(".turno")?.textContent).toBe(
+      `Turno 1/${match.participants.length}`,
+    );
+    key(document.body, { key: "ArrowLeft" });
+    expect(page.live().textContent).toBe(narrationAt(walk - 1));
+  });
+
+  it("no último passo avançar fica desabilitado", async () => {
+    await open();
+    for (let i = 0; i < beats.length + 2; i++) key(document.body, { key: "ArrowRight" });
+    expect(button("Avançar").disabled).toBe(true);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
+      String(beats.length),
+    );
+  });
+});

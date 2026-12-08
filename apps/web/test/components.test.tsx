@@ -55,9 +55,9 @@ describe("MatchList", () => {
 });
 
 describe("MatchPage", () => {
-  it("carrega a partida e mostra o placeholder com link de volta", async () => {
+  it("carrega a partida e mostra o primeiro passo com link de volta", async () => {
     render(<MatchPage id="prototipo" fetchFn={async () => json(fixture)} />);
-    expect(await screen.findByText(/Partida prototipo carregada: \d+ eventos/)).toBeTruthy();
+    expect((await screen.findByTestId("palco-placeholder")).textContent).toBe("Passo 1: intro");
     expect(screen.getByRole("link", { name: "Voltar para a lista" }).getAttribute("href")).toBe(
       "#/",
     );
@@ -85,10 +85,10 @@ describe("MatchPage", () => {
     render(<App />);
     window.location.hash = "#/p/prototipo";
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(await screen.findByText(/Partida prototipo carregada/)).toBeTruthy();
+    expect(await screen.findByTestId("palco-placeholder")).toBeTruthy();
     window.location.hash = "#/p/outra";
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(screen.queryByText(/Partida prototipo carregada/)).toBeNull();
+    expect(screen.queryByTestId("palco-placeholder")).toBeNull();
     expect(screen.getByRole("status").textContent).toMatch(/Carregando/);
     vi.unstubAllGlobals();
   });
