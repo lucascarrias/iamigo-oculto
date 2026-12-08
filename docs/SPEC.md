@@ -154,6 +154,9 @@ não devolve `meta`; a engine copia o `meta` para o evento.
 ### 6.2 Interface do provedor
 
 ```ts
+type Message = { role: "user" | "assistant"; content: string }
+type Usage = { inputTokens: number; outputTokens: number; costUsd?: number }
+
 interface LlmProvider {
   id: string                                           // ex.: "opencode-zen"
   generate(req: {
@@ -162,12 +165,19 @@ interface LlmProvider {
     messages: Message[]
     schema?: JsonSchema                                // saída estruturada quando suportado
     timeoutMs: number
-  }): Promise<{ text: string; json?: unknown; usage: Usage }>
+  }): Promise<{ text: string; json?: unknown; usage: Usage; latencyMs: number }>
 }
+
+type ProviderErrorKind = "timeout" | "rate_limit" | "auth" | "http" | "parse"
+// ProviderError extends Error: kind, retryable, status?, retryAfterMs?, cause
+// retryable padrão: timeout, rate_limit e parse = true; auth = false;
+// http = true só para status 5xx (ou quando passado explicitamente).
 ```
 
 O adaptador Zen escolhe o endpoint pela família do modelo (`/responses`, `/messages`,
 Google ou `/chat/completions`) com base na lista de `https://opencode.ai/zen/v1/models`.
+
+`usage` e `latencyMs` alimentam o `EventMeta` (§7).
 
 ### 6.3 Interface da engine
 
