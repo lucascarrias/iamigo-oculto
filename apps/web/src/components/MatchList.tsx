@@ -1,6 +1,9 @@
 import type { MatchIndex } from "@iamigo/engine";
 import { useCallback, useEffect, useState } from "react";
 import { type FetchLike, type LoadResult, loadIndex } from "../data/load.ts";
+import { MAIN_ID } from "./SkipLink.tsx";
+
+const listFormat = new Intl.ListFormat("pt-BR", { style: "long", type: "conjunction" });
 
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("pt-BR", {
@@ -48,7 +51,7 @@ export function MatchList({ fetchFn }: { fetchFn?: FetchLike }) {
   const { result, retry } = useLoad<MatchIndex>(run);
 
   return (
-    <main className="list-page">
+    <main className="list-page" id={MAIN_ID} tabIndex={-1}>
       <h1 className="logo">IAmigo Oculto</h1>
       {result === null ? (
         <p className="estado" role="status">
@@ -62,7 +65,15 @@ export function MatchList({ fetchFn }: { fetchFn?: FetchLike }) {
         <ul className="partidas">
           {result.value.matches.map((match) => (
             <li key={match.id}>
-              <a className="partida" href={`#/p/${match.id}`}>
+              {/* Nome acessível com separadores ("data: A, B e C"): os crachás colados seriam
+                  lidos como uma palavra só. Começa pelo texto visível (a data). */}
+              <a
+                className="partida"
+                href={`#/p/${match.id}`}
+                aria-label={`${formatDate(match.createdAt)}: ${listFormat.format(
+                  match.participants.map((p) => p.name),
+                )}`}
+              >
                 <time dateTime={match.createdAt}>{formatDate(match.createdAt)}</time>
                 <span className="chips">
                   {match.participants.map((p) => (

@@ -29,3 +29,10 @@ function decode(segment: string): string | null {
     return null;
   }
 }
+
+// Título do documento por rota. O player (e a galeria do palco, só em desenvolvimento) leva o id
+// da partida. Sem citar "dev-stage" aqui: o nome não pode chegar ao bundle de produção.
+export function documentTitle(route: Route): string {
+  if (route.kind === "list") return "Partidas · IAmigo Oculto";
+  return `${route.id} · IAmigo Oculto`;
+}

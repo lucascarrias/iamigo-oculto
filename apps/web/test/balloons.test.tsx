@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { type Match, parseMatch } from "@iamigo/engine";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import classica8 from "../../../fixtures/matches/llm-classica-8.json?raw";
 import test3 from "../../../fixtures/matches/llm-test-3.json?raw";
@@ -649,7 +649,7 @@ describe("faixa", () => {
     const faixa = document.querySelector("[data-slot='faixa']") as HTMLElement;
     const live = faixa.querySelector("[aria-live='polite']") as HTMLElement;
     const cards = faixa.querySelector("[data-part='faixa-cards']") as HTMLElement;
-    expect(live.textContent).toBe(sceneAt(prototipoMatch, guess).narration);
+    await waitFor(() => expect(live.textContent).toBe(sceneAt(prototipoMatch, guess).narration));
     expect(cards.querySelector("[data-card='comments']")).not.toBeNull();
     expect(live.contains(cards)).toBe(false);
     expect(live.compareDocumentPosition(cards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

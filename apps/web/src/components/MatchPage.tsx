@@ -8,10 +8,15 @@ import { Stage, stageParticipants } from "../stage/Stage.tsx";
 import { Controls } from "./Controls.tsx";
 import { FaixaCards } from "./FaixaCards.tsx";
 import { ErrorState, useLoad } from "./MatchList.tsx";
+import { Narration } from "./Narration.tsx";
 import { ScoreSheet, ScoreSheetHost } from "./ScoreSheet.tsx";
+import { MAIN_ID } from "./SkipLink.tsx";
 
 // Casca do player (slots da M5-01): topo / palco / faixa / controles.
+// Marcos: topo (`header`), conteúdo (`main`, alvo do "Ir para o conteúdo", com o `h1` da rota só
+// para leitores de tela), controles (`footer`).
 function Shell({
+  titulo,
   rodada,
   palco,
   faixa,
@@ -19,6 +24,7 @@ function Shell({
   placar,
   placarSecao,
 }: {
+  titulo: string;
   rodada?: ReactNode;
   palco: ReactNode;
   faixa?: ReactNode;
@@ -43,17 +49,20 @@ function Shell({
           {placar}
         </div>
       </header>
-      <section className="palco" data-slot="palco" aria-label="Palco">
-        {palco}
-      </section>
-      <section className="faixa" data-slot="faixa" aria-label="Narração">
-        {faixa}
-      </section>
-      {placarSecao ? (
-        <div className="placar-secao" data-slot="placar-secao">
-          {placarSecao}
-        </div>
-      ) : null}
+      <main id={MAIN_ID} tabIndex={-1}>
+        <h1 className="sr-only">{titulo}</h1>
+        <section className="palco" data-slot="palco" aria-label="Palco">
+          {palco}
+        </section>
+        <section className="faixa" data-slot="faixa" aria-label="Narração">
+          {faixa}
+        </section>
+        {placarSecao ? (
+          <div className="placar-secao" data-slot="placar-secao">
+            {placarSecao}
+          </div>
+        ) : null}
+      </main>
       <footer className="controles" data-slot="controles">
         {controles}
       </footer>
@@ -74,6 +83,11 @@ export function TurnBadge({ scene }: { scene: Scene }) {
   );
 }
 
+// Título da rota do player (o `h1`, só para leitores de tela).
+export function matchHeading(id: string): string {
+  return `Partida ${id}`;
+}
+
 function MatchPlayer({ match }: { match: Match }) {
   const beats = useMemo(() => buildBeats(match), [match]);
   const player = usePlayer(beats);
@@ -83,17 +97,21 @@ function MatchPlayer({ match }: { match: Match }) {
   );
 
   if (scene === null)
-    return <Shell palco={<p className="placeholder">Esta partida não tem passos.</p>} />;
+    return (
+      <Shell
+        titulo={matchHeading(match.id)}
+        palco={<p className="placeholder">Esta partida não tem passos.</p>}
+      />
+    );
 
   return (
     <Shell
+      titulo={matchHeading(match.id)}
       rodada={<TurnBadge scene={scene} />}
       palco={<Stage scene={scene} participants={stageParticipants(match.participants)} />}
       faixa={
         <>
-          <p className="narracao" aria-live="polite">
-            {scene.narration}
-          </p>
+          <Narration text={scene.narration} />
           <FaixaCards scene={scene} />
         </>
       }
@@ -112,6 +130,7 @@ export function MatchPage({ id, fetchFn }: { id: string; fetchFn?: FetchLike }) 
 
   return (
     <Shell
+      titulo={matchHeading(id)}
       palco={
         result === null ? (
           <p className="placeholder" role="status">
