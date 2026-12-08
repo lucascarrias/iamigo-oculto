@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { FaixaCards } from "../components/FaixaCards.tsx";
 import { useLoad } from "../components/MatchList.tsx";
 import { type FetchLike, loadMatch } from "../data/load.ts";
 import { buildBeats } from "../scene/beats.ts";
@@ -74,6 +75,11 @@ export default function StageGallery({
           participants={stageParticipants(match.participants)}
           animate={animate}
         />
+      </section>
+      {/* Faixa como no player: narração e cartões. */}
+      <section className="faixa" aria-label="Narração">
+        <p className="narracao">{scene.narration}</p>
+        <FaixaCards scene={scene} />
       </section>
     </div>
   );

@@ -4,9 +4,10 @@ import { type FetchLike, loadMatch } from "../data/load.ts";
 import { usePlayer } from "../hooks/usePlayer.ts";
 import { buildBeats } from "../scene/beats.ts";
 import { type Scene, sceneAt } from "../scene/scene.ts";
+import { Stage, stageParticipants } from "../stage/Stage.tsx";
 import { Controls } from "./Controls.tsx";
+import { FaixaCards } from "./FaixaCards.tsx";
 import { ErrorState, useLoad } from "./MatchList.tsx";
-import { PalcoPlaceholder } from "./PalcoPlaceholder.tsx";
 
 // Casca do player (slots da M5-01): topo / palco / faixa / controles.
 function Shell({
@@ -23,6 +24,10 @@ function Shell({
   return (
     <div className="shell">
       <header className="topo">
+        {/* O aria-label é o nome acessível; o "‹" é só o desenho. */}
+        <a className="voltar" href="#/" aria-label="Voltar para a lista">
+          ‹
+        </a>
         <a className="logo" href="#/">
           IAmigo Oculto
         </a>
@@ -33,9 +38,6 @@ function Shell({
       </header>
       <section className="palco" data-slot="palco" aria-label="Palco">
         {palco}
-        <a className="btn voltar" href="#/">
-          Voltar para a lista
-        </a>
       </section>
       <section className="faixa" data-slot="faixa" aria-label="Narração">
         {faixa}
@@ -74,11 +76,14 @@ function MatchPlayer({ match }: { match: Match }) {
   return (
     <Shell
       rodada={<TurnBadge scene={scene} />}
-      palco={<PalcoPlaceholder scene={scene} />}
+      palco={<Stage scene={scene} participants={stageParticipants(match.participants)} />}
       faixa={
-        <p className="narracao" aria-live="polite">
-          {scene.narration}
-        </p>
+        <>
+          <p className="narracao" aria-live="polite">
+            {scene.narration}
+          </p>
+          <FaixaCards scene={scene} />
+        </>
       }
       controles={<Controls {...player} />}
     />

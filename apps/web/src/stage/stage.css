@@ -10,6 +10,8 @@
   margin-left: -195px;
   background: var(--surface);
   overflow: hidden;
+  /* Duração da troca de lugar dos assentos; os balões esperam o mesmo tempo (ver Stage.tsx). */
+  --seat-move: 0.8s;
 }
 
 /* Luz suave no chão: o único gradiente permitido pelo design. */
@@ -66,7 +68,7 @@
   gap: 3px;
   z-index: 10;
   transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(var(--s, 1));
-  transition: transform 0.8s ease-in-out;
+  transition: transform var(--seat-move) ease-in-out;
 }
 
 .seat--center {
@@ -136,13 +138,259 @@
   pointer-events: none;
 }
 
+/* Balão principal: 240-270 px, base a 112 px do pé do palco (left/width/bottom vêm de
+   balloons.ts). Teto de altura com rolagem interna só como rede de segurança (ver balloonFit). */
+.balloon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: var(--outline) solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(31, 36, 51, 0.12);
+  color: var(--ink);
+  pointer-events: auto;
+  transform-origin: var(--tail, 50%) 100%;
+  animation: balloon-pop 150ms ease-out both;
+}
+
+.balloon__head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--font-size-min, 11px);
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+/* Crachá de quem fala, na cor do participante. */
+.balloon__speaker {
+  padding: 1px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.balloon__label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.balloon__body {
+  min-height: 0;
+  margin-top: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.balloon__text {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: var(--balloon-font, 17px);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.balloon__line {
+  margin: 8px 0 0;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--ground);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Cauda: aponta para quem fala, a --tail px da borda esquerda do balão. */
+.balloon__tail {
+  position: absolute;
+  left: var(--tail, 50%);
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border-right: var(--outline) solid var(--ink);
+  border-bottom: var(--outline) solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Mini-balão: uma palavra ou número sobre o assento (posição em balloons.ts). */
+.mini-balloon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 96px;
+  padding: 3px 8px;
+  background: var(--surface);
+  border: var(--outline) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(31, 36, 51, 0.12);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+  animation: balloon-pop 150ms ease-out both;
+}
+
+.mini-balloon--center {
+  translate: -50% 0;
+}
+
+.mini-balloon--start {
+  transform-origin: var(--tail) 100%;
+}
+
+.mini-balloon--end {
+  transform-origin: calc(100% - var(--tail)) 100%;
+}
+
+.mini-balloon__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 9px;
+  height: 9px;
+  background: var(--surface);
+  border-right: var(--outline) solid var(--ink);
+  border-bottom: var(--outline) solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.mini-balloon--start::after {
+  left: var(--tail);
+}
+
+.mini-balloon--end::after {
+  left: auto;
+  right: var(--tail);
+  transform: translateX(50%) rotate(45deg);
+}
+
+.mini-balloon__icon {
+  flex: none;
+}
+
+/* Acerto (azul) e erro (laranja): só com scene.guessResults, sempre com ícone. */
+.mini-balloon--hit {
+  border-color: var(--blue);
+  color: #1a3f96;
+}
+
+.mini-balloon--hit::after {
+  border-color: var(--blue);
+}
+
+.mini-balloon--miss {
+  border-color: var(--orange);
+}
+
+.mini-balloon--miss .mini-balloon__icon {
+  color: var(--orange);
+}
+
+.mini-balloon--miss::after {
+  border-color: var(--orange);
+}
+
+/* "Pensando": três pontos piscando. */
+.mini-balloon__dots {
+  display: flex;
+  gap: 3px;
+  padding: 3px 2px;
+}
+
+.mini-balloon__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: balloon-dots 1.2s infinite;
+}
+
+.mini-balloon__dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.mini-balloon__dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Quem está na frente mudou: o pop espera os assentos chegarem. Durante a espera o balão já
+   está no DOM, mas invisível (o `both` da animação aplica o `from`, com opacidade 0). */
+.stage__balloons--after-move .balloon,
+.stage__balloons--after-move .mini-balloon {
+  animation-delay: var(--seat-move);
+}
+
+/* "Pop" curto dos balões. Usa a propriedade `scale`, que não briga com o `translate` do
+   alinhamento nem com o `transform` da cauda. */
+@keyframes balloon-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes balloon-dots {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
 /* Sem transição: saltos de vários passos chegam direto ao lugar final. */
 .stage--still .seat {
   transition: none;
 }
 
+.stage--still .balloon,
+.stage--still .mini-balloon {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .seat {
     transition: none;
+  }
+
+  .balloon,
+  .mini-balloon,
+  .stage__balloons--after-move .balloon,
+  .stage__balloons--after-move .mini-balloon {
+    animation: none;
+    animation-delay: 0s;
+  }
+
+  .mini-balloon__dots span {
+    animation: none;
+    opacity: 0.6;
   }
 }

@@ -57,7 +57,8 @@ describe("MatchList", () => {
 describe("MatchPage", () => {
   it("carrega a partida e mostra o primeiro passo com link de volta", async () => {
     render(<MatchPage id="prototipo" fetchFn={async () => json(fixture)} />);
-    expect((await screen.findByTestId("palco-placeholder")).textContent).toBe("Passo 1: intro");
+    await screen.findByRole("list", { name: "Assentos" });
+    expect(document.querySelector(".stage")?.getAttribute("data-kind")).toBe("intro");
     expect(screen.getByRole("link", { name: "Voltar para a lista" }).getAttribute("href")).toBe(
       "#/",
     );
@@ -85,10 +86,10 @@ describe("MatchPage", () => {
     render(<App />);
     window.location.hash = "#/p/prototipo";
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(await screen.findByTestId("palco-placeholder")).toBeTruthy();
+    expect(await screen.findByRole("list", { name: "Assentos" })).toBeTruthy();
     window.location.hash = "#/p/outra";
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(screen.queryByTestId("palco-placeholder")).toBeNull();
+    expect(screen.queryByRole("list", { name: "Assentos" })).toBeNull();
     expect(screen.getByRole("status").textContent).toMatch(/Carregando/);
     vi.unstubAllGlobals();
   });

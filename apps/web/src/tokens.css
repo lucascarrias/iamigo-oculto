@@ -156,8 +156,7 @@ button,
   color: var(--muted);
 }
 
-.estado .btn,
-.voltar {
+.estado .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -174,10 +173,30 @@ button,
   cursor: pointer;
 }
 
+/* Voltar para a lista: botão redondo de 44 px no topo, à esquerda do logo (fora do palco). */
 .voltar {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: var(--outline) solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1;
+  padding: 0 0 3px;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(31, 36, 51, 0.18);
+}
+
+.voltar:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .partidas {
@@ -235,6 +254,78 @@ button,
   font-weight: 600;
   font-size: var(--font-size-narration);
   line-height: 1.35;
+}
+
+/* Cartões da faixa (dicas anteriores, comentários, pontos da rodada) */
+.faixa-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faixa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: var(--outline) solid var(--ink);
+  border-radius: 16px;
+}
+
+.faixa-card__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.faixa-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faixa-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.faixa-card__dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 50%;
+}
+
+.faixa-card__content {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.faixa-card__content b {
+  font-weight: 800;
+}
+
+.faixa-card__result {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 /* Controles fixos: progresso + voltar (48) / play (60) / avançar (48) */

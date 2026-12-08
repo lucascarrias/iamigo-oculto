@@ -120,7 +120,7 @@ describe("MatchPage com controles", () => {
 
   async function open() {
     render(<MatchPage id="prototipo" fetchFn={async () => json(fixture)} />);
-    await screen.findByTestId("palco-placeholder");
+    await screen.findByRole("list", { name: "Assentos" });
     return { live: () => document.querySelector("[aria-live='polite']") as HTMLElement };
   }
 
@@ -128,9 +128,13 @@ describe("MatchPage com controles", () => {
     const page = await open();
     expect(page.live().textContent).toBe(narrationAt(0));
     expect(sceneAt(match, 0).target).toBeNull();
-    // Nenhum nome aparece no primeiro passo: nem alvo nem apresentador.
-    const shown = `${document.querySelector(".palco")?.textContent}${page.live().textContent}`;
+    // Nenhum nome aparece no primeiro passo fora dos assentos (que mostram todos os nomes):
+    // nem alvo nem apresentador, nem balões.
+    const palco = document.querySelector(".palco")?.cloneNode(true) as HTMLElement;
+    palco.querySelector(".stage__seats")?.remove();
+    const shown = `${palco.textContent}${page.live().textContent}`;
     for (const participant of match.participants) expect(shown).not.toContain(participant.name);
+    expect(document.querySelector("[data-state='presenter']")).toBeNull();
     expect(document.querySelector(".turno")).toBeNull();
     expect(button("Voltar").disabled).toBe(true);
     expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe(
@@ -143,7 +147,7 @@ describe("MatchPage com controles", () => {
     const walk = beats.findIndex((beat) => beat.kind === "walk");
     for (let i = 0; i < walk; i++) fireEvent.click(button("Avançar"));
     expect(page.live().textContent).toBe(narrationAt(walk));
-    expect(screen.getByTestId("palco-placeholder").textContent).toBe(`Passo ${walk + 1}: walk`);
+    expect(document.querySelector(".stage")?.getAttribute("data-kind")).toBe("walk");
     expect(document.querySelector(".turno")?.textContent).toBe(
       `Turno 1/${match.participants.length}`,
     );
