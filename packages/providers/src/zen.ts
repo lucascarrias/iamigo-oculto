@@ -93,9 +93,27 @@ function jsonInstruction(schema: Record<string, unknown>): string {
   );
 }
 
+/**
+ * Contagem de tokens como inteiro não negativo: ausente, NaN, infinito ou negativo vira 0;
+ * fração é arredondada para o inteiro mais próximo.
+ */
+export function tokenCount(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : 0;
+}
+
+/**
+ * Remove a chave `$schema` do topo (o `z.toJSONSchema` a emite e provedores em modo estrito
+ * podem recusá-la). Não altera o objeto recebido.
+ */
+export function stripSchemaKeyword(schema: Record<string, unknown>): Record<string, unknown> {
+  if (!Object.hasOwn(schema, "$schema")) return schema;
+  const { $schema: _ignored, ...rest } = schema;
+  return rest;
+}
+
 function toUsage(usage: LanguageModelUsage | undefined, info: ZenModelInfo): Usage {
-  const inputTokens = usage?.inputTokens ?? 0;
-  const outputTokens = usage?.outputTokens ?? 0;
+  const inputTokens = tokenCount(usage?.inputTokens);
+  const outputTokens = tokenCount(usage?.outputTokens);
   const result: Usage = { inputTokens, outputTokens };
   const raw: unknown = usage?.raw;
   const reported =
@@ -224,9 +242,10 @@ export function createZenProvider(options: ZenProviderOptions): LlmProvider {
       timedOut = true;
       controller.abort();
     }, req.timeoutMs);
-    const native = req.schema !== undefined && info.structuredOutput === true;
+    const schema = req.schema === undefined ? undefined : stripSchemaKeyword(req.schema);
+    const native = schema !== undefined && info.structuredOutput === true;
     const instructions =
-      req.schema !== undefined && !native ? req.system + jsonInstruction(req.schema) : req.system;
+      schema !== undefined && !native ? req.system + jsonInstruction(schema) : req.system;
     const start = performance.now();
     try {
       let text: string;
@@ -242,8 +261,8 @@ export function createZenProvider(options: ZenProviderOptions): LlmProvider {
           abortSignal: controller.signal,
           // Sem log global do SDK: o pacote não escreve no console.
           onWarning: () => {},
-          ...(native && req.schema !== undefined
-            ? { output: Output.object({ schema: jsonSchema(req.schema) }) }
+          ...(native && schema !== undefined
+            ? { output: Output.object({ schema: jsonSchema(schema) }) }
             : {}),
         });
         text = result.text;
@@ -273,7 +292,7 @@ export function createZenProvider(options: ZenProviderOptions): LlmProvider {
       }
       const latencyMs = performance.now() - start;
       if (text.trim() === "") throw parseError(req.model, "conteúdo vazio", usage);
-      if (req.schema !== undefined && !hasJson) {
+      if (schema !== undefined && !hasJson) {
         const extracted = extractJson(text);
         if (!extracted.ok) throw parseError(req.model, "JSON inválido", usage);
         json = extracted.value;

@@ -7,6 +7,8 @@ import {
   extractJson,
   parseRetryAfter,
   parseZenCatalog,
+  stripSchemaKeyword,
+  tokenCount,
   ZEN_BASE_URL,
   ZEN_MODELS_URL,
   type ZenFamily,
@@ -302,6 +304,21 @@ describe.each(families)("família $family", (c) => {
     expect(result.usage).toEqual({ inputTokens: 3, outputTokens: 4 });
   });
 
+  it("remove `$schema` do topo sem alterar o schema de quem chama", async () => {
+    const stub = stubFetch(() =>
+      json(familyBody(c.family, c.model, '{"hint":"oi"}', { input: 1, output: 1 })),
+    );
+    const callerSchema = { $schema: "https://json-schema.org/draft/2020-12/schema", ...schema };
+    const snapshot = structuredClone(callerSchema);
+    const result = await provider(stub.fetch).generate(request(c.model, { schema: callerSchema }));
+    const body = JSON.stringify(stub.calls[0]?.body);
+    expect(body).not.toContain("$schema");
+    expect(body).not.toContain("draft/2020-12");
+    expect(JSON.stringify(c.structured(stub.calls[0]?.body ?? {}))).toContain('"hint"');
+    expect(callerSchema).toEqual(snapshot);
+    expect(result.json).toEqual({ hint: "oi" });
+  });
+
   it("JSON inválido com schema → parse com usage", async () => {
     const stub = stubFetch(() =>
       json(familyBody(c.family, c.model, "isso não é json", { input: 9, output: 5, cost: 0.01 })),
@@ -367,6 +384,48 @@ describe("saída estruturada sem suporte nativo", () => {
     const result = await provider(stub.fetch).generate(request("m-chat", { schema }));
     expect(result.json).toEqual({ hint: "oi" });
     expect(result.usage).toEqual({ inputTokens: 2, outputTokens: 3, costUsd: 0.5 });
+  });
+});
+
+describe("`$schema` no caminho do prompt", () => {
+  it("instrução de JSON não leva `$schema`", async () => {
+    const stub = stubFetch(() =>
+      json(familyBody("chat-completions", "m-plain", '{"hint":"oi"}', { input: 1, output: 1 })),
+    );
+    const callerSchema = { $schema: "https://json-schema.org/draft/2020-12/schema", ...schema };
+    await provider(stub.fetch).generate(request("m-plain", { schema: callerSchema }));
+    expect(JSON.stringify(stub.calls[0]?.body)).not.toContain("$schema");
+    expect(callerSchema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
+  });
+
+  it("stripSchemaKeyword só mexe no topo e devolve o mesmo objeto se não houver `$schema`", () => {
+    const nested = { type: "object", properties: { a: { $schema: "x" } } };
+    expect(stripSchemaKeyword(nested)).toBe(nested);
+    const top = { $schema: "x", ...nested };
+    expect(stripSchemaKeyword(top)).toEqual(nested);
+    expect(top.$schema).toBe("x");
+  });
+});
+
+describe("contagem de tokens", () => {
+  it("tokenCount: inteiro não negativo (NaN/negativo/infinito → 0; fração arredondada)", () => {
+    expect(tokenCount(12)).toBe(12);
+    expect(tokenCount(2.4)).toBe(2);
+    expect(tokenCount(2.6)).toBe(3);
+    expect(tokenCount(0)).toBe(0);
+    expect(tokenCount(-5)).toBe(0);
+    expect(tokenCount(Number.NaN)).toBe(0);
+    expect(tokenCount(Number.POSITIVE_INFINITY)).toBe(0);
+    expect(tokenCount(undefined)).toBe(0);
+    expect(tokenCount("7")).toBe(0);
+  });
+
+  it("valores estranhos na resposta viram inteiros não negativos no usage", async () => {
+    const stub = stubFetch(() =>
+      json(familyBody("chat-completions", "m-chat", "oi", { input: -5, output: 2.6, cost: 0.1 })),
+    );
+    const result = await provider(stub.fetch).generate(request("m-chat"));
+    expect(result.usage).toEqual({ inputTokens: 0, outputTokens: 3, costUsd: 0.1 });
   });
 });
 
