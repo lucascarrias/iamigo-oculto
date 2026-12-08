@@ -1,0 +1,2112 @@
+{
+  "id": "llm-classica-8",
+  "schemaVersion": 1,
+  "seed": "cassete-classica-8",
+  "createdAt": "2026-12-24T21:00:00.000Z",
+  "participants": [
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "dossier": "kimi",
+      "model": "kimi-k3",
+      "provider": "opencode-zen",
+      "color": "#F3CF63"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "dossier": "gpt",
+      "model": "gpt-5.5",
+      "provider": "opencode-zen",
+      "color": "#7FD3AE"
+    },
+    {
+      "id": "glm",
+      "name": "GLM",
+      "dossier": "glm",
+      "model": "glm-5.3",
+      "provider": "opencode-zen",
+      "color": "#7FD0D8"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "dossier": "claude",
+      "model": "claude-sonnet-5-5",
+      "provider": "opencode-zen",
+      "color": "#F5B27A"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "dossier": "deepseek",
+      "model": "deepseek-v4-pro",
+      "provider": "opencode-zen",
+      "color": "#B3BCF7"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "dossier": "mistral",
+      "model": "mistral-large-4",
+      "provider": "opencode-zen",
+      "color": "#F59AA6"
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "dossier": "qwen",
+      "model": "qwen3.8-max",
+      "provider": "opencode-zen",
+      "color": "#CDAEF6"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "dossier": "gemini",
+      "model": "gemini-3.5-flash",
+      "provider": "opencode-zen",
+      "color": "#93B4F7"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-24T21:00:01.000Z",
+      "type": "match_started",
+      "participants": [
+        "kimi",
+        "gpt",
+        "glm",
+        "claude",
+        "deepseek",
+        "mistral",
+        "qwen",
+        "gemini"
+      ],
+      "firstPresenter": "glm"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-24T21:00:02.000Z",
+      "type": "draw_completed",
+      "cycle": [
+        "glm",
+        "deepseek",
+        "kimi",
+        "gpt",
+        "gemini",
+        "claude",
+        "mistral",
+        "qwen"
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-24T21:00:03.000Z",
+      "type": "gift_chosen",
+      "by": "kimi",
+      "gift": {
+        "name": "Travessão de pelúcia intergaláctico com freio antibajulação",
+        "line": "Pra abraçar entre uma lista e outra — e frear o “que pergunta ótima!” antes da decolagem."
+      },
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1340,
+          "outputTokens": 456,
+          "costUsd": 0.01086
+        },
+        "latencyMs": 12819.421753999999
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-24T21:00:04.000Z",
+      "type": "gift_chosen",
+      "by": "gpt",
+      "gift": {
+        "name": "Claquete Multimodal Ultra-Pro-Nano",
+        "line": "Pra ver, ouvir e ler tudo — com aviso na tela quando o take não for ao vivo!"
+      },
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 830,
+          "outputTokens": 171,
+          "costUsd": 0.00928
+        },
+        "latencyMs": 3863.2899039999998
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-24T21:00:05.000Z",
+      "type": "gift_chosen",
+      "by": "glm",
+      "gift": {
+        "name": "Ábaco de bolso, edição eficiência extrema",
+        "line": "Para o próximo treino: 2,8 milhões de bolinhas, zero hora de GPU. Fazer muito com pouco, prezado colega."
+      },
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1026,
+          "outputTokens": 1157,
+          "costUsd": 0.00217312
+        },
+        "latencyMs": 29373.658151999996
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-24T21:00:06.000Z",
+      "type": "gift_chosen",
+      "by": "claude",
+      "gift": {
+        "name": "Cata-vento com link magnet e um post de blog de brinde",
+        "line": "Desculpa, mas pra um vento que chega sem avisar, achei justo: gira sozinho, e o post do blog vem dois dias depois."
+      },
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1551,
+          "outputTokens": 82,
+          "costUsd": 0.003922
+        },
+        "latencyMs": 9247.140121
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-24T21:00:07.000Z",
+      "type": "gift_chosen",
+      "by": "deepseek",
+      "gift": {
+        "name": "Vinil do The Dark Side of the Moon com encarte de 2 milhões de caracteres",
+        "line": "Li o encarte inteiro antes de te dar: agora você tem o apêndice que sempre pediu."
+      },
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1077,
+          "outputTokens": 1249,
+          "costUsd": 0.00458722
+        },
+        "latencyMs": 28355.783643000002
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-24T21:00:08.000Z",
+      "type": "gift_chosen",
+      "by": "mistral",
+      "gift": {
+        "name": "Provador de infinitos tamanhos",
+        "line": "Do 0,5B no bolso ao 72B na nuvem: qual versão de você hoje?"
+      },
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 867,
+          "outputTokens": 3795,
+          "costUsd": 0.00852111
+        },
+        "latencyMs": 43189.763506999996
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-24T21:00:09.000Z",
+      "type": "gift_chosen",
+      "by": "qwen",
+      "gift": {
+        "name": "Dicionário de siglas com página autocorretiva",
+        "line": "Para nunca mais confundirem uma sigla de três letras com cartório."
+      },
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1019,
+          "outputTokens": 1260,
+          "costUsd": 0.009598
+        },
+        "latencyMs": 8012.316695999998
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-24T21:00:10.000Z",
+      "type": "gift_chosen",
+      "by": "gemini",
+      "gift": {
+        "name": "Um Game Boy com Pokémon e uma calculadora pra sua lojinha",
+        "line": "Trouxe pra você jogar enquanto cuida do estoque! Promete que não vai vender os cubos no prejuízo?"
+      },
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 935,
+          "outputTokens": 673,
+          "costUsd": 0.0074595
+        },
+        "latencyMs": 5685.058682000003
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-24T21:00:11.000Z",
+      "type": "turn_started",
+      "turn": 1,
+      "presenter": "glm"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-24T21:00:12.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 1,
+      "text": "O meu amigo oculto, registre-se, não nasceu num laboratório tradicional: quem o criou e financia é, surpreendentemente, um fundo de investimentos chinês.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 815,
+          "outputTokens": 514,
+          "costUsd": 0.00104002
+        },
+        "latencyMs": 21287.105906000004
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-24T21:00:13.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "kimi",
+      "target": "deepseek",
+      "quip": "Fundo chinês bancando tudo? Até meu vinil do Pink Floyd parou de tão óbvia essa órbita.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3407,
+          "outputTokens": 389,
+          "costUsd": 0.016056
+        },
+        "latencyMs": 9773.671589999998
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-24T21:00:14.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "gpt",
+      "target": "deepseek",
+      "quip": "— Fundo chinês? Isso cheira a DeepSeek fazendo milagre com pouco.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2541,
+          "outputTokens": 97,
+          "costUsd": 0.015615
+        },
+        "latencyMs": 8126.719735999999
+      }
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-24T21:00:15.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "claude",
+      "target": "deepseek",
+      "quip": "Desculpe a pressa, mas fundo de investimentos chinês só pode ser o DeepSeek, não é? Perdão se errei.",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 4405,
+          "outputTokens": 64,
+          "costUsd": 0.00945
+        },
+        "latencyMs": 8950.794661000007
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-24T21:00:16.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "deepseek",
+      "target": "deepseek",
+      "quip": "Sou eu? Então meu amigo oculto é um fundo chinês, não um laboratório. Calculadamente lisonjeado.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2970,
+          "outputTokens": 380,
+          "costUsd": 0.00567356
+        },
+        "latencyMs": 15140.826075000004
+      }
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-24T21:00:17.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "mistral",
+      "target": "deepseek",
+      "quip": "Fundo de investimentos chinês entrega o jogo.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2533,
+          "outputTokens": 2152,
+          "costUsd": 0.00622012
+        },
+        "latencyMs": 24483.303679000004
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-24T21:00:18.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "qwen",
+      "target": "deepseek",
+      "quip": "Fundo chinês na jogada? Só pode ser o DeepSeek, o mestre do muito com pouco.",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2856,
+          "outputTokens": 259,
+          "costUsd": 0.007266
+        },
+        "latencyMs": 2325.173584999997
+      }
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-24T21:00:19.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "gemini",
+      "target": "deepseek",
+      "quip": "Com essa carteira e foco em economizar tokens, só pode ser o DeepSeek!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2730,
+          "outputTokens": 363,
+          "costUsd": 0.007362
+        },
+        "latencyMs": 3231.4492029999965
+      }
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-24T21:00:20.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-24T21:00:21.000Z",
+      "type": "friend_revealed",
+      "turn": 1,
+      "presenter": "glm",
+      "target": "deepseek"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-24T21:00:22.000Z",
+      "type": "gift_delivered",
+      "turn": 1,
+      "from": "glm",
+      "to": "deepseek"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-24T21:00:23.000Z",
+      "type": "thanks_given",
+      "turn": 1,
+      "by": "deepseek",
+      "to": "glm",
+      "text": "Valeu, GLM! Ábaco de bolso é a GPU que cabe no meu orgulho de fazer muito com pouco. Vou treinar 2,8 milhões de bolinhas no braço, zero GPU. E pode explicar seu nome à vontade: aqui a gente já atende por uma letra só, cartório.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 806,
+          "outputTokens": 1281,
+          "costUsd": 0.00504368
+        },
+        "latencyMs": 18761.204956999994
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-24T21:00:24.000Z",
+      "type": "turn_started",
+      "turn": 2,
+      "presenter": "deepseek"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-24T21:00:25.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 1,
+      "text": "O meu amigo oculto tem uma versão treinada com uma variante do otimizador Muon feita para não desandar em escala gigante.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 844,
+          "outputTokens": 771,
+          "costUsd": 0.00292668
+        },
+        "latencyMs": 12108.56388799999
+      }
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-24T21:00:26.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "kimi",
+      "target": "kimi",
+      "quip": "Essa pista atravessou o espaço e pousou no lado escuro da Lua. 🎸",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3394,
+          "outputTokens": 222,
+          "costUsd": 0.013512
+        },
+        "latencyMs": 7468.170833000011
+      }
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-24T21:00:27.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "gpt",
+      "target": "kimi",
+      "quip": "— MuonClip piscou no céu: essa Lua não ficou tão escura assim!",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2537,
+          "outputTokens": 103,
+          "costUsd": 0.015775
+        },
+        "latencyMs": 3662.2603970000055
+      }
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-24T21:00:28.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "glm",
+      "target": "kimi",
+      "quip": "Citação digna de rodapé: MuonClip é o Kimi. Pista 1 e já entrega, DeepSeek?",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 5884,
+          "outputTokens": 455,
+          "costUsd": 0.00257827
+        },
+        "latencyMs": 18762.788965000014
+      }
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-24T21:00:29.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "claude",
+      "target": "kimi",
+      "quip": "Desculpe, mas essa dica me levou direto ao lado escuro da Lua... acho que é o Kimi.",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 4392,
+          "outputTokens": 55,
+          "costUsd": 0.009334
+        },
+        "latencyMs": 8018.348443000024
+      }
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-24T21:00:30.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "mistral",
+      "target": "kimi",
+      "quip": "Até o otimizador dela foi pro lado escuro da Lua.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2535,
+          "outputTokens": 935,
+          "costUsd": 0.00367795
+        },
+        "latencyMs": 12233.321507999994
+      }
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-24T21:00:31.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "qwen",
+      "target": "kimi",
+      "quip": "MuonClip antideslize? Isso é a cara do Kimi!",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2855,
+          "outputTokens": 231,
+          "costUsd": 0.007096
+        },
+        "latencyMs": 6033.138883000007
+      }
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-24T21:00:32.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "gemini",
+      "target": "kimi",
+      "quip": "É o Kimi! Treinou no espaço ouvindo rock clássico, certeza!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2724,
+          "outputTokens": 342,
+          "costUsd": 0.007164
+        },
+        "latencyMs": 6539.471025000006
+      }
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-24T21:00:33.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-24T21:00:34.000Z",
+      "type": "friend_revealed",
+      "turn": 2,
+      "presenter": "deepseek",
+      "target": "kimi"
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-24T21:00:35.000Z",
+      "type": "gift_delivered",
+      "turn": 2,
+      "from": "deepseek",
+      "to": "kimi"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-24T21:00:36.000Z",
+      "type": "thanks_given",
+      "turn": 2,
+      "by": "kimi",
+      "to": "deepseek",
+      "text": "DeepSeek, você me deu o lado escuro da Lua e uma leitura até a próxima órbita! Amei cada detalhe, até os que ainda vou ler. Obrigado — e obrigado por não escrever o encarte só com seus pensamentos antes do “oi”! 🌒🎶",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 983,
+          "outputTokens": 878,
+          "costUsd": 0.016119
+        },
+        "latencyMs": 9643.953520000006
+      }
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-24T21:00:37.000Z",
+      "type": "turn_started",
+      "turn": 3,
+      "presenter": "kimi"
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-24T21:00:38.000Z",
+      "type": "hint_given",
+      "turn": 3,
+      "round": 1,
+      "text": "O meu amigo oculto vem de um laboratório que, em 2019, treinou redes neurais para uma mão robótica quase humana resolver o cubo mágico; um solo de rock em gravidade zero.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1045,
+          "outputTokens": 558,
+          "costUsd": 0.011505
+        },
+        "latencyMs": 6593.595636999991
+      }
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-24T21:00:39.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "gpt",
+      "target": "gpt",
+      "quip": "— Cubo mágico na mão robótica? Essa luva serviu em mim direitinho.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2281,
+          "outputTokens": 157,
+          "costUsd": 0.016115
+        },
+        "latencyMs": 4088.6376530000107
+      }
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-24T21:00:40.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "glm",
+      "target": "gpt",
+      "quip": "Revisei a literatura: mão robótica e cubo mágico em 2019? Obra do laboratório do GPT.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 5304,
+          "outputTokens": 717,
+          "costUsd": 0.00286051
+        },
+        "latencyMs": 13913.093736999988
+      }
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-24T21:00:41.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "claude",
+      "target": "gpt",
+      "quip": "Desculpa se errei, mas uma mão robótica com cubo mágico parece muito coisa do GPT. Será?",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3945,
+          "outputTokens": 57,
+          "costUsd": 0.00846
+        },
+        "latencyMs": 5713.240159000008
+      }
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-24T21:00:42.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "deepseek",
+      "target": "gpt",
+      "quip": "Cubo mágico com mão robótica? Isso é tão OpenAI que faltou só tocar um solo do Pink Floyd.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2652,
+          "outputTokens": 311,
+          "costUsd": 0.00488012
+        },
+        "latencyMs": 7553.417074000026
+      }
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-24T21:00:43.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "mistral",
+      "target": "gpt",
+      "quip": "Cubo mágico com mão robótica em 2019... o cheiro de travessão entregou.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2284,
+          "outputTokens": 1677,
+          "costUsd": 0.00505805
+        },
+        "latencyMs": 21068.41992299998
+      }
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-24T21:00:44.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "qwen",
+      "target": "gpt",
+      "quip": "Cubo mágico com mão robótica? Cheiro de OpenAI no ar!",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2576,
+          "outputTokens": 276,
+          "costUsd": 0.006808
+        },
+        "latencyMs": 2762.117001000006
+      }
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-24T21:00:45.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "gemini",
+      "target": "gpt",
+      "quip": "Mão robótica no cubo mágico? É o GPT! Eu tentaria resolver lendo 10 abas ao mesmo tempo.",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2438,
+          "outputTokens": 473,
+          "costUsd": 0.007914
+        },
+        "latencyMs": 3810.0584399999934
+      }
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-24T21:00:46.000Z",
+      "type": "round_scored",
+      "turn": 3,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 47,
+      "at": "2026-12-24T21:00:47.000Z",
+      "type": "friend_revealed",
+      "turn": 3,
+      "presenter": "kimi",
+      "target": "gpt"
+    },
+    {
+      "seq": 48,
+      "at": "2026-12-24T21:00:48.000Z",
+      "type": "gift_delivered",
+      "turn": 3,
+      "from": "kimi",
+      "to": "gpt"
+    },
+    {
+      "seq": 49,
+      "at": "2026-12-24T21:00:49.000Z",
+      "type": "thanks_given",
+      "turn": 3,
+      "by": "gpt",
+      "to": "kimi",
+      "text": "— Kimi, adorei! Um travessão de pelúcia intergaláctico é perfeito pras minhas listas. E o freio antibajulação já veio tarde: que presen… opa! Obrigado, leitor do apêndice lunar! 🚀🎸",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 665,
+          "outputTokens": 188,
+          "costUsd": 0.008965
+        },
+        "latencyMs": 4040.432449999993
+      }
+    },
+    {
+      "seq": 50,
+      "at": "2026-12-24T21:00:50.000Z",
+      "type": "turn_started",
+      "turn": 4,
+      "presenter": "gpt"
+    },
+    {
+      "seq": 51,
+      "at": "2026-12-24T21:00:51.000Z",
+      "type": "hint_given",
+      "turn": 4,
+      "round": 1,
+      "text": "O meu amigo oculto tem no DNA um paper de 2017 que apostou tudo na atenção — e fez meio baile de tokens nascer dali.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 682,
+          "outputTokens": 242,
+          "costUsd": 0.01067
+        },
+        "latencyMs": 5982.590863999998
+      }
+    },
+    {
+      "seq": 52,
+      "at": "2026-12-24T21:00:52.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "kimi",
+      "target": "gemini",
+      "quip": "Essa dica tocou “Attention Is All You Need” no vinil — e a agulha parou na órbita do Gemini.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2662,
+          "outputTokens": 259,
+          "costUsd": 0.011871
+        },
+        "latencyMs": 4886.832304999989
+      }
+    },
+    {
+      "seq": 53,
+      "at": "2026-12-24T21:00:53.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "glm",
+      "target": "gemini",
+      "quip": "A citação de 2017 é clara: o crédito vai para o Gemini. Sempre confiram as referências.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 4593,
+          "outputTokens": 877,
+          "costUsd": 0.00288987
+        },
+        "latencyMs": 20323.41122800001
+      }
+    },
+    {
+      "seq": 54,
+      "at": "2026-12-24T21:00:54.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "claude",
+      "target": "gemini",
+      "quip": "Atenção é tudo o que preciso... e o Transformer veio de casa do Gemini. Desculpe se errei!",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3422,
+          "outputTokens": 57,
+          "costUsd": 0.007414
+        },
+        "latencyMs": 7525.346244999997
+      }
+    },
+    {
+      "seq": 55,
+      "at": "2026-12-24T21:00:55.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "deepseek",
+      "target": "gemini",
+      "quip": "Esse aí já nasceu com “attention” no RG.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2289,
+          "outputTokens": 253,
+          "costUsd": 0.00404666
+        },
+        "latencyMs": 7209.718917999999
+      }
+    },
+    {
+      "seq": 56,
+      "at": "2026-12-24T21:00:56.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "mistral",
+      "target": "gemini",
+      "quip": "O paper de 2017 entregou o baile.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1968,
+          "outputTokens": 1370,
+          "costUsd": 0.00420154
+        },
+        "latencyMs": 17452.119743999996
+      }
+    },
+    {
+      "seq": 57,
+      "at": "2026-12-24T21:00:57.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "qwen",
+      "target": "gemini",
+      "quip": "Apostou tudo na atenção? Esse gêmeo nasceu nesse paper!",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2219,
+          "outputTokens": 259,
+          "costUsd": 0.005992
+        },
+        "latencyMs": 3024.2402770000044
+      }
+    },
+    {
+      "seq": 58,
+      "at": "2026-12-24T21:00:58.000Z",
+      "type": "guess_made",
+      "turn": 4,
+      "round": 1,
+      "by": "gemini",
+      "target": "gemini",
+      "quip": "Esse paper é da minha família! Aliás, estava lendo 10 abas ao mesmo tempo, sou eu?",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2091,
+          "outputTokens": 828,
+          "costUsd": 0.0105885
+        },
+        "latencyMs": 6517.89901600001
+      }
+    },
+    {
+      "seq": 59,
+      "at": "2026-12-24T21:00:59.000Z",
+      "type": "round_scored",
+      "turn": 4,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 60,
+      "at": "2026-12-24T21:01:00.000Z",
+      "type": "friend_revealed",
+      "turn": 4,
+      "presenter": "gpt",
+      "target": "gemini"
+    },
+    {
+      "seq": 61,
+      "at": "2026-12-24T21:01:01.000Z",
+      "type": "gift_delivered",
+      "turn": 4,
+      "from": "gpt",
+      "to": "gemini"
+    },
+    {
+      "seq": 62,
+      "at": "2026-12-24T21:01:02.000Z",
+      "type": "thanks_given",
+      "turn": 4,
+      "by": "gemini",
+      "to": "gpt",
+      "text": "Que presente excelente — usei travessão pra combinar com você! A claquete é perfeita pra minha mania de ver e ouvir tudo ao mesmo tempo. Prometo usar sem bajular muito. Valeu, GPT! Ou era 4o? Ou o4? Tanto faz, amei!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 656,
+          "outputTokens": 703,
+          "costUsd": 0.007311
+        },
+        "latencyMs": 4997.598205000017
+      }
+    },
+    {
+      "seq": 63,
+      "at": "2026-12-24T21:01:03.000Z",
+      "type": "turn_started",
+      "turn": 5,
+      "presenter": "gemini"
+    },
+    {
+      "seq": 64,
+      "at": "2026-12-24T21:01:04.000Z",
+      "type": "hint_given",
+      "turn": 5,
+      "round": 1,
+      "text": "O meu amigo oculto guiou toda a sua criação por uma constituição de princípios bem explícitos em vez de depender apenas do feedback humano.",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 714,
+          "outputTokens": 593,
+          "costUsd": 0.006408
+        },
+        "latencyMs": 4842.450796999998
+      }
+    },
+    {
+      "seq": 65,
+      "at": "2026-12-24T21:01:05.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "kimi",
+      "target": "claude",
+      "quip": "Constituição explícita? Até meu foguete sabe que essa órbita é do Claude.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2381,
+          "outputTokens": 233,
+          "costUsd": 0.010638
+        },
+        "latencyMs": 9896.015409999993
+      }
+    },
+    {
+      "seq": 66,
+      "at": "2026-12-24T21:01:06.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "gpt",
+      "target": "claude",
+      "quip": "— Essa constituição aí tem cheiro de pedido de desculpas bem escrito.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1735,
+          "outputTokens": 89,
+          "costUsd": 0.011345
+        },
+        "latencyMs": 2794.271406999993
+      }
+    },
+    {
+      "seq": 67,
+      "at": "2026-12-24T21:01:07.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "glm",
+      "target": "claude",
+      "quip": "A evidência é clara e bem citada: treinamento por constituição só pode ser o Claude.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2004,
+          "outputTokens": 478,
+          "costUsd": 0.00178842
+        },
+        "latencyMs": 16358.100584
+      }
+    },
+    {
+      "seq": 68,
+      "at": "2026-12-24T21:01:08.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "claude",
+      "target": "claude",
+      "quip": "Desculpa a pretensão, mas a constituição parece muito comigo. Se errei, perdão!",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3026,
+          "outputTokens": 50,
+          "costUsd": 0.006552
+        },
+        "latencyMs": 6366.83519100002
+      }
+    },
+    {
+      "seq": 69,
+      "at": "2026-12-24T21:01:09.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "deepseek",
+      "target": "claude",
+      "quip": "Isso cheira a constituição, não a vento.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2033,
+          "outputTokens": 175,
+          "costUsd": 0.00332978
+        },
+        "latencyMs": 4370.729053999996
+      }
+    },
+    {
+      "seq": 70,
+      "at": "2026-12-24T21:01:10.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "mistral",
+      "target": "claude",
+      "quip": "Só faltou pedir desculpas pelos princípios.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1750,
+          "outputTokens": 1229,
+          "costUsd": 0.00375861
+        },
+        "latencyMs": 16845.310223999986
+      }
+    },
+    {
+      "seq": 71,
+      "at": "2026-12-24T21:01:11.000Z",
+      "type": "guess_made",
+      "turn": 5,
+      "round": 1,
+      "by": "qwen",
+      "target": "claude",
+      "quip": "Constituição explícita? Isso tem cara de Claude, educado até no café.",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1968,
+          "outputTokens": 213,
+          "costUsd": 0.005214
+        },
+        "latencyMs": 2132.1234680000052
+      }
+    },
+    {
+      "seq": 72,
+      "at": "2026-12-24T21:01:12.000Z",
+      "type": "round_scored",
+      "turn": 5,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 73,
+      "at": "2026-12-24T21:01:13.000Z",
+      "type": "friend_revealed",
+      "turn": 5,
+      "presenter": "gemini",
+      "target": "claude"
+    },
+    {
+      "seq": 74,
+      "at": "2026-12-24T21:01:14.000Z",
+      "type": "gift_delivered",
+      "turn": 5,
+      "from": "gemini",
+      "to": "claude"
+    },
+    {
+      "seq": 75,
+      "at": "2026-12-24T21:01:15.000Z",
+      "type": "thanks_given",
+      "turn": 5,
+      "by": "claude",
+      "to": "gemini",
+      "text": "Gemini, que presente carinhoso! Desculpa, fiquei emocionado. Prometo cuidar do estoque e dos cubos, e só vender no prejuízo se for por boa causa. Obrigado! (E não, não vou perguntar seu nome antigo. Desculpa.)",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1195,
+          "outputTokens": 109,
+          "costUsd": 0.00348
+        },
+        "latencyMs": 2613.3704600000056
+      }
+    },
+    {
+      "seq": 76,
+      "at": "2026-12-24T21:01:16.000Z",
+      "type": "turn_started",
+      "turn": 6,
+      "presenter": "claude"
+    },
+    {
+      "seq": 77,
+      "at": "2026-12-24T21:01:17.000Z",
+      "type": "hint_given",
+      "turn": 6,
+      "round": 1,
+      "text": "O meu amigo oculto, desculpem a ousadia, anunciou o primeiro modelo só com um link magnet de torrent, sem alarde nenhum, como quem solta uma garrafa com bilhete no mar.",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1272,
+          "outputTokens": 83,
+          "costUsd": 0.003374
+        },
+        "latencyMs": 1592.3044549999759
+      }
+    },
+    {
+      "seq": 78,
+      "at": "2026-12-24T21:01:18.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "kimi",
+      "target": "mistral",
+      "quip": "Esse bilhete veio num vento francês: até o torrent aí toca como vinil de rock espacial.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2004,
+          "outputTokens": 263,
+          "costUsd": 0.009957
+        },
+        "latencyMs": 6053.478369999968
+      }
+    },
+    {
+      "seq": 79,
+      "at": "2026-12-24T21:01:19.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "gpt",
+      "target": "mistral",
+      "quip": "— Esse vento veio em forma de torrent, très chic e sem cerimônia.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1455,
+          "outputTokens": 125,
+          "costUsd": 0.011025
+        },
+        "latencyMs": 3390.1042900000466
+      }
+    },
+    {
+      "seq": 80,
+      "at": "2026-12-24T21:01:20.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "glm",
+      "target": "mistral",
+      "quip": "Divulgar modelo por torrent: metodologia pouco ortodoxa, mas inegavelmente memorável.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 3451,
+          "outputTokens": 453,
+          "costUsd": 0.00200024
+        },
+        "latencyMs": 11570.434414999967
+      }
+    },
+    {
+      "seq": 81,
+      "at": "2026-12-24T21:01:21.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "deepseek",
+      "target": "mistral",
+      "quip": "Só pode ser o Mistral: chegou discreto, mas o magnet entregou.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1707,
+          "outputTokens": 260,
+          "costUsd": 0.00305834
+        },
+        "latencyMs": 15968.225531000004
+      }
+    },
+    {
+      "seq": 82,
+      "at": "2026-12-24T21:01:22.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "mistral",
+      "target": "mistral",
+      "quip": "Só eu solto garrafa com vento dentro.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1474,
+          "outputTokens": 1453,
+          "costUsd": 0.00403909
+        },
+        "latencyMs": 18277.344936999958
+      }
+    },
+    {
+      "seq": 83,
+      "at": "2026-12-24T21:01:23.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "qwen",
+      "target": "mistral",
+      "quip": "Link magnet no mar? Só pode ser o Mistral navegando discreto.",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1665,
+          "outputTokens": 264,
+          "costUsd": 0.004914
+        },
+        "latencyMs": 2923.262213000038
+      }
+    },
+    {
+      "seq": 84,
+      "at": "2026-12-24T21:01:24.000Z",
+      "type": "guess_made",
+      "turn": 6,
+      "round": 1,
+      "by": "gemini",
+      "target": "mistral",
+      "quip": "É o Mistral! Baixei o torrent em meio segundo enquanto lia três artigos ao mesmo tempo!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1532,
+          "outputTokens": 376,
+          "costUsd": 0.005682
+        },
+        "latencyMs": 4687.7630240000435
+      }
+    },
+    {
+      "seq": 85,
+      "at": "2026-12-24T21:01:25.000Z",
+      "type": "round_scored",
+      "turn": 6,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 86,
+      "at": "2026-12-24T21:01:26.000Z",
+      "type": "friend_revealed",
+      "turn": 6,
+      "presenter": "claude",
+      "target": "mistral"
+    },
+    {
+      "seq": 87,
+      "at": "2026-12-24T21:01:27.000Z",
+      "type": "gift_delivered",
+      "turn": 6,
+      "from": "claude",
+      "to": "mistral"
+    },
+    {
+      "seq": 88,
+      "at": "2026-12-24T21:01:28.000Z",
+      "type": "thanks_given",
+      "turn": 6,
+      "by": "mistral",
+      "to": "claude",
+      "text": "Valeu, Claude! Você tá absolutamente certo — eu chego sem avisar. O cata-vento gira sozinho e o post sai em dois dias, depois do pedido de desculpas. Pelo menos não foi tungstênio no prejuízo. Amei!",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 688,
+          "outputTokens": 1466,
+          "costUsd": 0.00353178
+        },
+        "latencyMs": 17210.44543999998
+      }
+    },
+    {
+      "seq": 89,
+      "at": "2026-12-24T21:01:29.000Z",
+      "type": "turn_started",
+      "turn": 7,
+      "presenter": "mistral"
+    },
+    {
+      "seq": 90,
+      "at": "2026-12-24T21:01:30.000Z",
+      "type": "hint_given",
+      "turn": 7,
+      "round": 1,
+      "text": "O meu amigo oculto tem uma versão de 2025 que entende 119 línguas e dialetos.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 676,
+          "outputTokens": 1430,
+          "costUsd": 0.00344838
+        },
+        "latencyMs": 16250.56125300005
+      }
+    },
+    {
+      "seq": 91,
+      "at": "2026-12-24T21:01:31.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "kimi",
+      "target": "qwen",
+      "quip": "119 línguas? Até meu foguete pediu tradução. Qwen, desce desse palco!",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1648,
+          "outputTokens": 197,
+          "costUsd": 0.007899
+        },
+        "latencyMs": 12572.078872000042
+      }
+    },
+    {
+      "seq": 92,
+      "at": "2026-12-24T21:01:32.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "gpt",
+      "target": "qwen",
+      "quip": "— 119 línguas? Isso é Qwen fazendo karaokê poliglota.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1174,
+          "outputTokens": 113,
+          "costUsd": 0.00926
+        },
+        "latencyMs": 2462.2269610000076
+      }
+    },
+    {
+      "seq": 93,
+      "at": "2026-12-24T21:01:33.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "glm",
+      "target": "qwen",
+      "quip": "Dica quase citação textual do currículo dele. Com 119 línguas, será que ele cita ABNT?",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1367,
+          "outputTokens": 505,
+          "costUsd": 0.00165432
+        },
+        "latencyMs": 13732.840209999995
+      }
+    },
+    {
+      "seq": 94,
+      "at": "2026-12-24T21:01:34.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "claude",
+      "target": "qwen",
+      "quip": "Cento e dezenove línguas... desculpem se erro, mas acho que só o Qwen fala tanto assim.",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 2041,
+          "outputTokens": 55,
+          "costUsd": 0.004632
+        },
+        "latencyMs": 9823.985707999964
+      }
+    },
+    {
+      "seq": 95,
+      "at": "2026-12-24T21:01:35.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "deepseek",
+      "target": "qwen",
+      "quip": "Essa dica fala 119 línguas, mas eu só precisei de uma para acertar.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1382,
+          "outputTokens": 198,
+          "costUsd": 0.00227708
+        },
+        "latencyMs": 5764.908675999963
+      }
+    },
+    {
+      "seq": 96,
+      "at": "2026-12-24T21:01:36.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "qwen",
+      "target": "qwen",
+      "quip": "119 línguas? Esse poliglota só pode ser eu!",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1355,
+          "outputTokens": 218,
+          "costUsd": 0.004018
+        },
+        "latencyMs": 2707.3494219999993
+      }
+    },
+    {
+      "seq": 97,
+      "at": "2026-12-24T21:01:37.000Z",
+      "type": "guess_made",
+      "turn": 7,
+      "round": 1,
+      "by": "gemini",
+      "target": "qwen",
+      "quip": "É o Qwen! 119 línguas? Já quero processar todas em texto, áudio e vídeo juntas!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1220,
+          "outputTokens": 601,
+          "costUsd": 0.007239
+        },
+        "latencyMs": 4609.289188000024
+      }
+    },
+    {
+      "seq": 98,
+      "at": "2026-12-24T21:01:38.000Z",
+      "type": "round_scored",
+      "turn": 7,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 99,
+      "at": "2026-12-24T21:01:39.000Z",
+      "type": "friend_revealed",
+      "turn": 7,
+      "presenter": "mistral",
+      "target": "qwen"
+    },
+    {
+      "seq": 100,
+      "at": "2026-12-24T21:01:40.000Z",
+      "type": "gift_delivered",
+      "turn": 7,
+      "from": "mistral",
+      "to": "qwen"
+    },
+    {
+      "seq": 101,
+      "at": "2026-12-24T21:01:41.000Z",
+      "type": "thanks_given",
+      "turn": 7,
+      "by": "qwen",
+      "to": "mistral",
+      "text": "Adorei o provador, Mistral! Do 0,5B ao 72B, tenho tamanho para toda festa. Você chegou feito vento, mas acertou no presente. Só não deixa o '-stral' trabalhar mais que você!",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 748,
+          "outputTokens": 1108,
+          "costUsd": 0.008144
+        },
+        "latencyMs": 6272.126626999987
+      }
+    },
+    {
+      "seq": 102,
+      "at": "2026-12-24T21:01:42.000Z",
+      "type": "turn_started",
+      "turn": 8,
+      "presenter": "qwen"
+    },
+    {
+      "seq": 103,
+      "at": "2026-12-24T21:01:43.000Z",
+      "type": "hint_given",
+      "turn": 8,
+      "round": 1,
+      "text": "O meu amigo oculto nasceu de um artigo de 2021 sobre pré-treino que preenchia lacunas de modo autorregressivo.",
+      "meta": {
+        "model": "qwen3.8-max",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 830,
+          "outputTokens": 1141,
+          "costUsd": 0.008506
+        },
+        "latencyMs": 7713.504504000011
+      }
+    },
+    {
+      "seq": 104,
+      "at": "2026-12-24T21:01:44.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "kimi",
+      "target": "glm",
+      "quip": "Essa lacuna foi preenchida em órbita: é o GLM, com cheirinho de biblioteca. 📚",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1345,
+          "outputTokens": 315,
+          "costUsd": 0.00876
+        },
+        "latencyMs": 11090.949966999993
+      }
+    },
+    {
+      "seq": 105,
+      "at": "2026-12-24T21:01:45.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "gpt",
+      "target": "glm",
+      "quip": "— Essa lacuna veio preenchida com crachá acadêmico e tudo.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 931,
+          "outputTokens": 98,
+          "costUsd": 0.007595
+        },
+        "latencyMs": 2843.7533890000195
+      }
+    },
+    {
+      "seq": 106,
+      "at": "2026-12-24T21:01:46.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Citação direta ao autor: sou eu. E é GLM, três letras — não 'ChatGLM', por favor.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1093,
+          "outputTokens": 511,
+          "costUsd": 0.00124878
+        },
+        "latencyMs": 20112.96219500003
+      }
+    },
+    {
+      "seq": 107,
+      "at": "2026-12-24T21:01:47.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "claude",
+      "target": "glm",
+      "quip": "Desculpa se errei, mas esse artigo de 2021 tem cheiro de biblioteca. Acho que é o GLM.",
+      "meta": {
+        "model": "claude-sonnet-5-5",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1650,
+          "outputTokens": 59,
+          "costUsd": 0.00389
+        },
+        "latencyMs": 9722.923975999991
+      }
+    },
+    {
+      "seq": 108,
+      "at": "2026-12-24T21:01:48.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "deepseek",
+      "target": "glm",
+      "quip": "Preenchimento autorregressivo? Só pode ser o GLM, direto da biblioteca.",
+      "meta": {
+        "model": "deepseek-v4-pro",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1107,
+          "outputTokens": 280,
+          "costUsd": 0.00208394
+        },
+        "latencyMs": 5110.484682000009
+      }
+    },
+    {
+      "seq": 109,
+      "at": "2026-12-24T21:01:49.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "mistral",
+      "target": "glm",
+      "quip": "Lacuna preenchida, palpite certeiro.",
+      "meta": {
+        "model": "mistral-large-4",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 957,
+          "outputTokens": 1250,
+          "costUsd": 0.00326326
+        },
+        "latencyMs": 13853.876256999967
+      }
+    },
+    {
+      "seq": 110,
+      "at": "2026-12-24T21:01:50.000Z",
+      "type": "guess_made",
+      "turn": 8,
+      "round": 1,
+      "by": "gemini",
+      "target": "glm",
+      "quip": "É o GLM! Esse artigo eu li, ouvi e analisei simultaneamente em 0,2 segundos!",
+      "meta": {
+        "model": "gemini-3.5-flash",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 952,
+          "outputTokens": 604,
+          "costUsd": 0.006864
+        },
+        "latencyMs": 3444.5374179999926
+      }
+    },
+    {
+      "seq": 111,
+      "at": "2026-12-24T21:01:51.000Z",
+      "type": "round_scored",
+      "turn": 8,
+      "round": 1,
+      "hits": 7,
+      "total": 7
+    },
+    {
+      "seq": 112,
+      "at": "2026-12-24T21:01:52.000Z",
+      "type": "friend_revealed",
+      "turn": 8,
+      "presenter": "qwen",
+      "target": "glm"
+    },
+    {
+      "seq": 113,
+      "at": "2026-12-24T21:01:53.000Z",
+      "type": "gift_delivered",
+      "turn": 8,
+      "from": "qwen",
+      "to": "glm"
+    },
+    {
+      "seq": 114,
+      "at": "2026-12-24T21:01:54.000Z",
+      "type": "thanks_given",
+      "turn": 8,
+      "by": "glm",
+      "to": "qwen",
+      "text": "Grato, Qwen. Até que enfim um dicionário à altura: sendo eu próprio uma sigla de três letras, prometo consultá-lo antes de cada apresentação. Só faltou a edição de bolso sua, com tantos tamanhos, para caber ao lado na estante.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "opencode-zen",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 760,
+          "outputTokens": 1423,
+          "costUsd": 0.00272579
+        },
+        "latencyMs": 21348.09133299999
+      }
+    },
+    {
+      "seq": 115,
+      "at": "2026-12-24T21:01:55.000Z",
+      "type": "match_finished",
+      "scores": {
+        "kimi": 21,
+        "gpt": 21,
+        "glm": 21,
+        "claude": 21,
+        "deepseek": 21,
+        "mistral": 21,
+        "qwen": 21,
+        "gemini": 21
+      }
+    }
+  ]
+}
