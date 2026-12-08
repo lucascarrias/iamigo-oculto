@@ -126,6 +126,25 @@ button,
   margin-left: auto;
 }
 
+/* Topo em 390 px: voltar (44) + logo + "Turno N/T" + "Placar" não cabem sempre lado a lado.
+   Só o logo encolhe (com reticências); voltar, turno e placar nunca encolhem nem se sobrepõem.
+   `.topo .logo` vence o min-width de 44 px de `.topo a`. */
+.topo .logo {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: var(--touch-min);
+  font-size: clamp(16px, 4.6vw, 20px);
+}
+
+.slot-rodada,
+.slot-placar {
+  flex: none;
+}
+
 .palco {
   position: relative;
   width: 100%;
@@ -444,9 +463,9 @@ button,
 .placar-botao {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-height: var(--touch-min);
-  padding: 0 14px;
+  padding: 0 12px;
   border: var(--outline) solid var(--ink);
   border-radius: 999px;
   background: var(--surface);

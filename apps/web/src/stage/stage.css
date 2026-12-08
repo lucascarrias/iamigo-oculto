@@ -293,7 +293,7 @@
 /* Acerto (azul) e erro (laranja): só com scene.guessResults, sempre com ícone. */
 .mini-balloon--hit {
   border-color: var(--blue);
-  color: #1a3f96;
+  color: var(--blue-dark);
 }
 
 .mini-balloon--hit::after {
