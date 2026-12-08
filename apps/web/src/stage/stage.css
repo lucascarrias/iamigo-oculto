@@ -1,0 +1,141 @@
+/* Palco mobile em ferradura (docs/design/README.md e docs/design/mobile/*.html). */
+.stage {
+  position: relative;
+  /* 390 x 470 fixos (coordenadas do design); centralizado no slot do palco. */
+  width: 390px;
+  height: var(--palco-height, 470px);
+  left: 50%;
+  margin-left: -195px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Luz suave no chão: o único gradiente permitido pelo design. */
+.stage__light {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, #fff1da 0%, rgba(255, 241, 218, 0) 70%);
+  pointer-events: none;
+}
+
+.stage__floor {
+  position: absolute;
+  left: 195px;
+  top: 448px;
+  width: 230px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--stage-floor);
+  border: var(--outline) solid var(--stage-floor-border);
+}
+
+.stage__seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Assento vazio: onde estava quem foi à frente. */
+.seat-empty {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px dashed #9aa3ba;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50% - 8px));
+}
+
+/* Assento: coluna avatar + nome, centrada no ponto (--x, --y). A posição muda só pelo
+   transform, que é o que a transição anima (ir à frente, voltar ao assento). */
+.seat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  z-index: 10;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(var(--s, 1));
+  transition: transform 0.8s ease-in-out;
+}
+
+.seat--center {
+  z-index: 20;
+}
+
+.avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-chapada);
+}
+
+.avatar__mascot {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+/* Reserva sem mascote: círculo na cor do participante com a inicial. */
+.avatar__initial {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* Destaque do alvo revelado. */
+.avatar--target {
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 7px var(--blue);
+}
+
+/* Chapéu de festa do apresentador. */
+.avatar__hat {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.seat__name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--font-size-min, 11px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* Camada dos balões (M5-05). */
+.stage__balloons {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat {
+    transition: none;
+  }
+}

@@ -1,0 +1,68 @@
+import { useCallback, useEffect } from "react";
+import { useLoad } from "../components/MatchList.tsx";
+import { type FetchLike, loadMatch } from "../data/load.ts";
+import { buildBeats } from "../scene/beats.ts";
+import { sceneAt } from "../scene/scene.ts";
+import { Stage, stageParticipants } from "../stage/Stage.tsx";
+
+// Galeria de desenvolvimento do palco (só com import.meta.env.DEV; nunca entra no build).
+// "#/dev/stage/<partida>/<passo>": o palco de 390 px no passo pedido, com anterior/próximo e as
+// setas do teclado. Serve para conferir o visual por captura de tela.
+export default function StageGallery({
+  id,
+  beat,
+  fetchFn,
+}: {
+  id: string;
+  beat: number;
+  fetchFn?: FetchLike;
+}) {
+  const run = useCallback(() => loadMatch(id, fetchFn), [id, fetchFn]);
+  const { result } = useLoad(run);
+  const match = result?.ok ? result.value : null;
+  const total = match ? buildBeats(match).length : 0;
+  const index = total > 0 ? Math.min(Math.max(beat, 0), total - 1) : 0;
+
+  const go = useCallback(
+    (next: number) => {
+      if (next < 0 || next >= total) return;
+      window.location.hash = `#/dev/stage/${encodeURIComponent(id)}/${next}`;
+    },
+    [id, total],
+  );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") go(index - 1);
+      if (event.key === "ArrowRight") go(index + 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, index]);
+
+  if (result === null) return <p className="placeholder">Carregando partida…</p>;
+  if (!result.ok) return <p role="alert">{result.error.message}</p>;
+  if (!match) return null;
+
+  const scene = sceneAt(match, index);
+  return (
+    <div style={{ width: 390, margin: "0 auto" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 8 }}>
+        <button type="button" onClick={() => go(index - 1)} disabled={index <= 0}>
+          Anterior
+        </button>
+        <span data-testid="dev-beat">
+          Passo {index} de {total - 1}: {scene.kind}
+          {scene.turn !== null ? ` · turno ${scene.turn}` : ""}
+          {scene.round !== null ? ` · rodada ${scene.round}` : ""}
+        </span>
+        <button type="button" onClick={() => go(index + 1)} disabled={index >= total - 1}>
+          Próximo
+        </button>
+      </div>
+      <section className="palco" aria-label="Palco">
+        <Stage scene={scene} participants={stageParticipants(match.participants)} />
+      </section>
+    </div>
+  );
+}

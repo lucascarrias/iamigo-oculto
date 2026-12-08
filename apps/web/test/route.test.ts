@@ -13,3 +13,18 @@ describe("parseHash", () => {
     expect(parseHash(hash)).toEqual(expected);
   });
 });
+
+describe("parseHash: galeria do palco (só em desenvolvimento)", () => {
+  it.each([
+    ["#/dev/stage/prototipo/5", { kind: "dev-stage", id: "prototipo", beat: 5 }],
+    ["#/dev/stage/prototipo", { kind: "dev-stage", id: "prototipo", beat: 0 }],
+    ["#/dev/stage/%E0/1", { kind: "list" }],
+    ["#/dev/stage/x/abc", { kind: "list" }],
+  ])("dev: %j", (hash, expected) => {
+    expect(parseHash(hash, true)).toEqual(expected);
+  });
+
+  it("fora do desenvolvimento a rota não existe", () => {
+    expect(parseHash("#/dev/stage/prototipo/5", false)).toEqual({ kind: "list" });
+  });
+});
