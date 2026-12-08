@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   assertNoSecrets,
   CassetteError,
@@ -446,39 +446,77 @@ function base(): GenerateResult {
   return { text: "ok", usage: { inputTokens: 1, outputTokens: 1 }, latencyMs: 1 };
 }
 
-describe("gravação concorrente", () => {
-  it("chamadas simultâneas: n segue a ordem das chamadas e o arquivo final é estável", async () => {
-    const run = async (delays: number[]) => {
-      const store = createMemoryCassetteStore();
-      const recorder = withCassette(
-        fakeProvider(async (req, call) => {
-          await new Promise((resolve) => setTimeout(resolve, delays[call] ?? 0));
-          return { ...base(), text: `${req.model}#${call}` };
-        }),
-        { mode: "record", store },
-      );
-      const requests = [
-        request(),
-        request({ model: "b" }),
-        request(),
-        request(),
-        request({ model: "b" }),
-      ];
-      const results = await Promise.all(requests.map((req) => recorder.generate(req)));
-      return { store, results, requests };
-    };
+type Deferred<T> = {
+  promise: Promise<T>;
+  resolve: (value: T) => void;
+  reject: (reason: unknown) => void;
+};
 
-    const slowFirst = await run([30, 20, 10, 0, 5]);
-    const fastFirst = await run([0, 5, 10, 20, 30]);
-    // Mesma ordem de chamadas => mesmo arquivo, qualquer que seja a ordem de término.
-    expect(slowFirst.store.content).toBe(fastFirst.store.content);
-    expect(slowFirst.store.writes).toBe(5);
+function deferred<T>(): Deferred<T> {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: unknown) => void;
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+/** Provedor cujas respostas só chegam quando o teste mandar, na ordem que o teste escolher. */
+function controlledProvider() {
+  const calls: { req: GenerateRequest; result: Deferred<GenerateResult> }[] = [];
+  const provider: LlmProvider = {
+    id: "fake",
+    generate(req) {
+      const result = deferred<GenerateResult>();
+      calls.push({ req, result });
+      return result.promise;
+    },
+  };
+  return { provider, calls };
+}
+
+describe("gravação concorrente", () => {
+  const requests = () => [
+    request(),
+    request({ model: "b" }),
+    request(),
+    request(),
+    request({ model: "b" }),
+  ];
+
+  /** Grava 5 chamadas simultâneas e as completa na ordem `completion` (índices das chamadas). */
+  async function recordWithCompletionOrder(completion: number[]) {
+    const store = createMemoryCassetteStore();
+    const { provider, calls } = controlledProvider();
+    const recorder = withCassette(provider, { mode: "record", store });
+    const reqs = requests();
+    const pending = reqs.map((req) => recorder.generate(req));
+    // O provedor recebe todas as chamadas já, na ordem em que foram feitas.
+    expect(calls.map((call) => call.req)).toEqual(reqs);
+    for (const index of completion) {
+      const call = calls[index];
+      if (call === undefined) throw new Error(`chamada ${index} inexistente`);
+      call.result.resolve({ ...base(), text: `${call.req.model}#${index}` });
+      await pending[index];
+    }
+    const results = await Promise.all(pending);
+    return { store, results, requests: reqs };
+  }
+
+  it("o arquivo final não depende da ordem em que as chamadas terminam", async () => {
+    const reverse = await recordWithCompletionOrder([4, 3, 2, 1, 0]);
+    const forward = await recordWithCompletionOrder([0, 1, 2, 3, 4]);
+    const mixed = await recordWithCompletionOrder([2, 0, 4, 1, 3]);
+    expect(reverse.store.content).toBe(forward.store.content);
+    expect(mixed.store.content).toBe(forward.store.content);
+    expect(reverse.store.writes).toBe(5);
 
     const player = withCassette(forbidden(), {
-      store: createMemoryCassetteStore(slowFirst.store.content),
+      store: createMemoryCassetteStore(reverse.store.content),
     });
-    const replayed = await Promise.all(slowFirst.requests.map((req) => player.generate(req)));
-    expect(replayed.map((result) => result.text)).toEqual(slowFirst.results.map((r) => r.text));
+    const replayed = await Promise.all(reverse.requests.map((req) => player.generate(req)));
+    expect(replayed.map((result) => result.text)).toEqual(reverse.results.map((r) => r.text));
     expect(replayed.map((result) => result.text)).toEqual([
       "modelo-a#0",
       "b#1",
@@ -486,5 +524,52 @@ describe("gravação concorrente", () => {
       "modelo-a#3",
       "b#4",
     ]);
+  });
+
+  it("o provedor é chamado na ordem das chamadas mesmo se o hash terminar fora de ordem", async () => {
+    // O hash (Web Crypto) roda fora da thread principal e pode terminar em qualquer ordem. Aqui o
+    // teste controla cada digest e faz o da primeira chamada terminar por último.
+    const realDigest = crypto.subtle.digest.bind(crypto.subtle);
+    type DigestData = Parameters<typeof crypto.subtle.digest>[1];
+    const digests: { data: DigestData; done: Deferred<ArrayBuffer> }[] = [];
+    const spy = vi.spyOn(crypto.subtle, "digest").mockImplementation((_algorithm, data) => {
+      const done = deferred<ArrayBuffer>();
+      digests.push({ data, done });
+      return done.promise;
+    });
+    const flush = async () => {
+      for (let i = 0; i < 50; i += 1) await Promise.resolve();
+    };
+    try {
+      const store = createMemoryCassetteStore();
+      const { provider, calls } = controlledProvider();
+      const recorder = withCassette(provider, { mode: "record", store });
+      const reqs = [request(), request({ model: "b" }), request()];
+      const pending = reqs.map((req) => recorder.generate(req));
+      expect(digests).toHaveLength(3);
+      for (const index of [1, 2, 0]) {
+        const digest = digests[index];
+        if (digest === undefined) throw new Error(`digest ${index} inexistente`);
+        digest.done.resolve(await realDigest("SHA-256", digest.data));
+        await flush();
+      }
+      // `parseCassette` recalcula os hashes: daqui em diante, o digest de verdade.
+      spy.mockRestore();
+      expect(calls.map((call) => call.req.model)).toEqual(["modelo-a", "b", "modelo-a"]);
+      calls.forEach((call, index) => {
+        call.result.resolve({ ...base(), text: `${call.req.model}#${index}` });
+      });
+      await Promise.all(pending);
+      const cassette = await parseCassette(store.content ?? "");
+      const sameRequest = cassette.interactions
+        .filter((item) => item.request.model === "modelo-a")
+        .map((item) => [item.n, item.response?.text]);
+      expect(sameRequest).toEqual([
+        [0, "modelo-a#0"],
+        [1, "modelo-a#2"],
+      ]);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

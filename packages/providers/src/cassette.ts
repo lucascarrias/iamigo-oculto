@@ -476,16 +476,25 @@ export function withCassette(provider: LlmProvider, options: CassetteOptions): L
     async generate(req) {
       const normalized = normalizeRequest(req);
       const n = nextOccurrence(normalized);
-      const key = await requestKey(normalized);
+      // O hash roda em paralelo: o provedor é chamado já, de forma síncrona, para receber as
+      // chamadas na mesma ordem em que foram feitas. Esperar o hash antes reordenava as chamadas
+      // (o digest do Web Crypto termina em ordem imprevisível), e um provedor sensível à ordem
+      // (roteiro de teste, fila de concorrência) gravava um cassete diferente a cada execução.
+      const keyPromise = requestKey(normalized);
       let result: GenerateResult;
       try {
         result = await provider.generate(req);
       } catch (error) {
         if (error instanceof ProviderError) {
+          const key = await keyPromise;
           await remember({ key, n, request: normalized, error: toErrorRecord(error) });
+        } else {
+          // Evita rejeição não tratada do hash; o erro original é o que importa.
+          keyPromise.catch(() => {});
         }
         throw error;
       }
+      const key = await keyPromise;
       await remember({ key, n, request: normalized, response: toResponseRecord(result) });
       return result;
     },
