@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 import { type Match, parseMatch } from "@iamigo/engine";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import classica8 from "../../../fixtures/matches/llm-classica-8.json?raw";
 import test3 from "../../../fixtures/matches/llm-test-3.json?raw";
 import prototipo from "../../../fixtures/matches/prototipo.json?raw";
+import StageGallery from "../src/dev/StageGallery.tsx";
 import { buildBeats } from "../src/scene/beats.ts";
 import { type Scene, sceneAt } from "../src/scene/scene.ts";
+import { CENTER_ALONE, CENTER_PAIR, seatPositions } from "../src/stage/geometry.ts";
 import { knownMascots, mascotUrl } from "../src/stage/mascots.ts";
 import { seatLabel } from "../src/stage/Seat.tsx";
 import { Stage, type StageProps, stageParticipants } from "../src/stage/Stage.tsx";
@@ -229,5 +231,72 @@ describe("mascotes", () => {
     }
     expect(mascotUrl("nada", false)).toBeNull();
     expect(mascotUrl(null, true)).toBeNull();
+  });
+});
+
+describe("posições no palco", () => {
+  it.each(["prototipo", "llm-classica-8"] as const)(
+    "%s: em todo passo, só scene.center está na frente; os outros no próprio assento",
+    (name) => {
+      const m = loadFixture(name);
+      const home = seatPositions(m.participants.length);
+      const total = buildBeats(m).length;
+      for (let i = 0; i < total; i++) {
+        const { scene, container, unmount } = renderStage(m, i);
+        const front = scene.center.length === 1 ? [CENTER_ALONE] : CENTER_PAIR;
+        const atFront: string[] = [];
+        scene.seats.forEach((seat, index) => {
+          const el = seatEl(container, seat.id);
+          const at = { x: styleVar(el, "--x"), y: styleVar(el, "--y") };
+          const spot = front.findIndex((p) => at.x === `${p.x}px` && at.y === `${p.y}px`);
+          if (spot >= 0 && scene.center.length > 0) {
+            atFront[spot] = seat.id;
+            expect(styleVar(el, "--s")).toBe("1.15");
+          } else {
+            const point = home[index] as { x: number; y: number };
+            expect(at, `passo ${i}, ${seat.id}`).toEqual({ x: `${point.x}px`, y: `${point.y}px` });
+            expect(styleVar(el, "--s")).toBe("1");
+          }
+        });
+        expect(atFront, `passo ${i}`).toEqual(scene.center);
+        const empty = [...container.querySelectorAll("[data-empty-seat]")].map((e) =>
+          e.getAttribute("data-empty-seat"),
+        );
+        expect(empty.sort()).toEqual([...scene.center].sort());
+        unmount();
+      }
+    },
+  );
+
+  it("animate={false} desliga a transição do palco", () => {
+    const scene = sceneAt(match, 0);
+    const participants = stageParticipants(match.participants);
+    const still = render(<Stage scene={scene} participants={participants} animate={false} />);
+    expect(still.container.querySelector(".stage")?.classList.contains("stage--still")).toBe(true);
+    still.unmount();
+    const moving = render(<Stage scene={scene} participants={participants} />);
+    expect(moving.container.querySelector(".stage")?.classList.contains("stage--still")).toBe(
+      false,
+    );
+  });
+});
+
+describe("galeria do palco", () => {
+  const fetchFn = async () => new Response(FIXTURES.prototipo);
+  const stage = (container: HTMLElement) => container.querySelector(".stage") as HTMLElement;
+
+  it("salto de passos chega sem transição; anterior/próximo anima", async () => {
+    const view = render(<StageGallery id="prototipo" beat={7} fetchFn={fetchFn} />);
+    await waitFor(() => expect(stage(view.container)).not.toBeNull());
+    // Carregou direto no passo 7: sem transição.
+    expect(stage(view.container).classList.contains("stage--still")).toBe(true);
+    view.rerender(<StageGallery id="prototipo" beat={19} fetchFn={fetchFn} />);
+    expect(stage(view.container).classList.contains("stage--still")).toBe(true);
+    expect(seatEl(view.container, "claude").style.getPropertyValue("--x")).toBe("195px");
+    expect(seatEl(view.container, "gpt").style.getPropertyValue("--x")).toBe("38px");
+    view.rerender(<StageGallery id="prototipo" beat={20} fetchFn={fetchFn} />);
+    expect(stage(view.container).classList.contains("stage--still")).toBe(false);
+    view.rerender(<StageGallery id="prototipo" beat={19} fetchFn={fetchFn} />);
+    expect(stage(view.container).classList.contains("stage--still")).toBe(false);
   });
 });

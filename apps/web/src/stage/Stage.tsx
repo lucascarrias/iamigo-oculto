@@ -8,7 +8,12 @@ import "./stage.css";
 // O palco só recebe a cena do passo e, de cada participante, o id e o dossiê (para o mascote).
 // Nada de eventos da partida: tudo o que aparece vem da `Scene` (SPEC §7).
 export type StageParticipant = { id: ParticipantId; dossier: string };
-export type StageProps = { scene: Scene; participants: readonly StageParticipant[] };
+// `animate: false` troca de lugar sem a transição (saltos na reprodução, capturas de tela).
+export type StageProps = {
+  scene: Scene;
+  participants: readonly StageParticipant[];
+  animate?: boolean;
+};
 
 // Extrai só os campos que o palco usa (o chamador não precisa passar o participante inteiro).
 export function stageParticipants(
@@ -17,13 +22,13 @@ export function stageParticipants(
   return participants.map(({ id, dossier }) => ({ id, dossier }));
 }
 
-export function Stage({ scene, participants }: StageProps) {
+export function Stage({ scene, participants, animate = true }: StageProps) {
   const home = seatPositions(scene.seats.length);
   const front = centerPositions(scene.center.length);
   const dossierOf = new Map(participants.map((p) => [p.id, p.dossier]));
 
   return (
-    <div className="stage" data-kind={scene.kind}>
+    <div className={animate ? "stage" : "stage stage--still"} data-kind={scene.kind}>
       <div className="stage__light" aria-hidden="true" />
       <div className="stage__floor" aria-hidden="true" />
       {scene.seats.map((seat, index) => {

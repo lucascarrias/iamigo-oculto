@@ -17,4 +17,8 @@ describe("stage.css", () => {
   it("nome dos assentos com pelo menos 11 px", () => {
     expect(css).toMatch(/\.seat__name\s*\{[^}]*font-size:\s*var\(--font-size-min, 11px\)/);
   });
+
+  it("palco parado (saltos) não tem transição", () => {
+    expect(css).toMatch(/\.stage--still \.seat\s*\{\s*transition:\s*none;/);
+  });
 });

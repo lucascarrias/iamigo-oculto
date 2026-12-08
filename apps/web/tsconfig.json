@@ -7,5 +7,5 @@
     "jsx": "react-jsx",
     "types": ["vite/client"]
   },
-  "include": ["src", "test/components.test.tsx"]
+  "include": ["src", "test/**/*.tsx"]
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLoad } from "../components/MatchList.tsx";
 import { type FetchLike, loadMatch } from "../data/load.ts";
 import { buildBeats } from "../scene/beats.ts";
@@ -22,6 +22,14 @@ export default function StageGallery({
   const match = result?.ok ? result.value : null;
   const total = match ? buildBeats(match).length : 0;
   const index = total > 0 ? Math.min(Math.max(beat, 0), total - 1) : 0;
+
+  // Só anima entre passos vizinhos (anterior/próximo). Num salto (hash digitado, recarga) o palco
+  // já aparece no lugar final, para a captura de tela não pegar a transição no meio do caminho.
+  const previous = useRef(index);
+  const animate = Math.abs(index - previous.current) === 1;
+  useEffect(() => {
+    previous.current = index;
+  }, [index]);
 
   const go = useCallback(
     (next: number) => {
@@ -61,7 +69,11 @@ export default function StageGallery({
         </button>
       </div>
       <section className="palco" aria-label="Palco">
-        <Stage scene={scene} participants={stageParticipants(match.participants)} />
+        <Stage
+          scene={scene}
+          participants={stageParticipants(match.participants)}
+          animate={animate}
+        />
       </section>
     </div>
   );

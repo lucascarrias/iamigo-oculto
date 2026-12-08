@@ -134,6 +134,11 @@
   pointer-events: none;
 }
 
+/* Sem transição: saltos de vários passos chegam direto ao lugar final. */
+.stage--still .seat {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .seat {
     transition: none;
