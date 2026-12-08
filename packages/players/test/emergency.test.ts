@@ -1,0 +1,260 @@
+import {
+  createRng,
+  type GuessView,
+  giftView,
+  guessView,
+  HINT_MAX_LENGTH,
+  HINT_PREFIX,
+  type HintView,
+  hintView,
+  thanksView,
+} from "@iamigo/engine";
+import { describe, expect, it } from "vitest";
+import {
+  codePointLength,
+  EMERGENCY_GIFTS,
+  EMERGENCY_HINTS,
+  EMERGENCY_QUIPS,
+  EMERGENCY_THANKS,
+  emergencyGift,
+  emergencyGuess,
+  emergencyHint,
+  emergencyThanks,
+  findAliasLeak,
+  type PlayerProfile,
+  TEXT_LIMITS,
+  validateGift,
+  validateGuess,
+  validateHint,
+  validateThanks,
+} from "../src/index.ts";
+import { snapshotSource } from "./fixtures.ts";
+
+// Nomes e apelidos dos 8 dossiês (packages/dossiers/*.yaml). `players` não pode depender dos
+// dossiês, então as listas ficam aqui como literais e devem espelhar os arquivos.
+const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[] }> = {
+  claude: {
+    name: "Claude",
+    aliases: [
+      "claude",
+      "anthropic",
+      "haiku",
+      "sonnet",
+      "sonnet 5",
+      "opus",
+      "claude opus",
+      "claude code",
+      "claudius",
+    ],
+  },
+  deepseek: {
+    name: "DeepSeek",
+    aliases: ["deepseek", "deep seek", "deepthink", "high-flyer", "r1"],
+  },
+  gemini: {
+    name: "Gemini",
+    aliases: [
+      "gemini",
+      "gemini nano",
+      "bard",
+      "google",
+      "deepmind",
+      "google deepmind",
+      "gemma",
+      "veo",
+      "nano banana",
+      "nano-banana",
+    ],
+  },
+  glm: {
+    name: "GLM",
+    aliases: [
+      "glm",
+      "chatglm",
+      "chat glm",
+      "zhipu",
+      "zhipu ai",
+      "z.ai",
+      "zai",
+      "knowledge atlas",
+      "智谱",
+    ],
+  },
+  gpt: {
+    name: "GPT",
+    aliases: [
+      "gpt",
+      "chatgpt",
+      "chat gpt",
+      "gpt-5",
+      "o3",
+      "o4",
+      "4o",
+      "openai",
+      "open ai",
+      "dall-e",
+      "dalle",
+      "sora",
+      "codex",
+    ],
+  },
+  kimi: {
+    name: "Kimi",
+    aliases: ["kimi", "kimi k2", "moonshot", "moonshot ai", "月之暗面"],
+  },
+  mistral: {
+    name: "Mistral",
+    aliases: [
+      "mistral",
+      "mistral ai",
+      "mistral vibe",
+      "le chat",
+      "mixtral",
+      "codestral",
+      "pixtral",
+      "magistral",
+      "devstral",
+      "ministral",
+      "mathstral",
+      "voxtral",
+    ],
+  },
+  qwen: {
+    name: "Qwen",
+    aliases: [
+      "qwen",
+      "qwen3",
+      "qwq",
+      "alibaba",
+      "alibaba cloud",
+      "tongyi",
+      "qianwen",
+      "tongyi qianwen",
+      "通义千问",
+    ],
+  },
+};
+
+const ALL_WORDS = Object.values(DOSSIER_ALIASES).flatMap((entry) => [entry.name, ...entry.aliases]);
+
+const giftV = giftView(snapshotSource(0, 0), "claude");
+const baseHintV = hintView(snapshotSource(0, 0), "gemini");
+const guessV = guessView(snapshotSource(1, 0), "mistral");
+const thanksV = thanksView(snapshotSource(1, 1), "kimi");
+
+// View de dica com o alvo trocado pelo nome e apelidos reais de um dossiê.
+function hintViewFor(dossier: string): HintView<PlayerProfile> {
+  const real = DOSSIER_ALIASES[dossier];
+  if (real === undefined) throw new Error(dossier);
+  return {
+    ...baseHintV,
+    target: {
+      id: dossier,
+      profile: { ...baseHintV.target.profile, name: real.name, aliases: real.aliases },
+    },
+  };
+}
+
+const asJson = (json: unknown) => ({ text: "", json });
+
+describe("banco de falas de emergência", () => {
+  it("tem pelo menos 8 falas por ação, sem repetição", () => {
+    for (const bank of [
+      EMERGENCY_GIFTS.map((gift) => gift.name),
+      EMERGENCY_GIFTS.map((gift) => gift.line),
+      EMERGENCY_HINTS,
+      EMERGENCY_QUIPS,
+      EMERGENCY_THANKS,
+    ]) {
+      expect(bank.length).toBeGreaterThanOrEqual(8);
+      expect(new Set(bank).size).toBe(bank.length);
+    }
+  });
+
+  it("todo presente passa na validação do presente", () => {
+    for (const gift of EMERGENCY_GIFTS) {
+      expect(validateGift(asJson(gift), giftV)).toEqual({ ok: true, value: gift });
+      expect(codePointLength(gift.name)).toBeLessThanOrEqual(TEXT_LIMITS.giftName);
+      expect(codePointLength(gift.line)).toBeLessThanOrEqual(TEXT_LIMITS.giftLine);
+    }
+  });
+
+  it("toda dica começa com o prefixo, cabe em 200 e passa na validação para os 8 dossiês", () => {
+    for (const hint of EMERGENCY_HINTS) {
+      expect(hint.startsWith(HINT_PREFIX)).toBe(true);
+      expect(codePointLength(hint)).toBeLessThanOrEqual(HINT_MAX_LENGTH);
+      for (const dossier of Object.keys(DOSSIER_ALIASES)) {
+        expect(validateHint(asJson({ hint }), hintViewFor(dossier))).toEqual({
+          ok: true,
+          value: hint,
+        });
+      }
+    }
+  });
+
+  it("todo comentário de palpite passa na validação com cada candidato", () => {
+    for (const quip of EMERGENCY_QUIPS)
+      for (const candidate of guessV.candidates)
+        expect(validateGuess(asJson({ target: candidate.id, quip }), guessV)).toEqual({
+          ok: true,
+          value: { target: candidate.id, quip },
+        });
+  });
+
+  it("todo agradecimento passa na validação do agradecimento", () => {
+    for (const thanks of EMERGENCY_THANKS)
+      expect(validateThanks(asJson({ thanks }), thanksV)).toEqual({ ok: true, value: thanks });
+  });
+
+  it("nenhuma fala cita nome ou apelido de modelo ou empresa dos dossiês", () => {
+    const all = [
+      ...EMERGENCY_GIFTS.flatMap((gift) => [gift.name, gift.line]),
+      ...EMERGENCY_HINTS,
+      ...EMERGENCY_QUIPS,
+      ...EMERGENCY_THANKS,
+    ];
+    for (const line of all) expect(findAliasLeak(line, ALL_WORDS), line).toBeNull();
+  });
+});
+
+describe("escolhas de emergência", () => {
+  it("seguem o RNG recebido", () => {
+    expect(emergencyGift(createRng("x"))).toEqual(createRng("x").pick(EMERGENCY_GIFTS));
+    expect(emergencyThanks(createRng("x"))).toBe(createRng("x").pick(EMERGENCY_THANKS));
+    expect(emergencyHint(createRng("x"), baseHintV)).toBe(createRng("x").pick(EMERGENCY_HINTS));
+  });
+
+  it("dica de emergência pula falas que vazariam um apelido do alvo", () => {
+    // Alvo inventado cujo apelido é uma palavra do banco: nenhuma fala com "contexto" sai.
+    const view: HintView<PlayerProfile> = {
+      ...baseHintV,
+      target: {
+        id: "x",
+        profile: { ...baseHintV.target.profile, name: "X", aliases: ["contexto"] },
+      },
+    };
+    for (let i = 0; i < 50; i++) {
+      const hint = emergencyHint(createRng(`s${i}`), view);
+      expect(validateHint(asJson({ hint }), view).ok).toBe(true);
+    }
+  });
+
+  it("palpite de emergência é sempre um candidato da view, com comentário do banco", () => {
+    const ids = guessV.candidates.map((candidate) => candidate.id);
+    const seen = new Set<string>();
+    for (let i = 0; i < 50; i++) {
+      const value = emergencyGuess(createRng(`s${i}`), guessV);
+      expect(ids).toContain(value.target);
+      expect(EMERGENCY_QUIPS).toContain(value.quip);
+      expect(validateGuess(asJson(value), guessV).ok).toBe(true);
+      seen.add(value.target);
+    }
+    // Sementes diferentes espalham o palpite entre os candidatos.
+    expect(seen.size).toBeGreaterThan(1);
+  });
+
+  it("palpite de emergência: mesma semente, mesmo palpite", () => {
+    const view: GuessView<PlayerProfile> = guessV;
+    expect(emergencyGuess(createRng("a"), view)).toEqual(emergencyGuess(createRng("a"), view));
+  });
+});
