@@ -417,9 +417,12 @@ describe("MatchPage", () => {
     expect(screen.getByRole("region", { name: "Placar de detetives" })).toBeTruthy();
     // Ordem do DOM = ordem visual: faixa, controles (ao lado) e o placar embaixo.
     expect(section?.previousElementSibling?.getAttribute("data-slot")).toBe("controles");
-    expect(section?.previousElementSibling?.previousElementSibling?.getAttribute("data-slot")).toBe(
-      "faixa",
-    );
+    // A faixa é o último filho do <main>, logo antes do footer dos controles.
+    const main = section?.previousElementSibling?.previousElementSibling;
+    expect(main?.tagName).toBe("MAIN");
+    expect(main?.lastElementChild?.getAttribute("data-slot")).toBe("faixa");
+    // O placar fica fora do <main>, mas é uma região rotulada (marco próprio).
+    expect(main?.contains(section as Node)).toBe(false);
     expect(document.querySelector(".stage")?.getAttribute("data-layout")).toBe("desktop");
   });
 });

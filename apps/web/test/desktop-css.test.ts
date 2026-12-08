@@ -57,6 +57,12 @@ describe("tokens.css: desktop dentro do único @media de largura", () => {
     expect(desktop).toMatch(/\.controles\s*\{[^}]*position:\s*static;/);
     expect(desktop).toMatch(/\.palco\s*\{[^}]*height:\s*calc\(720px \* var\(--stage-scale, 1\)\);/);
     expect(desktop).toMatch(/\.placar-secao\s*\{\s*grid-area:\s*placar;/);
+    // O <main> continua um elemento de verdade (marco focável), não display: contents: cobre as
+    // linhas do palco e da narração e repassa a grade com subgrid.
+    expect(desktop).toMatch(
+      /\.shell > main\s*\{[^}]*grid-template-columns:\s*subgrid;[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*2 \/ 4;/,
+    );
+    expect(tokensCss).not.toMatch(/display:\s*contents/);
     // Nada do layout desktop fora do @media.
     const mobile = tokensCss.slice(0, start).replace(/\/\*[\s\S]*?\*\//g, "");
     expect(mobile).not.toMatch(/grid-template-areas/);
