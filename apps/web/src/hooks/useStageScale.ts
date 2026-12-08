@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { desktopStageScale } from "../stage/stageScale.ts";
 
 function viewport(): { width: number; height: number } {
@@ -13,15 +13,18 @@ function currentScale(desktop: boolean): number {
   return desktopStageScale(width, height);
 }
 
-// Escala atual do palco desktop (1 fora do desktop), acompanhando o tamanho da janela.
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+// Escala atual do palco desktop (1 fora do desktop), acompanhando o tamanho da janela. Calculada
+// na própria renderização: quando `desktop` vira true, a primeira pintura do palco desktop já
+// sai na escala certa (sem um quadro no tamanho errado).
 export function useStageScale(desktop: boolean): number {
-  const [scale, setScale] = useState(() => currentScale(desktop));
-  useEffect(() => {
-    const update = () => setScale(currentScale(desktop));
-    update();
-    if (!desktop) return;
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [desktop]);
-  return scale;
+  return useSyncExternalStore(
+    subscribe,
+    () => currentScale(desktop),
+    () => 1,
+  );
 }

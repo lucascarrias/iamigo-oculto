@@ -78,6 +78,9 @@ export type StageLayout = {
   seatHalfHeight: number;
   // Distância do centro do avatar acima do ponto do assento (o nome vai embaixo).
   avatarOffset: number;
+  // Crachá do nome embaixo do avatar: largura máxima prevista e altura (base da coluna).
+  labelWidth: number;
+  labelHeight: number;
   // Espaçamento (pelo caminho) abaixo do qual os assentos encolhem para não se sobrepor;
   // null: nunca encolhem.
   minSpacing: number | null;
@@ -95,6 +98,8 @@ export const MOBILE_LAYOUT: StageLayout = {
   // Avatar 44 + espaço 3 + nome ~13 = 60.
   seatHalfHeight: 30,
   avatarOffset: 8,
+  labelWidth: 70,
+  labelHeight: 13,
   minSpacing: null,
 };
 
@@ -110,6 +115,9 @@ export const DESKTOP_LAYOUT: StageLayout = {
   // Avatar 72 + espaço 6 + crachá do nome 26 (18 de linha + 2×2 de padding + 2×2 de borda) = 104.
   seatHalfHeight: 52,
   avatarOffset: 16,
+  // Nome longo ("DeepSeek" em Nunito 800 de 16 px) + marca de revelado + padding e borda.
+  labelWidth: 120,
+  labelHeight: 26,
   // Com 11 e 12 assentos o caminho do semicírculo fica curto demais para colunas de 104 px:
   // os assentos (fora da frente) encolhem na razão espaçamento / 130.
   minSpacing: 130,

@@ -53,8 +53,25 @@ function useBalloonsAfterMove(scene: Scene, animate: boolean): boolean {
   return delayed;
 }
 
+// Troca de layout (mobile <-> desktop ao cruzar 900 px): o palco salta para a nova geometria sem
+// animar (os assentos não deslizam de uma geometria para a outra, os balões não esperam nem
+// repetem o pop). Vale para o passo em que o layout mudou; o próximo passo volta a animar.
+function useLayoutJump(layout: StageLayoutName, index: number): boolean {
+  const last = useRef<{ layout: StageLayoutName; index: number; jump: boolean } | null>(null);
+  const previous = last.current;
+  const jump =
+    previous !== null &&
+    (previous.layout !== layout || (previous.index === index && previous.jump));
+  useEffect(() => {
+    last.current = { layout, index, jump };
+  }, [layout, index, jump]);
+  return jump;
+}
+
 export function Stage({ scene, participants, animate = true, layout = "mobile" }: StageProps) {
-  const afterMove = useBalloonsAfterMove(scene, animate);
+  const jump = useLayoutJump(layout, scene.progress.index);
+  const moving = animate && !jump;
+  const afterMove = useBalloonsAfterMove(scene, moving);
   const geometry = STAGE_LAYOUTS[layout];
   const home = seatPositions(scene.seats.length, geometry);
   const front = centerPositions(scene.center.length, geometry);
@@ -64,7 +81,7 @@ export function Stage({ scene, participants, animate = true, layout = "mobile" }
   const className = [
     "stage",
     layout === "desktop" ? "stage--desktop" : "",
-    animate ? "" : "stage--still",
+    moving ? "" : "stage--still",
   ]
     .filter(Boolean)
     .join(" ");

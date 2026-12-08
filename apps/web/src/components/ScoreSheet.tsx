@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { DESKTOP_QUERY } from "../layout/breakpoint.ts";
 import type { Scene } from "../scene/scene.ts";
 import { mascotUrl } from "../stage/mascots.ts";
 
@@ -202,9 +203,6 @@ function ScoreContent({
     </>
   );
 }
-
-// Mesmo breakpoint do @media do desktop em tokens.css (--desktop-min).
-export const DESKTOP_QUERY = "(min-width: 900px)";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';

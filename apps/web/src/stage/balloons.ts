@@ -47,6 +47,9 @@ export type BalloonLayout = {
   miniMaxWidth: number;
   miniEdge: number;
   miniSideTail: number;
+  // Desktop: o mini-balão abre para fora do semicírculo (à esquerda do eixo, para a esquerda; à
+  // direita, para a direita), longe do vizinho de cima, e encolhe com o assento (11-12 assentos).
+  miniOutward: boolean;
 };
 
 export const BALLOON_LAYOUTS: Record<StageLayoutName, BalloonLayout> = {
@@ -60,9 +63,12 @@ export const BALLOON_LAYOUTS: Record<StageLayoutName, BalloonLayout> = {
     miniMaxWidth: MINI_MAX_WIDTH,
     miniEdge: MINI_EDGE,
     miniSideTail: MINI_SIDE_TAIL,
+    miniOutward: false,
   },
   // Base a 250 px do pé (y = 470): acima do chapéu do apresentador (y ≈ 493) com a cauda de 9 px.
-  // Teto de 220 px: o topo nunca passa de y = 250, abaixo da fileira de cima (avatares em y ≥ 230).
+  // Teto de 220 px: o topo nunca passa de y = 250. Com textos muito longos o balão pode cobrir a
+  // parte de baixo dos assentos da fileira de cima (avatares a partir de y = 230), como no
+  // protótipo; nunca cobre os mini-balões dessa fileira (base em y = 282 − 52 − 10 = 220).
   // Largura 1,6× a do mobile (até 432 px) e fonte 1,2× (de 16 a 26 px): com o palco reduzido
   // até 0,7 para caber na tela (useStageScale), o menor texto ainda fica com 11,2 px.
   desktop: {
@@ -72,9 +78,10 @@ export const BALLOON_LAYOUTS: Record<StageLayoutName, BalloonLayout> = {
     widthScale: 1.6,
     fontScale: 1.2,
     miniGap: 10,
-    miniMaxWidth: 150,
+    miniMaxWidth: 120,
     miniEdge: 8,
     miniSideTail: 28,
+    miniOutward: true,
   },
 };
 
@@ -188,13 +195,72 @@ export type MiniBox = {
   tail: number;
 };
 
-export function miniBalloonBox(
-  { point, scale }: Placement,
+// Largura máxima do mini-balão nesta posição: a do layout; no desktop, vezes a escala do assento
+// quando ele encolhe (11-12 assentos), para não encostar no mini-balão do vizinho.
+export function miniBalloonWidth(
+  { scale }: Placement,
   layout: StageLayout = MOBILE_LAYOUT,
+): number {
+  const { miniMaxWidth, miniOutward } = balloonLayout(layout);
+  return miniOutward ? Math.round(miniMaxWidth * Math.min(1, scale)) : miniMaxWidth;
+}
+
+// Altura prevista do mini-balão desktop (uma linha de 16 px + padding + borda) e da cauda.
+export const DESKTOP_MINI_HEIGHT = 33;
+export const DESKTOP_MINI_TAIL = 8;
+
+const round2 = (value: number) => Math.round(value * 100) / 100;
+
+// Retângulo do crachá do nome de um assento (base da coluna).
+export function labelRect(
+  { point, scale }: Placement,
+  layout: StageLayout,
+): { left: number; right: number; top: number; bottom: number } {
+  const half = (layout.labelWidth / 2) * scale;
+  return {
+    left: point.x - half,
+    right: point.x + half,
+    top: point.y + (layout.seatHalfHeight - layout.labelHeight) * scale,
+    bottom: point.y + layout.seatHalfHeight * scale,
+  };
+}
+
+// `others`: os outros participantes no palco (só o desktop usa). Se o mini-balão cair sobre o
+// crachá do nome de um vizinho (os cantos de baixo com 9 a 12 assentos, onde o vizinho fica logo
+// acima), ele sobe até ficar acima desse crachá.
+export function miniBalloonBox(
+  placement: Placement,
+  layout: StageLayout = MOBILE_LAYOUT,
+  others: readonly Placement[] = [],
 ): MiniBox {
-  const { miniGap, miniMaxWidth, miniEdge, miniSideTail } = balloonLayout(layout);
-  const base = point.y - layout.seatHalfHeight * scale - miniGap;
-  const bottom = Math.round((layout.height - base) * 100) / 100;
+  const { point, scale } = placement;
+  const { miniGap, miniMaxWidth, miniEdge, miniSideTail, miniOutward } = balloonLayout(layout);
+  let base = point.y - layout.seatHalfHeight * scale - miniGap;
+  if (miniOutward) {
+    // Desktop: abre para fora a partir de uma cauda a `miniSideTail` px da borda de dentro; perto
+    // da borda do palco, encosta na margem. No eixo (assento do meio ou apresentador), centrado.
+    const width = miniBalloonWidth(placement, layout);
+    const axis = layout.width / 2;
+    let box: Omit<MiniBox, "bottom">;
+    if (point.x < axis) {
+      const edge = Math.max(point.x + miniSideTail, miniEdge + width);
+      box = { anchor: point.x, align: "end", edge, tail: edge - point.x };
+    } else if (point.x > axis) {
+      const edge = Math.min(point.x - miniSideTail, layout.width - miniEdge - width);
+      box = { anchor: point.x, align: "start", edge, tail: point.x - edge };
+    } else box = { anchor: point.x, align: "center", edge: point.x, tail: 0 };
+    const span = miniBalloonSpan({ ...box, bottom: 0 }, layout, width);
+    // Sobe acima dos crachás vizinhos que cruzaria (do mais baixo para o mais alto).
+    const labels = others
+      .map((other) => labelRect(other, layout))
+      .filter((label) => label.left < span.right && span.left < label.right)
+      .sort((a, b) => b.top - a.top);
+    for (const label of labels)
+      if (base - DESKTOP_MINI_HEIGHT < label.bottom && label.top < base + DESKTOP_MINI_TAIL)
+        base = label.top - DESKTOP_MINI_TAIL;
+    return { ...box, bottom: round2(layout.height - base) };
+  }
+  const bottom = round2(layout.height - base);
   const half = miniMaxWidth / 2;
   if (point.x - half < miniEdge) {
     const edge = Math.max(miniEdge, point.x - miniSideTail);
@@ -207,12 +273,12 @@ export function miniBalloonBox(
   return { anchor: point.x, bottom, align: "center", edge: point.x, tail: 0 };
 }
 
-// Extensão horizontal máxima que o mini-balão pode ocupar (com a largura máxima).
+// Extensão horizontal máxima que o mini-balão pode ocupar (com a largura máxima `max`).
 export function miniBalloonSpan(
   box: MiniBox,
   layout: StageLayout = MOBILE_LAYOUT,
+  max: number = balloonLayout(layout).miniMaxWidth,
 ): { left: number; right: number } {
-  const max = balloonLayout(layout).miniMaxWidth;
   if (box.align === "start") return { left: box.edge, right: box.edge + max };
   if (box.align === "end") return { left: box.edge - max, right: box.edge };
   return { left: box.anchor - max / 2, right: box.anchor + max / 2 };

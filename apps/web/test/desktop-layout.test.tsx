@@ -5,17 +5,21 @@ import { afterEach, describe, expect, it } from "vitest";
 import classica8 from "../../../fixtures/matches/llm-classica-8.json?raw";
 import test3 from "../../../fixtures/matches/llm-test-3.json?raw";
 import prototipo from "../../../fixtures/matches/prototipo.json?raw";
-import { DESKTOP_QUERY } from "../src/components/ScoreSheet.tsx";
 import { useIsDesktop } from "../src/hooks/useIsDesktop.ts";
 import { useStageScale } from "../src/hooks/useStageScale.ts";
+import { DESKTOP_QUERY } from "../src/layout/breakpoint.ts";
 import { buildBeats } from "../src/scene/beats.ts";
 import { type Scene, sceneAt } from "../src/scene/scene.ts";
 import {
   BALLOON_LAYOUTS,
   balloonFit,
+  DESKTOP_MINI_HEIGHT,
+  DESKTOP_MINI_TAIL,
   mainBalloonBox,
   miniBalloonBox,
   miniBalloonSpan,
+  miniBalloonWidth,
+  type Placement,
   placementOf,
 } from "../src/stage/balloons.ts";
 import {
@@ -221,14 +225,20 @@ describe("balões no desktop", () => {
       );
   });
 
-  it("base acima do avatar e do chapéu do apresentador; topo abaixo dos avatares de cima", () => {
+  it("base acima do avatar e do chapéu do apresentador; topo abaixo dos mini-balões de cima", () => {
     const { y } = L.centerAlone;
     const avatarTop = y - L.seatHalfHeight * L.centerScale;
     const hatTop = avatarTop - 30 * L.centerScale;
     // Base do balão + cauda de 9 px acima do chapéu.
     expect(L.height - B.bottom + 9).toBeLessThan(hatTop);
-    // Topo (com o teto) não passa dos avatares da fileira de cima (centro em 282 − 16, raio 36).
-    expect(L.height - B.bottom - B.maxHeight).toBeGreaterThanOrEqual(282 - 16 - 36);
+    // O topo (com o teto, y = 250) pode cobrir a parte de baixo dos assentos da fileira de cima
+    // (avatares de y = 230 a 302, crachás até 334) num texto muito longo, como no protótipo. Mas
+    // nunca chega aos mini-balões dessa fileira, cuja base fica em y = 282 − 52 − 10 = 220.
+    const top = L.height - B.bottom - B.maxHeight;
+    const topRow = { point: { x: 505, y: 282 }, scale: 1 };
+    const miniBase = L.height - miniBalloonBox(topRow, L).bottom;
+    expect(miniBase).toBe(220);
+    expect(top).toBeGreaterThan(miniBase + DESKTOP_MINI_TAIL);
   });
 
   it.each(FIXTURE_NAMES)(
@@ -285,17 +295,72 @@ describe("balões no desktop", () => {
       ];
       for (const placement of placements) {
         const box = miniBalloonBox(placement, L);
-        const span = miniBalloonSpan(box, L);
+        const width = miniBalloonWidth(placement, L);
+        const span = miniBalloonSpan(box, L, width);
         const where = `${count} assentos, (${placement.point.x}, ${placement.point.y})`;
         expect(span.left, where).toBeGreaterThanOrEqual(0);
         expect(span.right, where).toBeLessThanOrEqual(L.width);
-        expect(span.right - span.left).toBeCloseTo(B.miniMaxWidth);
+        expect(span.right - span.left).toBeCloseTo(width);
+        expect(width).toBeLessThanOrEqual(B.miniMaxWidth);
         // Uma linha de 16 px (~33 px) mais a cauda: nunca passa do topo do palco.
         expect(L.height - box.bottom - 40, where).toBeGreaterThanOrEqual(0);
         expect(placement.point.x).toBeGreaterThan(span.left);
         expect(placement.point.x).toBeLessThan(span.right);
       }
     }
+  });
+
+  // Todos os assentos com mini-balão ao mesmo tempo (passos de dica e palpite): nenhum mini-balão
+  // (largura máxima, uma linha e a cauda) cruza o mini-balão de outro assento nem a coluna
+  // (avatar e crachá) de outro assento.
+  it.each(counts)("%i assentos: mini-balões sem cruzar vizinhos nem colunas vizinhas", (n) => {
+    const scale = seatScale(n, L);
+    const placements: Placement[] = seatPositions(n, L).map((point) => ({ point, scale }));
+    const minis = placements.map((placement) => {
+      const others = placements.filter((other) => other !== placement);
+      const box = miniBalloonBox(placement, L, others);
+      const span = miniBalloonSpan(box, L, miniBalloonWidth(placement, L));
+      const base = L.height - box.bottom;
+      return { ...span, top: base - DESKTOP_MINI_HEIGHT, bottom: base + DESKTOP_MINI_TAIL };
+    });
+    const seats = placements.map(({ point }) => seatBox(point, scale));
+    for (let i = 0; i < n; i++) {
+      const mini = minis[i] as Rect;
+      expect(mini.top, `${i}`).toBeGreaterThanOrEqual(0);
+      for (let j = 0; j < n; j++) {
+        if (j === i) continue;
+        const seat = seats[j] as Box;
+        expect(rectsOverlap(mini, seat.rect), `mini ${i} x crachá ${j}`).toBe(false);
+        expect(circleRectOverlap(seat.circle, mini), `mini ${i} x avatar ${j}`).toBe(false);
+        expect(rectsOverlap(mini, minis[j] as Rect), `mini ${i} x mini ${j}`).toBe(false);
+      }
+    }
+  });
+
+  it("mini-balões abrem para fora do semicírculo; com 12 assentos encolhem com o assento", () => {
+    const left = miniBalloonBox({ point: { x: 332, y: 330 }, scale: 1 }, L);
+    expect(left).toMatchObject({ align: "end", edge: 360, tail: 28 });
+    const right = miniBalloonBox({ point: { x: 868, y: 330 }, scale: 1 }, L);
+    expect(right).toMatchObject({ align: "start", edge: 840, tail: 28 });
+    expect(miniBalloonBox({ point: { x: 600, y: 590 }, scale: 1.18 }, L).align).toBe("center");
+    // Canto: encosta na margem de 8 px.
+    expect(miniBalloonBox({ point: { x: 100, y: 560 }, scale: 1 }, L)).toMatchObject({
+      edge: 128,
+      tail: 28,
+    });
+    expect(miniBalloonWidth({ point: { x: 0, y: 0 }, scale: 1 }, L)).toBe(120);
+    expect(miniBalloonWidth({ point: { x: 0, y: 0 }, scale: 0.85 }, L)).toBe(102);
+    // Mobile: largura fixa, mesma regra de antes.
+    expect(miniBalloonWidth({ point: { x: 0, y: 0 }, scale: 0.85 })).toBe(96);
+  });
+
+  it("12 assentos: o mini-balão do canto sobe acima do crachá do vizinho", () => {
+    const scale = seatScale(12, L);
+    const placements = seatPositions(12, L).map((point) => ({ point, scale }));
+    const [corner, ...others] = placements as [Placement, ...Placement[]];
+    const alone = miniBalloonBox(corner, L);
+    const lifted = miniBalloonBox(corner, L, others);
+    expect(lifted.bottom).toBeGreaterThan(alone.bottom);
   });
 });
 
@@ -319,22 +384,8 @@ describe("escala do palco desktop", () => {
   });
 
   it("useStageScale: 1 fora do desktop; no desktop acompanha o resize", () => {
-    // Janela falsa: largura (clientWidth e innerWidth) e altura controladas pelo teste.
     const size = { width: 1280, height: 800 };
-    const restore = [
-      [window, "innerWidth", () => size.width],
-      [window, "innerHeight", () => size.height],
-      [document.documentElement, "clientWidth", () => size.width],
-    ].map(([target, key, get]) => {
-      const owner = target as object;
-      const name = key as string;
-      const previous = Object.getOwnPropertyDescriptor(owner, name);
-      Object.defineProperty(owner, name, { configurable: true, get: get as () => number });
-      return () => {
-        if (previous) Object.defineProperty(owner, name, previous);
-        else delete (owner as Record<string, unknown>)[name];
-      };
-    });
+    const restore = fakeViewport(size);
     try {
       const { result: mobile } = renderHook(() => useStageScale(false));
       expect(mobile.current).toBe(1);
@@ -354,7 +405,111 @@ describe("escala do palco desktop", () => {
       expect(result.current).toBe(0.702);
       unmount();
     } finally {
-      for (const undo of restore) undo();
+      restore();
+    }
+  });
+});
+
+// Janela falsa para os hooks de escala: largura (clientWidth e innerWidth) e altura do teste.
+function fakeViewport(size: { width: number; height: number }): () => void {
+  const restore = (
+    [
+      [window, "innerWidth", () => size.width],
+      [window, "innerHeight", () => size.height],
+      [document.documentElement, "clientWidth", () => size.width],
+    ] as const
+  ).map(([owner, name, get]) => {
+    const previous = Object.getOwnPropertyDescriptor(owner, name);
+    Object.defineProperty(owner, name, { configurable: true, get });
+    return () => {
+      if (previous) Object.defineProperty(owner, name, previous);
+      else delete (owner as unknown as Record<string, unknown>)[name];
+    };
+  });
+  return () => {
+    for (const undo of restore) undo();
+  };
+}
+
+describe("troca de layout sem animação", () => {
+  const match = loadFixture("prototipo");
+  const participants = stageParticipants(match.participants);
+  const beats = buildBeats(match);
+  // Um passo seguido de outro em que alguém vai à frente (os assentos andam).
+  const index = beats.findIndex(
+    (_, i) =>
+      i + 1 < beats.length &&
+      sceneAt(match, i).center.join() !== sceneAt(match, i + 1).center.join(),
+  );
+  const stageOf = (container: HTMLElement) => container.querySelector(".stage") as HTMLElement;
+  const balloonsOf = (container: HTMLElement) =>
+    container.querySelector("[data-layer='balloons']") as HTMLElement;
+
+  it("o passo em que o layout muda salta (palco parado, balões sem espera); o seguinte anima", () => {
+    expect(index).toBeGreaterThanOrEqual(0);
+    const at = (i: number, layout: "mobile" | "desktop") => (
+      <Stage scene={sceneAt(match, i)} participants={participants} layout={layout} />
+    );
+    const { container, rerender } = render(at(index, "mobile"));
+    expect(stageOf(container).classList.contains("stage--still")).toBe(false);
+
+    // Cruza 900 px: mesma cena, outra geometria, sem transição.
+    rerender(at(index, "desktop"));
+    expect(stageOf(container).classList.contains("stage--desktop")).toBe(true);
+    expect(stageOf(container).classList.contains("stage--still")).toBe(true);
+    expect(balloonsOf(container).dataset.afterMove).toBeUndefined();
+    // Redesenho do mesmo passo (ex.: a escala muda no resize): continua parado.
+    rerender(at(index, "desktop"));
+    expect(stageOf(container).classList.contains("stage--still")).toBe(true);
+
+    // Próximo passo: volta a animar, e os balões esperam os assentos andarem.
+    rerender(at(index + 1, "desktop"));
+    expect(stageOf(container).classList.contains("stage--still")).toBe(false);
+    expect(balloonsOf(container).dataset.afterMove).toBe("true");
+
+    // E na volta para o mobile, de novo sem animação.
+    rerender(at(index + 1, "mobile"));
+    expect(stageOf(container).classList.contains("stage--still")).toBe(true);
+    expect(stageOf(container).classList.contains("stage--desktop")).toBe(false);
+  });
+
+  it("sem troca de layout nada muda: passo seguinte anima desde a primeira renderização", () => {
+    const { container, rerender } = render(
+      <Stage scene={sceneAt(match, index)} participants={participants} layout="desktop" />,
+    );
+    expect(stageOf(container).classList.contains("stage--still")).toBe(false);
+    rerender(
+      <Stage scene={sceneAt(match, index + 1)} participants={participants} layout="desktop" />,
+    );
+    expect(stageOf(container).classList.contains("stage--still")).toBe(false);
+    expect(balloonsOf(container).dataset.afterMove).toBe("true");
+  });
+});
+
+// Cada renderização do Probe registra [desktop, escala].
+const scaleRenders: [boolean, number][] = [];
+function Probe({ desktop }: { desktop: boolean }) {
+  const scale = useStageScale(desktop);
+  scaleRenders.push([desktop, scale]);
+  return null;
+}
+
+describe("escala na primeira pintura do desktop", () => {
+  it("quando desktop vira true, a mesma renderização já tem a escala certa", () => {
+    const restore = fakeViewport({ width: 1280, height: 800 });
+    try {
+      const seen = scaleRenders;
+      seen.length = 0;
+      const { rerender } = render(<Probe desktop={false} />);
+      rerender(<Probe desktop={true} />);
+      const first = seen.find(([desktop]) => desktop);
+      expect(first).toEqual([true, 0.747]);
+      // Nenhuma renderização desktop com a escala de mobile (1).
+      expect(seen.filter(([desktop, scale]) => desktop && scale !== 0.747)).toEqual([]);
+      rerender(<Probe desktop={false} />);
+      expect(seen.at(-1)).toEqual([false, 1]);
+    } finally {
+      restore();
     }
   });
 });

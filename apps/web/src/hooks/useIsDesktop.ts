@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DESKTOP_QUERY } from "../components/ScoreSheet.tsx";
+import { DESKTOP_QUERY } from "../layout/breakpoint.ts";
 
 // Largura de desktop (DESKTOP_QUERY, o mesmo 900 px do @media de tokens.css)?
 // Sem `window` ou sem `matchMedia` (renderização no servidor, ambientes antigos): mobile.

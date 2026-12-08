@@ -7,13 +7,13 @@ import test3 from "../../../fixtures/matches/llm-test-3.json?raw";
 import fixture from "../../../fixtures/matches/prototipo.json?raw";
 import { MatchPage } from "../src/components/MatchPage.tsx";
 import {
-  DESKTOP_QUERY,
   detectives,
   partyOrderItems,
   ranking,
   ScoreSheet,
   ScoreSheetHost,
 } from "../src/components/ScoreSheet.tsx";
+import { DESKTOP_QUERY } from "../src/layout/breakpoint.ts";
 import { buildBeats } from "../src/scene/beats.ts";
 import { type Scene, sceneAt } from "../src/scene/scene.ts";
 
