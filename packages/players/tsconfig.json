@@ -4,5 +4,6 @@
     "lib": ["es2024", "DOM"],
     "types": []
   },
-  "include": ["src", "test"]
+  "include": ["src", "test"],
+  "exclude": ["test/full-match.test.ts", "test/record-cassette.test.ts"]
 }

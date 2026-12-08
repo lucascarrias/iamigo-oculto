@@ -27,6 +27,26 @@ Abra um pull request com o item do [roadmap](docs/ROADMAP.md), mostre como cada 
 
 O conteúdo oficial deve provocar o modelo, nunca pessoas. Não inclua política, fatos sobre fundadores ou funcionários além do nome, nem fatos sem fonte.
 
+## Gravar uma partida com cassetes
+
+Um cassete guarda as respostas dos modelos de uma partida para que o CI a reproduza sem chave e sem rede ([SPEC §13](docs/SPEC.md)). Só o mantenedor grava a partida oficial, com a própria chave:
+
+```sh
+OPENCODE_API_KEY=... pnpm cassettes:record            # grava a Clássica 8
+pnpm cassettes:record --replay                         # confere: reprodução byte a byte
+```
+
+A gravação escreve `fixtures/cassettes/classica-8.json` e `fixtures/matches/llm-classica-8.json` e mostra eventos, tentativas, falas de emergência, tokens e custo. Opções: `--seed`, `--name`, `--participants <n>` e `--help`. Para testar o script sem chave, use `--dry-run` (provedor falso, sem rede); o cassete de teste `test-3` vem de `pnpm cassettes:record --dry-run --name test-3 --participants 3`.
+
+Antes de commitar um cassete, revise:
+
+- nada com cara de chave, cabeçalho ou token (o teste de segredos varre `fixtures/cassettes/` no CI, mas leia mesmo assim);
+- as falas gravadas seguem as regras de conteúdo abaixo: provocar o modelo, nunca pessoas, nada de política;
+- o tamanho é razoável (a Clássica 8 fica na casa de 1 a 2 MB);
+- `pnpm cassettes:record --replay` termina com "Reprodução idêntica".
+
+No CI, `packages/players/test/full-match.test.ts` reproduz cada cassete com os jogadores de LLM, sem `fetch` e sem chave, e exige o mesmo arquivo de partida a cada execução. Mudou um prompt, um dossiê ou a seleção? O replay passa a falhar com "Cassete sem gravação": grave de novo.
+
 ## Guia de dossiês
 
 Um dossiê é o arquivo que reúne o que o jogo sabe sobre um modelo: persona, fatos para as dicas e provocações. Para adicionar ou mudar um, edite `packages/dossiers/<id>.yaml` (o `id` é o nome do arquivo) e rode `pnpm dossiers:check`. O formato completo está no [SPEC §9](docs/SPEC.md).
