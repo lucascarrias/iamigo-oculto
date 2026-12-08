@@ -459,6 +459,53 @@ button,
   border: 0;
 }
 
+/* Acessibilidade (M5-09) */
+
+/* Foco visível em todo elemento interativo: anel azul (>= 3:1 sobre ground e surface, ver
+   test/a11y-contrast.test.ts), afastado 2 px para não depender da cor do próprio botão. */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* O <main> recebe foco pelo "Ir para o conteúdo" (tabIndex -1): sem anel em volta da página. */
+main:focus {
+  outline: none;
+}
+
+/* "Ir para o conteúdo": fora da tela até receber foco. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 16px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: var(--shadow-chapada);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    transition: none;
+  }
+}
+
 /* Botão "Placar" no topo (alvo >= 44 px) */
 .placar-botao {
   display: inline-flex;

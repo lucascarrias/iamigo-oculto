@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import type { Player } from "../hooks/usePlayer.ts";
 
 type ControlsProps = Pick<
@@ -11,12 +11,20 @@ const TEXT_FIELDS = "input, textarea, select, [contenteditable]:not([contentedit
 // Elementos que já respondem ao Espaço sozinhos (o navegador "clica" neles).
 const SPACE_NATIVE = `${TEXT_FIELDS}, button, a[href], summary, [role='button']`;
 
+// Com um diálogo modal aberto (o placar), os atalhos não mexem no player atrás dele.
+const MODAL_OPEN = "[role='dialog'][aria-modal='true']";
+
+// Texto dos atalhos, ligado ao grupo dos controles por `aria-describedby` (além do
+// `aria-keyshortcuts` de cada botão, que nem todo leitor de tela anuncia).
+export const SHORTCUTS_HELP =
+  "Atalhos de teclado: Espaço reproduz ou pausa; seta para a esquerda volta um passo; seta para a direita avança um passo.";
+
 function closest(target: EventTarget | null, selector: string): boolean {
   return target instanceof Element && target.closest(selector) !== null;
 }
 
 // Barra fixa de controles (slot `controles`): progresso + voltar / play-pausa / avançar.
-// Teclado: Espaço alterna a reprodução, ← e → andam um passo.
+// Teclado: Espaço alterna a reprodução (sem repetir com a tecla segurada), ← e → andam um passo.
 export function Controls({
   index,
   total,
@@ -30,10 +38,12 @@ export function Controls({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (document.querySelector(MODAL_OPEN)) return;
       if (event.key === " " || event.code === "Space") {
         if (closest(event.target, SPACE_NATIVE)) return;
         event.preventDefault(); // sem rolar a página
-        toggle();
+        // Espaço segurado: só a primeira descida alterna (senão liga e desliga sem parar).
+        if (!event.repeat) toggle();
       } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         if (closest(event.target, TEXT_FIELDS)) return;
         event.preventDefault();
@@ -48,9 +58,19 @@ export function Controls({
   const step = total > 0 ? index + 1 : 0;
   const percent = total > 0 ? (step / total) * 100 : 0;
   const stepText = `passo ${step} de ${total}`;
+  const helpId = useId();
 
   return (
-    <div className="controls">
+    // biome-ignore lint/a11y/useSemanticElements: um <fieldset> é para campos de formulário e traria borda e margens próprias; aqui é um grupo de botões rotulado
+    <div
+      className="controls"
+      role="group"
+      aria-label="Controles da reprodução"
+      aria-describedby={helpId}
+    >
+      <p id={helpId} className="sr-only">
+        {SHORTCUTS_HELP}
+      </p>
       <div className="progress-row">
         <div
           className="progress"
@@ -72,6 +92,7 @@ export function Controls({
           type="button"
           className="ctrl ctrl-step"
           aria-label="Voltar"
+          aria-keyshortcuts="ArrowLeft"
           onClick={prev}
           disabled={atStart}
         >
@@ -83,6 +104,7 @@ export function Controls({
           type="button"
           className="ctrl ctrl-play"
           aria-label={playing ? "Pausar" : "Reproduzir"}
+          aria-keyshortcuts="Space"
           onClick={toggle}
           disabled={total === 0}
         >
@@ -101,6 +123,7 @@ export function Controls({
           type="button"
           className="ctrl ctrl-step"
           aria-label="Avançar"
+          aria-keyshortcuts="ArrowRight"
           onClick={next}
           disabled={atEnd}
         >

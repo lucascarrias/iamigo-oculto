@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { parseMatch } from "@iamigo/engine";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../../fixtures/matches/prototipo.json?raw";
 import { Controls } from "../src/components/Controls.tsx";
@@ -146,13 +146,16 @@ describe("MatchPage com controles", () => {
     const page = await open();
     const walk = beats.findIndex((beat) => beat.kind === "walk");
     for (let i = 0; i < walk; i++) fireEvent.click(button("Avançar"));
-    expect(page.live().textContent).toBe(narrationAt(walk));
+    // A narração visível muda na hora; a região aria-live anuncia só o último dos cliques
+    // seguidos (política em useAnnouncement.ts, testada com relógio falso em a11y-live.test.tsx).
+    expect(document.querySelector(".narracao")?.textContent).toBe(narrationAt(walk));
+    await waitFor(() => expect(page.live().textContent).toBe(narrationAt(walk)));
     expect(document.querySelector(".stage")?.getAttribute("data-kind")).toBe("walk");
     expect(document.querySelector(".turno")?.textContent).toBe(
       `Turno 1/${match.participants.length}`,
     );
     key(document.body, { key: "ArrowLeft" });
-    expect(page.live().textContent).toBe(narrationAt(walk - 1));
+    await waitFor(() => expect(page.live().textContent).toBe(narrationAt(walk - 1)));
   });
 
   it("no último passo avançar fica desabilitado", async () => {

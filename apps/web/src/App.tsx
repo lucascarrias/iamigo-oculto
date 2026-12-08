@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { MatchList } from "./components/MatchList.tsx";
 import { MatchPage } from "./components/MatchPage.tsx";
-import { parseHash } from "./route.ts";
+import { SkipLink } from "./components/SkipLink.tsx";
+import { documentTitle, parseHash } from "./route.ts";
 
 // Galeria do palco: só em desenvolvimento. Em produção `import.meta.env.DEV` é `false` e o
 // import dinâmico some do bundle.
@@ -19,6 +20,9 @@ function useHashRoute() {
 
 export function App() {
   const route = useHashRoute();
+  useEffect(() => {
+    document.title = documentTitle(route);
+  }, [route]);
   // Em produção `StageGallery` é null, parseHash nunca gera "dev-stage" e este ramo some do bundle.
   if (StageGallery && route.kind === "dev-stage")
     return (
@@ -26,5 +30,10 @@ export function App() {
         <StageGallery key={route.id} id={route.id} beat={route.beat} />
       </Suspense>
     );
-  return route.kind === "list" ? <MatchList /> : <MatchPage key={route.id} id={route.id} />;
+  return (
+    <>
+      <SkipLink />
+      {route.kind === "list" ? <MatchList /> : <MatchPage key={route.id} id={route.id} />}
+    </>
+  );
 }
