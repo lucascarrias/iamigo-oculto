@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { MiniBalloon as MiniBalloonData, Scene } from "../scene/scene.ts";
-import { miniBalloonBox, placementOf } from "../stage/balloons.ts";
-import { STAGE_WIDTH } from "../stage/geometry.ts";
+import { balloonLayout, miniBalloonBox, miniBalloonWidth, placementOf } from "../stage/balloons.ts";
+import { MOBILE_LAYOUT, type StageLayout } from "../stage/geometry.ts";
 
 // Mini-balão sobre um assento: uma palavra ou número (o palpite, "+3", "…").
 //
@@ -46,10 +46,24 @@ function ThinkingDots() {
   );
 }
 
-export function MiniBalloon({ scene, balloon }: { scene: Scene; balloon: MiniBalloonData }) {
-  const placement = placementOf(scene, balloon.seat);
+export function MiniBalloon({
+  scene,
+  balloon,
+  layout = MOBILE_LAYOUT,
+}: {
+  scene: Scene;
+  balloon: MiniBalloonData;
+  layout?: StageLayout;
+}) {
+  const placement = placementOf(scene, balloon.seat, layout);
   if (!placement) return null;
-  const box = miniBalloonBox(placement);
+  // Os outros participantes no palco: o mini-balão desktop desvia dos crachás vizinhos.
+  const others = scene.seats.flatMap((seat) => {
+    if (seat.id === balloon.seat) return [];
+    const other = placementOf(scene, seat.id, layout);
+    return other ? [other] : [];
+  });
+  const box = miniBalloonBox(placement, layout, others);
   const result = resultOf(scene, balloon.seat);
 
   const style: Record<string, string> = { bottom: `${box.bottom}px` };
@@ -59,9 +73,12 @@ export function MiniBalloon({ scene, balloon }: { scene: Scene; balloon: MiniBal
     style["--tail"] = `${box.tail}px`;
   }
   if (box.align === "end") {
-    style.right = `${STAGE_WIDTH - box.edge}px`;
+    style.right = `${layout.width - box.edge}px`;
     style["--tail"] = `${box.tail}px`;
   }
+  // Desktop com 11-12 assentos: o mini-balão encolhe com o assento (balloons.ts).
+  const width = miniBalloonWidth(placement, layout);
+  if (width !== balloonLayout(layout).miniMaxWidth) style.maxWidth = `${width}px`;
 
   const className = [
     "mini-balloon",

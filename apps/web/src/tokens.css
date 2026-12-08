@@ -758,6 +758,14 @@ main:focus {
   display: none;
 }
 
+/* Blocos do placar (placar de detetives e ordem da festa): no painel, um embaixo do outro. */
+.placar__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
 .placar--secao {
   margin: 0 16px 16px;
   padding: 18px 20px;
@@ -766,7 +774,10 @@ main:focus {
   border-radius: 22px;
 }
 
-/* Desktop: a partir de --desktop-min (900px). Único @media de largura; a M5-08 usa o mesmo. */
+/* Desktop: a partir de --desktop-min (900px). Único @media de largura (o JS usa o mesmo valor em
+   DESKTOP_QUERY). Layout do protótipo de desktop: conteúdo de até 1280 px; topo; palco em
+   semicírculo num cartão (reduzido por --stage-scale, ver useStageScale.ts); narração com os
+   controles ao lado; placar e ordem da festa lado a lado, numa seção fixa abaixo. */
 @media (min-width: 900px) {
   .placar-secao {
     display: block;
@@ -774,5 +785,120 @@ main:focus {
 
   .slot-placar {
     display: none;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "topo topo"
+      "palco palco"
+      "faixa controles"
+      "placar placar";
+    column-gap: 24px;
+    row-gap: 16px;
+    max-width: 1280px;
+    min-height: 0;
+    padding: 16px 24px 40px;
+  }
+
+  .topo {
+    grid-area: topo;
+    gap: 14px;
+    height: 52px;
+    padding: 0;
+  }
+
+  /* O <main> (marco e alvo do "Ir para o conteúdo") cobre as linhas do palco e da narração e passa
+     a grade da casca aos filhos (subgrid). Os controles (footer, fora do main) ficam ao lado da
+     narração e o placar (depois do footer) embaixo: ordem do DOM = ordem visual. */
+  .shell > main {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    grid-column: 1 / -1;
+    grid-row: 2 / 4;
+  }
+
+  .topo .logo {
+    font-size: 30px;
+    line-height: 52px;
+  }
+
+  .turno {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* Cartão do palco: a altura acompanha a escala (o palco tem 720 px de coordenadas). */
+  .palco {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    box-sizing: content-box;
+    width: auto;
+    height: calc(720px * var(--stage-scale, 1));
+    border: var(--outline) solid var(--ink);
+    border-radius: 28px;
+    box-shadow: 0 6px 0 rgba(31, 36, 51, 0.12);
+  }
+
+  .faixa {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .narracao {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .faixa-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+  }
+
+  /* Controles no fluxo, ao lado da narração (sem barra fixa). */
+  .controles {
+    grid-area: controles;
+    position: static;
+    align-self: start;
+    width: 320px;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    background: none;
+    border-top: none;
+  }
+
+  .controls {
+    height: auto;
+    padding: 0;
+  }
+
+  .placar-secao {
+    grid-area: placar;
+  }
+
+  .placar--secao {
+    flex-direction: row;
+    gap: 32px;
+    margin: 0;
+  }
+
+  .placar--secao .placar__bloco--ranking {
+    flex: 2 1 0;
+  }
+
+  .placar--secao .placar__bloco--festa {
+    flex: 3 1 0;
+  }
+
+  .placar--secao .placar__subtitulo {
+    margin-top: 0;
+    font-size: 20px;
   }
 }

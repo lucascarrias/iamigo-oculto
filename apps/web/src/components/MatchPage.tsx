@@ -1,7 +1,9 @@
 import type { Match } from "@iamigo/engine";
-import { type ReactNode, useCallback, useMemo } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useMemo } from "react";
 import { type FetchLike, loadMatch } from "../data/load.ts";
+import { useIsDesktop } from "../hooks/useIsDesktop.ts";
 import { usePlayer } from "../hooks/usePlayer.ts";
+import { useStageScale } from "../hooks/useStageScale.ts";
 import { buildBeats } from "../scene/beats.ts";
 import { type Scene, sceneAt } from "../scene/scene.ts";
 import { Stage, stageParticipants } from "../stage/Stage.tsx";
@@ -12,9 +14,11 @@ import { Narration } from "./Narration.tsx";
 import { ScoreSheet, ScoreSheetHost } from "./ScoreSheet.tsx";
 import { MAIN_ID } from "./SkipLink.tsx";
 
-// Casca do player (slots da M5-01): topo / palco / faixa / controles.
-// Marcos: topo (`header`), conteúdo (`main`, alvo do "Ir para o conteúdo", com o `h1` da rota só
-// para leitores de tela), controles (`footer`).
+// Casca do player (slots da M5-01): topo / palco / faixa / controles, e no desktop a seção do
+// placar. Marcos: topo (`header`), conteúdo (`main`, alvo do "Ir para o conteúdo", com o `h1` da
+// rota só para leitores de tela), controles (`footer`) e, no desktop, a região do placar.
+// A ordem no DOM é a ordem visual nos dois layouts (e a do Tab): no mobile os controles ficam
+// fixos embaixo; no desktop ficam ao lado da narração, com o placar abaixo (tokens.css).
 function Shell({
   titulo,
   rodada,
@@ -23,6 +27,7 @@ function Shell({
   controles,
   placar,
   placarSecao,
+  style,
 }: {
   titulo: string;
   rodada?: ReactNode;
@@ -31,9 +36,10 @@ function Shell({
   controles?: ReactNode;
   placar?: ReactNode;
   placarSecao?: ReactNode;
+  style?: CSSProperties;
 }) {
   return (
-    <div className="shell">
+    <div className="shell" style={style}>
       <header className="topo">
         {/* O aria-label é o nome acessível; o "‹" é só o desenho. */}
         <a className="voltar" href="#/" aria-label="Voltar para a lista">
@@ -57,15 +63,15 @@ function Shell({
         <section className="faixa" data-slot="faixa" aria-label="Narração">
           {faixa}
         </section>
-        {placarSecao ? (
-          <div className="placar-secao" data-slot="placar-secao">
-            {placarSecao}
-          </div>
-        ) : null}
       </main>
       <footer className="controles" data-slot="controles">
         {controles}
       </footer>
+      {placarSecao ? (
+        <div className="placar-secao" data-slot="placar-secao">
+          {placarSecao}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -91,6 +97,10 @@ export function matchHeading(id: string): string {
 function MatchPlayer({ match }: { match: Match }) {
   const beats = useMemo(() => buildBeats(match), [match]);
   const player = usePlayer(beats);
+  // Desktop (>= 900 px): palco em semicírculo, reduzido para caber na janela, e placar como seção
+  // fixa (sem botão nem painel). Mobile: ferradura e botão "Placar" no topo.
+  const desktop = useIsDesktop();
+  const stageScale = useStageScale(desktop);
   const scene = useMemo(
     () => (beats.length > 0 ? sceneAt(match, player.index) : null),
     [match, beats, player.index],
@@ -107,8 +117,15 @@ function MatchPlayer({ match }: { match: Match }) {
   return (
     <Shell
       titulo={matchHeading(match.id)}
+      style={desktop ? ({ "--stage-scale": String(stageScale) } as CSSProperties) : undefined}
       rodada={<TurnBadge scene={scene} />}
-      palco={<Stage scene={scene} participants={stageParticipants(match.participants)} />}
+      palco={
+        <Stage
+          scene={scene}
+          participants={stageParticipants(match.participants)}
+          layout={desktop ? "desktop" : "mobile"}
+        />
+      }
       faixa={
         <>
           <Narration text={scene.narration} />
@@ -116,8 +133,14 @@ function MatchPlayer({ match }: { match: Match }) {
         </>
       }
       controles={<Controls {...player} />}
-      placar={<ScoreSheetHost scene={scene} participants={match.participants} />}
-      placarSecao={<ScoreSheet scene={scene} participants={match.participants} variant="section" />}
+      placar={
+        desktop ? undefined : <ScoreSheetHost scene={scene} participants={match.participants} />
+      }
+      placarSecao={
+        desktop ? (
+          <ScoreSheet scene={scene} participants={match.participants} variant="section" />
+        ) : undefined
+      }
     />
   );
 }

@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { DESKTOP_QUERY } from "../layout/breakpoint.ts";
 import type { Scene } from "../scene/scene.ts";
 import { mascotUrl } from "../stage/mascots.ts";
 
@@ -140,65 +141,68 @@ function ScoreContent({
   const rows = ranking(scene);
   const max = Math.max(1, ...rows.map((row) => row.points));
   const dossierOf = new Map(participants.map((p) => [p.id, p.dossier]));
+  // Dois blocos: placar e ordem da festa. No painel (mobile) um embaixo do outro; na seção do
+  // desktop, lado a lado.
   return (
     <>
-      <div className="placar__head">
-        <h2 id={titleId}>Placar de detetives</h2>
-        {onClose ? (
-          <button
-            ref={closeRef}
-            type="button"
-            className="placar__fechar"
-            aria-label="Fechar"
-            onClick={onClose}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" />
-            </svg>
-          </button>
-        ) : null}
+      <div className="placar__bloco placar__bloco--ranking">
+        <div className="placar__head">
+          <h2 id={titleId}>Placar de detetives</h2>
+          {onClose ? (
+            <button
+              ref={closeRef}
+              type="button"
+              className="placar__fechar"
+              aria-label="Fechar"
+              onClick={onClose}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 3l10 10M13 3L3 13" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
+        <p className="placar__regras">{subtitle(scene)}</p>
+        <DetectiveCard finished={scene.finished} winners={detectives(scene)} />
+        <ol className="placar__ranking">
+          {rows.map((row) => (
+            <li key={row.id} className="placar__linha" data-id={row.id}>
+              <span className="placar__pos">{row.position}º</span>
+              <ScoreAvatar row={row} dossier={dossierOf.get(row.id) ?? null} />
+              <span className="placar__nome">{row.name}</span>
+              <span className="placar__barra" aria-hidden="true">
+                <span
+                  style={{
+                    width: `${Math.round((row.points / max) * 100)}%`,
+                    background: row.color ?? "var(--track)",
+                  }}
+                />
+              </span>
+              <span className="placar__pts">
+                {row.points}
+                <span className="sr-only"> {pointsWord(row.points)}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
-      <p className="placar__regras">{subtitle(scene)}</p>
-      <DetectiveCard finished={scene.finished} winners={detectives(scene)} />
-      <ol className="placar__ranking">
-        {rows.map((row) => (
-          <li key={row.id} className="placar__linha" data-id={row.id}>
-            <span className="placar__pos">{row.position}º</span>
-            <ScoreAvatar row={row} dossier={dossierOf.get(row.id) ?? null} />
-            <span className="placar__nome">{row.name}</span>
-            <span className="placar__barra" aria-hidden="true">
-              <span
-                style={{
-                  width: `${Math.round((row.points / max) * 100)}%`,
-                  background: row.color ?? "var(--track)",
-                }}
-              />
-            </span>
-            <span className="placar__pts">
-              {row.points}
-              <span className="sr-only"> {pointsWord(row.points)}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <h3 className="placar__subtitulo">Ordem da festa</h3>
-      <ol className="festa" aria-label="Ordem da festa">
-        {partyOrderItems(scene).map((item) => (
-          <li
-            key={item.turn}
-            className={`festa__item festa__item--${item.status}`}
-            aria-current={item.status === "now" ? "step" : undefined}
-          >
-            {item.label}
-          </li>
-        ))}
-      </ol>
+      <div className="placar__bloco placar__bloco--festa">
+        <h3 className="placar__subtitulo">Ordem da festa</h3>
+        <ol className="festa" aria-label="Ordem da festa">
+          {partyOrderItems(scene).map((item) => (
+            <li
+              key={item.turn}
+              className={`festa__item festa__item--${item.status}`}
+              aria-current={item.status === "now" ? "step" : undefined}
+            >
+              {item.label}
+            </li>
+          ))}
+        </ol>
+      </div>
     </>
   );
 }
-
-// Mesmo breakpoint do @media do desktop em tokens.css (--desktop-min).
-export const DESKTOP_QUERY = "(min-width: 900px)";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';

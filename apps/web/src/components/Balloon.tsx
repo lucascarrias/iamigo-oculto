@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { MainBalloon, Scene } from "../scene/scene.ts";
 import { balloonFit, mainBalloonBox, placementOf } from "../stage/balloons.ts";
+import { MOBILE_LAYOUT, type StageLayout } from "../stage/geometry.ts";
 
 // Balão principal do palco: crachá de quem fala, rótulo do tipo, a fala e, às vezes, uma linha
 // de baixo (a frase do presente ou o que vem depois do resultado). Tudo vem da `Scene`.
@@ -45,13 +46,21 @@ function GiftIcon() {
   );
 }
 
-export function Balloon({ scene, balloon }: { scene: Scene; balloon: MainBalloon }) {
+export function Balloon({
+  scene,
+  balloon,
+  layout = MOBILE_LAYOUT,
+}: {
+  scene: Scene;
+  balloon: MainBalloon;
+  layout?: StageLayout;
+}) {
   const speaker = scene.seats.find((seat) => seat.id === balloon.speaker);
-  const placement = placementOf(scene, balloon.speaker);
+  const placement = placementOf(scene, balloon.speaker, layout);
   if (!speaker || !placement) return null;
 
-  const { fit, fontSize, width } = balloonFit(balloon);
-  const box = mainBalloonBox(placement.point, width);
+  const { fit, fontSize, width } = balloonFit(balloon, layout);
+  const box = mainBalloonBox(placement.point, width, layout);
   const label = balloonLabel(scene, balloon);
   const style = {
     left: `${box.left}px`,
