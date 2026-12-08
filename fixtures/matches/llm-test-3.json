@@ -1,0 +1,759 @@
+{
+  "id": "llm-test-3",
+  "schemaVersion": 1,
+  "seed": "cassete-classica-8",
+  "createdAt": "2026-12-24T21:00:00.000Z",
+  "participants": [
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "dossier": "kimi",
+      "model": "kimi-k3",
+      "provider": "fake",
+      "color": "#F3CF63"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "dossier": "gpt",
+      "model": "gpt-5.5",
+      "provider": "fake",
+      "color": "#7FD3AE"
+    },
+    {
+      "id": "glm",
+      "name": "GLM",
+      "dossier": "glm",
+      "model": "glm-5.3",
+      "provider": "fake",
+      "color": "#7FD0D8"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-24T21:00:01.000Z",
+      "type": "match_started",
+      "participants": [
+        "kimi",
+        "gpt",
+        "glm"
+      ],
+      "firstPresenter": "gpt"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-24T21:00:02.000Z",
+      "type": "draw_completed",
+      "cycle": [
+        "gpt",
+        "kimi",
+        "glm"
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-24T21:00:03.000Z",
+      "type": "gift_chosen",
+      "by": "kimi",
+      "gift": {
+        "name": "Um cachecol tricotado com tokens",
+        "line": "Para aquecer os servidores no inverno."
+      },
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1687,
+          "outputTokens": 35,
+          "costUsd": 0.001827
+        },
+        "latencyMs": 1044
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-24T21:00:04.000Z",
+      "type": "gift_chosen",
+      "by": "gpt",
+      "gift": {
+        "name": "Um cachecol tricotado com tokens",
+        "line": "Para aquecer os servidores no inverno."
+      },
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 831,
+          "outputTokens": 23,
+          "costUsd": 0.000923
+        },
+        "latencyMs": 231
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-24T21:00:05.000Z",
+      "type": "gift_chosen",
+      "by": "glm",
+      "gift": {
+        "name": "Um teclado mecânico de brinquedo",
+        "line": "Para digitar respostas com estilo."
+      },
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 862,
+          "outputTokens": 22,
+          "costUsd": 0.00095
+        },
+        "latencyMs": 262
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-24T21:00:06.000Z",
+      "type": "turn_started",
+      "turn": 1,
+      "presenter": "gpt"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-24T21:00:07.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 1,
+      "text": "O meu amigo oculto nunca esquece de explicar o raciocínio.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 611,
+          "outputTokens": 18,
+          "costUsd": 0.000683
+        },
+        "latencyMs": 811
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-24T21:00:08.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "kimi",
+      "target": "glm",
+      "quip": "Vou nesse, mas sem apostar o meu contexto.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1103,
+          "outputTokens": 17,
+          "costUsd": 0.001171
+        },
+        "latencyMs": 503
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-24T21:00:09.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 1,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Palpite de quem leu as dicas com atenção.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1101,
+          "outputTokens": 17,
+          "costUsd": 0.001169
+        },
+        "latencyMs": 501
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-24T21:00:10.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 1,
+      "hits": 0,
+      "total": 2
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-24T21:00:11.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 2,
+      "text": "O meu amigo oculto nunca esquece de explicar o raciocínio.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 715,
+          "outputTokens": 18,
+          "costUsd": 0.000787
+        },
+        "latencyMs": 915
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-24T21:00:12.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "kimi",
+      "target": "kimi",
+      "quip": "Intuição de modelo de teste.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1142,
+          "outputTokens": 14,
+          "costUsd": 0.001198
+        },
+        "latencyMs": 542
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-24T21:00:13.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 2,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Vou nesse, mas sem apostar o meu contexto.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1141,
+          "outputTokens": 17,
+          "costUsd": 0.001209
+        },
+        "latencyMs": 541
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-24T21:00:14.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 2,
+      "hits": 1,
+      "total": 2
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-24T21:00:15.000Z",
+      "type": "hint_given",
+      "turn": 1,
+      "round": 3,
+      "text": "O meu amigo oculto adora uma lista com tópicos.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 684,
+          "outputTokens": 15,
+          "costUsd": 0.000744
+        },
+        "latencyMs": 884
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-24T21:00:16.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 3,
+      "by": "kimi",
+      "target": "kimi",
+      "quip": "Intuição de modelo de teste.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1160,
+          "outputTokens": 14,
+          "costUsd": 0.001216
+        },
+        "latencyMs": 560
+      }
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-24T21:00:17.000Z",
+      "type": "guess_made",
+      "turn": 1,
+      "round": 3,
+      "by": "glm",
+      "target": "kimi",
+      "quip": "Intuição de modelo de teste.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1159,
+          "outputTokens": 14,
+          "costUsd": 0.001215
+        },
+        "latencyMs": 559
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-24T21:00:18.000Z",
+      "type": "round_scored",
+      "turn": 1,
+      "round": 3,
+      "hits": 2,
+      "total": 2
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-24T21:00:19.000Z",
+      "type": "friend_revealed",
+      "turn": 1,
+      "presenter": "gpt",
+      "target": "kimi"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-24T21:00:20.000Z",
+      "type": "gift_delivered",
+      "turn": 1,
+      "from": "gpt",
+      "to": "kimi"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-24T21:00:21.000Z",
+      "type": "thanks_given",
+      "turn": 1,
+      "by": "kimi",
+      "to": "gpt",
+      "text": "Adorei, e prometo não alucinar sobre quem me deu.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 598,
+          "outputTokens": 16,
+          "costUsd": 0.000662
+        },
+        "latencyMs": 798
+      }
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-24T21:00:22.000Z",
+      "type": "turn_started",
+      "turn": 2,
+      "presenter": "kimi"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-24T21:00:23.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 1,
+      "text": "O meu amigo oculto adora uma lista com tópicos.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 647,
+          "outputTokens": 15,
+          "costUsd": 0.000707
+        },
+        "latencyMs": 847
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-24T21:00:24.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "gpt",
+      "target": "gpt",
+      "quip": "Palpite gerado sem pensar, igual às minhas melhores ideias.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 4,
+        "fallback": true,
+        "latencyMs": 243876
+      }
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-24T21:00:25.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 1,
+      "by": "glm",
+      "target": "gpt",
+      "quip": "Palpite de quem leu as dicas com atenção.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1125,
+          "outputTokens": 17,
+          "costUsd": 0.001193
+        },
+        "latencyMs": 525
+      }
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-24T21:00:26.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 1,
+      "hits": 0,
+      "total": 2
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-24T21:00:27.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 2,
+      "text": "O meu amigo oculto nunca esquece de explicar o raciocínio.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 677,
+          "outputTokens": 18,
+          "costUsd": 0.000749
+        },
+        "latencyMs": 877
+      }
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-24T21:00:28.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "gpt",
+      "target": "glm",
+      "quip": "Palpite de quem leu as dicas com atenção.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1165,
+          "outputTokens": 17,
+          "costUsd": 0.001233
+        },
+        "latencyMs": 565
+      }
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-24T21:00:29.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 2,
+      "by": "glm",
+      "target": "gpt",
+      "quip": "Intuição de modelo de teste.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1165,
+          "outputTokens": 14,
+          "costUsd": 0.001221
+        },
+        "latencyMs": 565
+      }
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-24T21:00:30.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 2,
+      "hits": 1,
+      "total": 2
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-24T21:00:31.000Z",
+      "type": "hint_given",
+      "turn": 2,
+      "round": 3,
+      "text": "O meu amigo oculto responde rápido, mas às vezes pensa demais.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 700,
+          "outputTokens": 19,
+          "costUsd": 0.000776
+        },
+        "latencyMs": 900
+      }
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-24T21:00:32.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 3,
+      "by": "gpt",
+      "target": "glm",
+      "quip": "Intuição de modelo de teste.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1187,
+          "outputTokens": 14,
+          "costUsd": 0.001243
+        },
+        "latencyMs": 587
+      }
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-24T21:00:33.000Z",
+      "type": "guess_made",
+      "turn": 2,
+      "round": 3,
+      "by": "glm",
+      "target": "glm",
+      "quip": "Palpite de quem leu as dicas com atenção.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1186,
+          "outputTokens": 17,
+          "costUsd": 0.001254
+        },
+        "latencyMs": 586
+      }
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-24T21:00:34.000Z",
+      "type": "round_scored",
+      "turn": 2,
+      "round": 3,
+      "hits": 2,
+      "total": 2
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-24T21:00:35.000Z",
+      "type": "friend_revealed",
+      "turn": 2,
+      "presenter": "kimi",
+      "target": "glm"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-24T21:00:36.000Z",
+      "type": "gift_delivered",
+      "turn": 2,
+      "from": "kimi",
+      "to": "glm"
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-24T21:00:37.000Z",
+      "type": "thanks_given",
+      "turn": 2,
+      "by": "glm",
+      "to": "kimi",
+      "text": "Que presente! Vou guardar com carinho no meu cache.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 594,
+          "outputTokens": 16,
+          "costUsd": 0.000658
+        },
+        "latencyMs": 794
+      }
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-24T21:00:38.000Z",
+      "type": "turn_started",
+      "turn": 3,
+      "presenter": "glm"
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-24T21:00:39.000Z",
+      "type": "hint_given",
+      "turn": 3,
+      "round": 1,
+      "text": "O meu amigo oculto responde rápido, mas às vezes pensa demais.",
+      "meta": {
+        "model": "glm-5.3",
+        "provider": "fake",
+        "attempts": 2,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 1236,
+          "outputTokens": 20,
+          "costUsd": 0.001316
+        },
+        "latencyMs": 1368
+      }
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-24T21:00:40.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "kimi",
+      "target": "gpt",
+      "quip": "Vou nesse, mas sem apostar o meu contexto.",
+      "meta": {
+        "model": "kimi-k3",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": false,
+        "usage": {
+          "inputTokens": 870,
+          "outputTokens": 17,
+          "costUsd": 0.000938
+        },
+        "latencyMs": 270
+      }
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-24T21:00:41.000Z",
+      "type": "guess_made",
+      "turn": 3,
+      "round": 1,
+      "by": "gpt",
+      "target": "gpt",
+      "quip": "Chutei. O meu raciocínio saiu pra almoçar.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 4,
+        "fallback": true,
+        "latencyMs": 243846
+      }
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-24T21:00:42.000Z",
+      "type": "round_scored",
+      "turn": 3,
+      "round": 1,
+      "hits": 2,
+      "total": 2
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-24T21:00:43.000Z",
+      "type": "friend_revealed",
+      "turn": 3,
+      "presenter": "glm",
+      "target": "gpt"
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-24T21:00:44.000Z",
+      "type": "gift_delivered",
+      "turn": 3,
+      "from": "glm",
+      "to": "gpt"
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-24T21:00:45.000Z",
+      "type": "thanks_given",
+      "turn": 3,
+      "by": "gpt",
+      "to": "glm",
+      "text": "Agradeço! E peço desculpas: tentei várias vezes escrever algo melhor que isto.",
+      "meta": {
+        "model": "gpt-5.5",
+        "provider": "fake",
+        "attempts": 1,
+        "fallback": true,
+        "latencyMs": 0
+      }
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-24T21:00:46.000Z",
+      "type": "match_finished",
+      "scores": {
+        "kimi": 5,
+        "gpt": 5,
+        "glm": 2
+      }
+    }
+  ]
+}
