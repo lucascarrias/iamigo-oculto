@@ -1,0 +1,145 @@
+/* Tokens do design (docs/design/README.md). Fontes empacotadas via @fontsource-variable. */
+:root {
+  /* Cores */
+  --ink: #1f2433;
+  --muted: #4a5268;
+  --ground: #eef2fa;
+  --surface: #ffffff;
+  --coral: #c8432f;
+  --blue: #2456c9;
+  --orange: #c2601b;
+  --stage-floor: #f7e2c4;
+  --stage-floor-border: #e6c79c;
+
+  /* Sombra "chapada" */
+  --shadow-chapada: 0 3px 0 rgba(31, 36, 51, 0.18);
+
+  /* Tipografia: Fredoka 500-700 (títulos, falas, narração); Nunito 600-800 (resto) */
+  --font-title: "Fredoka Variable", "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito Variable", "Nunito", system-ui, sans-serif;
+  --font-size-min: 11px; /* nomes nos assentos */
+  --font-size-narration: 17px;
+
+  /* Forma: contornos de 2-2,5 px em ink; balões 12-18, cartões 16-22 */
+  --outline: 2px;
+  --radius-balloon: 16px;
+  --radius-card: 20px;
+
+  /* Layout mobile (390 x 844) */
+  --topo-height: 60px;
+  --palco-height: 470px;
+  --touch-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+a,
+button {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: o reset precisa vencer qualquer animação de componente */
+    animation-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: o reset precisa vencer qualquer animação de componente */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: o reset precisa vencer qualquer animação de componente */
+    transition-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: o reset precisa vencer qualquer animação de componente */
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Casca mobile */
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: 96px; /* espaço para os controles fixos */
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--topo-height);
+  padding: 0 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.slot-rodada {
+  margin-left: auto;
+}
+
+.palco {
+  position: relative;
+  height: var(--palco-height);
+  background: var(--stage-floor);
+  border: var(--outline) solid var(--stage-floor-border);
+  border-radius: var(--radius-card);
+  margin: 0 8px;
+}
+
+.faixa {
+  padding: 16px;
+  font-family: var(--font-title);
+  font-size: var(--font-size-narration);
+}
+
+.controles {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 80px;
+  background: var(--surface);
+  border-top: var(--outline) solid var(--ink);
+}
+
+.list-page,
+.placeholder {
+  padding: 16px;
+  color: var(--muted);
+}
