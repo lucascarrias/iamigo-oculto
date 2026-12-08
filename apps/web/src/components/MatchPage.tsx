@@ -4,10 +4,10 @@ import { type FetchLike, loadMatch } from "../data/load.ts";
 import { usePlayer } from "../hooks/usePlayer.ts";
 import { buildBeats } from "../scene/beats.ts";
 import { type Scene, sceneAt } from "../scene/scene.ts";
+import { Stage, stageParticipants } from "../stage/Stage.tsx";
 import { Controls } from "./Controls.tsx";
 import { FaixaCards } from "./FaixaCards.tsx";
 import { ErrorState, useLoad } from "./MatchList.tsx";
-import { PalcoPlaceholder } from "./PalcoPlaceholder.tsx";
 
 // Casca do player (slots da M5-01): topo / palco / faixa / controles.
 function Shell({
@@ -75,7 +75,7 @@ function MatchPlayer({ match }: { match: Match }) {
   return (
     <Shell
       rodada={<TurnBadge scene={scene} />}
-      palco={<PalcoPlaceholder scene={scene} />}
+      palco={<Stage scene={scene} participants={stageParticipants(match.participants)} />}
       faixa={
         <>
           <p className="narracao" aria-live="polite">

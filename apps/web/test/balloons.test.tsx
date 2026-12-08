@@ -642,7 +642,7 @@ describe("faixa", () => {
 
   it("MatchPage põe os cartões na faixa, depois da narração e fora da região aria-live", async () => {
     render(<MatchPage id="prototipo" fetchFn={async () => new Response(prototipo)} />);
-    await screen.findByTestId("palco-placeholder");
+    await screen.findByRole("list", { name: "Assentos" });
     const guess = buildBeats(prototipoMatch).findIndex((beat) => beat.kind === "guess");
     for (let i = 0; i < guess; i++)
       fireEvent.click(screen.getByRole("button", { name: "Avançar" }));
