@@ -1,7 +1,6 @@
 import type { ParticipantId } from "@iamigo/engine";
 import {
   type CSSProperties,
-  type KeyboardEvent,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -50,7 +49,8 @@ export function ranking(scene: Scene): RankingRow[] {
 // "Detetive da festa" (SPEC §4.6): quem tem mais pontos no fim; num empate, todos os empatados.
 export function detectives(scene: Scene): RankingRow[] {
   if (!scene.finished) return [];
-  return ranking(scene).filter((row) => row.position === 1);
+  // Ninguém pontuou: não há detetive (nem "empate com 0 pontos").
+  return ranking(scene).filter((row) => row.position === 1 && row.points > 0);
 }
 
 export type PartyOrderItem = {
@@ -82,9 +82,15 @@ function subtitle(scene: Scene): string {
   return `${rules} · após ${revealed} de ${scene.partyOrder.length} ${turns}`;
 }
 
-function DetectiveCard({ winners }: { winners: RankingRow[] }) {
+function DetectiveCard({ finished, winners }: { finished: boolean; winners: RankingRow[] }) {
+  if (!finished) return null;
   const [first] = winners;
-  if (!first) return null;
+  if (!first)
+    return (
+      <div className="placar__detetive" data-testid="detetive">
+        <p>Ninguém pontuou desta vez.</p>
+      </div>
+    );
   const names = listFormat.format(winners.map((row) => row.name));
   const tie = winners.length > 1;
   return (
@@ -153,7 +159,7 @@ function ScoreContent({
         ) : null}
       </div>
       <p className="placar__regras">{subtitle(scene)}</p>
-      <DetectiveCard winners={detectives(scene)} />
+      <DetectiveCard finished={scene.finished} winners={detectives(scene)} />
       <ol className="placar__ranking">
         {rows.map((row) => (
           <li key={row.id} className="placar__linha" data-id={row.id}>
@@ -190,6 +196,9 @@ function ScoreContent({
     </>
   );
 }
+
+// Mesmo breakpoint do @media do desktop em tokens.css (--desktop-min).
+export const DESKTOP_QUERY = "(min-width: 900px)";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -241,6 +250,8 @@ function SheetDialog({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   // Foco entra no painel; rolagem da página travada até fechar (ou desmontar).
   useEffect(() => {
@@ -253,36 +264,46 @@ function SheetDialog({
     };
   }, []);
 
+  // Teclado no documento inteiro (o foco pode ter caído no <body> por um clique):
+  // Esc fecha; Tab e Shift+Tab giram dentro do painel. Se o foco escapar para fora (focusin),
+  // volta para o painel.
   useEffect(() => {
+    const focusables = () =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
+        return;
       }
+      const dialog = dialogRef.current;
+      if (event.key !== "Tab" || !dialog) return;
+      const items = focusables();
+      const first = items[0];
+      const last = items.at(-1);
+      event.preventDefault();
+      if (!first || !last) {
+        dialog.focus();
+        return;
+      }
+      const active = document.activeElement;
+      const index = active instanceof HTMLElement ? items.indexOf(active) : -1;
+      if (index === -1) (event.shiftKey ? last : first).focus();
+      else if (event.shiftKey) (items[index - 1] ?? last).focus();
+      else (items[index + 1] ?? first).focus();
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      const dialog = dialogRef.current;
+      if (!dialog || !(event.target instanceof Node) || dialog.contains(event.target)) return;
+      (focusables()[0] ?? dialog).focus();
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  // Foco preso: Tab e Shift+Tab giram dentro do painel.
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Tab" || !dialogRef.current) return;
-    const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-    const first = items[0];
-    const last = items.at(-1);
-    if (!first || !last) {
-      event.preventDefault();
-      return;
-    }
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && (active === last || !dialogRef.current.contains(active))) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocusIn);
+    };
+  }, []);
 
   return (
     <div className="sheet-camada">
@@ -294,7 +315,7 @@ function SheetDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        onKeyDown={onKeyDown}
+        tabIndex={-1}
       >
         <div className="placar__alca" aria-hidden="true" />
         {children(closeRef)}
@@ -314,10 +335,29 @@ export function ScoreSheetHost({
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dialogId = useId();
-  const close = useCallback(() => {
-    setOpen(false);
-    buttonRef.current?.focus();
-  }, []);
+  const close = useCallback(() => setOpen(false), []);
+
+  // Devolve o foco ao botão depois que o painel desmonta (antes disso a guarda de foco do painel
+  // o puxaria de volta).
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) buttonRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
+
+  // Ao passar para o desktop o botão some (a seção fixa assume): fecha o painel, para a página
+  // não ficar travada atrás de um diálogo sem botão.
+  useEffect(() => {
+    if (!open || typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => {
+      if (query.matches) close();
+    };
+    onChange();
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, [open, close]);
+
   return (
     <>
       <button

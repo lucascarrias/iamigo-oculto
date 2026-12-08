@@ -503,6 +503,11 @@ button,
   animation: sheet-sobe var(--sheet-slide) ease-out;
 }
 
+/* O painel recebe foco (tabIndex -1) quando se clica num texto dentro dele. */
+.placar--sheet:focus {
+  outline: none;
+}
+
 @keyframes sheet-sobe {
   from {
     transform: translateY(100%);

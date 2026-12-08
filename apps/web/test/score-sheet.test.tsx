@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import { type Match, parseMatch } from "@iamigo/engine";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import classica8 from "../../../fixtures/matches/llm-classica-8.json?raw";
 import test3 from "../../../fixtures/matches/llm-test-3.json?raw";
 import fixture from "../../../fixtures/matches/prototipo.json?raw";
 import { MatchPage } from "../src/components/MatchPage.tsx";
 import {
+  DESKTOP_QUERY,
   detectives,
   partyOrderItems,
   ranking,
@@ -166,6 +167,18 @@ describe("Detetive da festa", () => {
     expect(card.textContent).toContain("Empate com 21 pontos cada");
   });
 
+  it("ninguém pontuou: sem detetive, com uma linha neutra", () => {
+    const base = endScene("prototipo");
+    const scene: Scene = {
+      ...base,
+      scores: Object.fromEntries(base.seats.map((seat) => [seat.id, 0])),
+    };
+    expect(detectives(scene)).toEqual([]);
+    render(<ScoreSheet scene={scene} participants={[]} variant="section" />);
+    expect(screen.getByTestId("detetive").textContent).toBe("Ninguém pontuou desta vez.");
+    expect(screen.queryByText(/Detetive|Empate/)).toBeNull();
+  });
+
   it("empate parcial (llm-test-3)", () => {
     const scene = endScene("llm-test-3");
     expect(detectives(scene).map((row) => row.name)).toEqual(["Kimi", "GPT"]);
@@ -217,6 +230,28 @@ describe("variante section", () => {
 });
 
 describe("bottom sheet", () => {
+  // matchMedia falso, em largura de celular (o happy-dom responde como desktop).
+  const listeners = new Set<() => void>();
+  const calls: string[] = [];
+  const media = {
+    matches: false,
+    addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+    removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+  };
+  const original = window.matchMedia;
+  beforeEach(() => {
+    media.matches = false;
+    listeners.clear();
+    calls.length = 0;
+    window.matchMedia = ((q: string) => {
+      calls.push(q);
+      return media;
+    }) as unknown as typeof window.matchMedia;
+  });
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
   const match = loadFixture("prototipo");
   const scene = sceneAt(match, beatOf(match, 3, "gift"));
   const setup = () => {
@@ -276,6 +311,57 @@ describe("bottom sheet", () => {
     const shiftTab = fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
     expect(shiftTab).toBe(false);
     expect(document.activeElement).toBe(close);
+  });
+
+  it("foco no próprio diálogo (clique num texto): Tab e Shift+Tab voltam para dentro", () => {
+    fireEvent.click(setup());
+    const dialog = screen.getByRole("dialog");
+    const close = within(dialog).getByRole("button", { name: "Fechar" });
+    expect(dialog.getAttribute("tabindex")).toBe("-1");
+    for (const shiftKey of [false, true]) {
+      dialog.focus();
+      expect(document.activeElement).toBe(dialog);
+      expect(fireEvent.keyDown(dialog, { key: "Tab", shiftKey })).toBe(false);
+      expect(document.activeElement).toBe(close);
+    }
+  });
+
+  it("foco no <body>: Tab e Shift+Tab voltam para dentro", () => {
+    fireEvent.click(setup());
+    const close = screen.getByRole("button", { name: "Fechar" });
+    for (const shiftKey of [false, true]) {
+      close.blur();
+      expect(document.activeElement).toBe(document.body);
+      expect(fireEvent.keyDown(document.body, { key: "Tab", shiftKey })).toBe(false);
+      expect(document.activeElement).toBe(close);
+    }
+  });
+
+  it("foco que escapa para a página de trás volta para o diálogo", () => {
+    render(<button type="button">Atrás</button>);
+    fireEvent.click(setup());
+    const close = screen.getByRole("button", { name: "Fechar" });
+    screen.getByRole("button", { name: "Atrás" }).focus();
+    expect(document.activeElement).toBe(close);
+  });
+
+  it("o JS usa o mesmo breakpoint do @media do CSS (ver score-sheet-css.test.ts)", () => {
+    expect(DESKTOP_QUERY).toBe("(min-width: 900px)");
+  });
+
+  it("ao cruzar o breakpoint do desktop fecha, destrava a rolagem e devolve o foco", () => {
+    const button = setup();
+    fireEvent.click(button);
+    expect(calls).toEqual([DESKTOP_QUERY]);
+    expect(document.body.style.overflow).toBe("hidden");
+    media.matches = true;
+    act(() => {
+      for (const fn of listeners) fn();
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+    expect(document.activeElement).toBe(button);
+    expect(listeners.size).toBe(0);
   });
 
   it("desmontar com o painel aberto destrava a rolagem", () => {
