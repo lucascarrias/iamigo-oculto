@@ -1,5 +1,5 @@
 import type { ParticipantId } from "@iamigo/engine";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { Balloon } from "../components/Balloon.tsx";
 import { MiniBalloon } from "../components/MiniBalloon.tsx";
 import type { Scene } from "../scene/scene.ts";
@@ -24,7 +24,28 @@ export function stageParticipants(
   return participants.map(({ id, dossier }) => ({ id, dossier }));
 }
 
+// Os balões só aparecem depois que os assentos terminam de andar: se quem está na frente mudou
+// em relação ao passo anterior desenhado (e o palco anima), o "pop" espera a transição dos
+// assentos (a mesma variável CSS --seat-move). Na primeira montagem, no palco parado e quando
+// ninguém se mexeu, sem espera. Os balões ficam no DOM o tempo todo (só invisíveis na espera).
+function useBalloonsAfterMove(scene: Scene, animate: boolean): boolean {
+  const center = scene.center.join(" ");
+  const index = scene.progress.index;
+  const last = useRef<{ index: number; center: string; delayed: boolean } | null>(null);
+  const previous = last.current;
+  // Redesenho do mesmo passo: mantém a decisão (senão o balão apareceria no meio da espera).
+  const delayed =
+    previous !== null && previous.index === index
+      ? previous.delayed
+      : animate && previous !== null && previous.center !== center;
+  useEffect(() => {
+    last.current = { index, center, delayed };
+  }, [index, center, delayed]);
+  return delayed;
+}
+
 export function Stage({ scene, participants, animate = true }: StageProps) {
+  const afterMove = useBalloonsAfterMove(scene, animate);
   const home = seatPositions(scene.seats.length);
   const front = centerPositions(scene.center.length);
   const dossierOf = new Map(participants.map((p) => [p.id, p.dossier]));
@@ -69,7 +90,11 @@ export function Stage({ scene, participants, animate = true }: StageProps) {
       </ul>
       {/* Camada dos balões: mini-balões sobre os assentos e o balão principal. A chave inclui o
           passo para o "pop" tocar a cada passo. Sem aria-live: quem anuncia é a narração. */}
-      <div className="stage__balloons" data-layer="balloons">
+      <div
+        className={afterMove ? "stage__balloons stage__balloons--after-move" : "stage__balloons"}
+        data-layer="balloons"
+        data-after-move={afterMove ? "true" : undefined}
+      >
         {scene.miniBalloons.map((balloon) => (
           <MiniBalloon
             key={`${scene.progress.index}-${balloon.seat}`}

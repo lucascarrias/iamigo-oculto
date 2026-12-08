@@ -288,6 +288,67 @@ describe("posições no palco", () => {
   });
 });
 
+describe("balões esperam os assentos andarem", () => {
+  const participants = stageParticipants(match.participants);
+  const layer = (container: HTMLElement) =>
+    container.querySelector("[data-layer='balloons']") as HTMLElement;
+  const delayed = (container: HTMLElement) =>
+    layer(container).classList.contains("stage__balloons--after-move");
+  // Turno 3 de prototipo: 17 thanks (Mistral + Claude na frente) → 18 walk (Claude sozinho) →
+  // 19 hint → 20 guess → … → 24 guess → 25 reveal (Claude + Kimi).
+  const at = (index: number, animate = true) => (
+    <Stage scene={sceneAt(match, index)} participants={participants} animate={animate} />
+  );
+
+  it("sem espera na primeira montagem", () => {
+    const { container } = render(at(25));
+    expect(delayed(container)).toBe(false);
+    expect(layer(container).getAttribute("data-after-move")).toBeNull();
+  });
+
+  it("com espera quando quem está na frente mudou (walk, reveal, thanks → walk)", () => {
+    const view = render(at(17));
+    view.rerender(at(18));
+    expect(delayed(view.container)).toBe(true);
+    expect(layer(view.container).getAttribute("data-after-move")).toBe("true");
+    // Balão já no DOM, com o texto, durante a espera.
+    expect(view.container.querySelector("[data-balloon]")?.textContent).toContain("Minha vez!");
+    view.rerender(at(24));
+    expect(delayed(view.container)).toBe(false);
+    view.rerender(at(25));
+    expect(delayed(view.container)).toBe(true);
+    expect(view.container.querySelectorAll("[data-mini='points']").length).toBeGreaterThan(0);
+  });
+
+  it("sem espera quando ninguém se mexeu (dica → palpite, presente → agradecimento)", () => {
+    const view = render(at(18));
+    for (const index of [19, 20, 21, 22, 23, 24]) {
+      view.rerender(at(index));
+      expect(delayed(view.container), `passo ${index}`).toBe(false);
+    }
+    view.rerender(at(25));
+    view.rerender(at(26));
+    expect(delayed(view.container)).toBe(false);
+    view.rerender(at(27));
+    expect(delayed(view.container)).toBe(false);
+  });
+
+  it("redesenhar o mesmo passo mantém a espera (não pula para o fim)", () => {
+    const view = render(at(17));
+    view.rerender(at(18));
+    view.rerender(at(18));
+    expect(delayed(view.container)).toBe(true);
+  });
+
+  it("sem espera no palco parado (saltos da galeria)", () => {
+    const view = render(at(17, false));
+    view.rerender(at(18, false));
+    expect(delayed(view.container)).toBe(false);
+    view.rerender(at(25, false));
+    expect(delayed(view.container)).toBe(false);
+  });
+});
+
 describe("galeria do palco", () => {
   const fetchFn = async () => new Response(FIXTURES.prototipo);
   const stage = (container: HTMLElement) => container.querySelector(".stage") as HTMLElement;

@@ -10,6 +10,8 @@
   margin-left: -195px;
   background: var(--surface);
   overflow: hidden;
+  /* Duração da troca de lugar dos assentos; os balões esperam o mesmo tempo (ver Stage.tsx). */
+  --seat-move: 0.8s;
 }
 
 /* Luz suave no chão: o único gradiente permitido pelo design. */
@@ -66,7 +68,7 @@
   gap: 3px;
   z-index: 10;
   transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(var(--s, 1));
-  transition: transform 0.8s ease-in-out;
+  transition: transform var(--seat-move) ease-in-out;
 }
 
 .seat--center {
@@ -333,6 +335,13 @@
   animation-delay: 0.4s;
 }
 
+/* Quem está na frente mudou: o pop espera os assentos chegarem. Durante a espera o balão já
+   está no DOM, mas invisível (o `both` da animação aplica o `from`, com opacidade 0). */
+.stage__balloons--after-move .balloon,
+.stage__balloons--after-move .mini-balloon {
+  animation-delay: var(--seat-move);
+}
+
 /* "Pop" curto dos balões. Usa a propriedade `scale`, que não briga com o `translate` do
    alinhamento nem com o `transform` da cauda. */
 @keyframes balloon-pop {
@@ -373,8 +382,11 @@
   }
 
   .balloon,
-  .mini-balloon {
+  .mini-balloon,
+  .stage__balloons--after-move .balloon,
+  .stage__balloons--after-move .mini-balloon {
     animation: none;
+    animation-delay: 0s;
   }
 
   .mini-balloon__dots span {

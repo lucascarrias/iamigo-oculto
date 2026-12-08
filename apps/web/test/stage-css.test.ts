@@ -6,7 +6,8 @@ const css = readFileSync(new URL("../src/stage/stage.css", import.meta.url), "ut
 
 describe("stage.css", () => {
   it("anima a troca de lugar pelo transform em ~0,8 s", () => {
-    expect(css).toMatch(/\.seat\s*\{[^}]*transition:\s*transform 0\.8s/);
+    expect(css).toMatch(/\.stage\s*\{[^}]*--seat-move:\s*0\.8s;/);
+    expect(css).toMatch(/\.seat\s*\{[^}]*transition:\s*transform var\(--seat-move\)/);
   });
 
   it("sem transição com prefers-reduced-motion", () => {
@@ -53,10 +54,31 @@ describe("stage.css: balões", () => {
 
   it("sem pop com prefers-reduced-motion e no palco parado", () => {
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-    expect(reduced).toMatch(/\.balloon,\s*\.mini-balloon\s*\{\s*animation:\s*none;/);
+    expect(reduced).toMatch(
+      /\.balloon,\s*\.mini-balloon,\s*\.stage__balloons--after-move \.balloon,\s*\.stage__balloons--after-move \.mini-balloon\s*\{\s*animation:\s*none;\s*animation-delay:\s*0s;/,
+    );
     expect(reduced).toMatch(/\.mini-balloon__dots span\s*\{\s*animation:\s*none;/);
     expect(css).toMatch(
       /\.stage--still \.balloon,\s*\.stage--still \.mini-balloon\s*\{\s*animation:\s*none;/,
     );
+  });
+});
+
+describe("stage.css: balões esperam os assentos", () => {
+  it("a espera do pop é a mesma variável da transição dos assentos", () => {
+    const delay = css.match(
+      /\.stage__balloons--after-move \.balloon,\s*\.stage__balloons--after-move \.mini-balloon\s*\{\s*animation-delay:\s*([^;]+);/,
+    );
+    const transition = css.match(/\.seat\s*\{[^}]*transition:\s*transform ([^ ;]+)/);
+    expect(delay?.[1]).toBe("var(--seat-move)");
+    expect(transition?.[1]).toBe(delay?.[1]);
+    // Uma única definição da duração.
+    expect(css.match(/--seat-move:/g)).toHaveLength(1);
+  });
+
+  it("invisível durante a espera: o pop preenche para trás (fill-mode both, from com opacidade 0)", () => {
+    expect(css).toMatch(/\.balloon\s*\{[^}]*animation:\s*balloon-pop 150ms ease-out both;/);
+    expect(css).toMatch(/\.mini-balloon\s*\{[^}]*animation:\s*balloon-pop 150ms ease-out both;/);
+    expect(css).toMatch(/@keyframes balloon-pop\s*\{\s*from\s*\{[^}]*opacity:\s*0;/);
   });
 });

@@ -24,6 +24,10 @@ function Shell({
   return (
     <div className="shell">
       <header className="topo">
+        {/* O aria-label é o nome acessível; o "‹" é só o desenho. */}
+        <a className="voltar" href="#/" aria-label="Voltar para a lista">
+          ‹
+        </a>
         <a className="logo" href="#/">
           IAmigo Oculto
         </a>
@@ -34,9 +38,6 @@ function Shell({
       </header>
       <section className="palco" data-slot="palco" aria-label="Palco">
         {palco}
-        <a className="btn voltar" href="#/">
-          Voltar para a lista
-        </a>
       </section>
       <section className="faixa" data-slot="faixa" aria-label="Narração">
         {faixa}

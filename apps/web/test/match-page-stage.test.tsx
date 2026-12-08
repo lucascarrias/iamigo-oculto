@@ -38,9 +38,18 @@ describe("MatchPage com o palco", () => {
     const seats = await open();
     expect(within(seats).getAllByRole("listitem")).toHaveLength(8);
     expect(document.querySelector("[data-slot='palco'] .stage")).not.toBeNull();
-    expect(screen.getByRole("link", { name: "Voltar para a lista" }).getAttribute("href")).toBe(
-      "#/",
+    const back = screen.getByRole("link", { name: "Voltar para a lista" });
+    expect(back.getAttribute("href")).toBe("#/");
+    // No topo, antes do logo, e nada sobre o palco além do próprio palco.
+    expect(back.closest(".topo")).not.toBeNull();
+    expect(back.classList.contains("voltar")).toBe(true);
+    expect(back.compareDocumentPosition(document.querySelector(".logo") as Node)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
     );
+    const palco = document.querySelector("[data-slot='palco']") as HTMLElement;
+    expect(palco.children).toHaveLength(1);
+    expect(palco.firstElementChild?.classList.contains("stage")).toBe(true);
+    expect(within(palco).queryByRole("link")).toBeNull();
   });
 
   it("no passo 0: sem destaque de alvo, sem balões, sem acerto/erro", async () => {
