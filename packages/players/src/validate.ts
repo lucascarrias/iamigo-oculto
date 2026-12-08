@@ -99,8 +99,17 @@ function balancedEnd(text: string, start: number): number {
   return -1;
 }
 
-function firstObject(text: string): { ok: true; value: unknown } | { ok: false } {
+// Teto do passo 3 para saídas enormes ou maliciosas (ex.: 200 mil "{"): só os primeiros
+// `SCAN_LIMIT` caracteres e no máximo `MAX_STARTS` aberturas são tentados, então o custo fica
+// limitado (≈ MAX_STARTS × SCAN_LIMIT) em vez de quadrático no tamanho da saída.
+const SCAN_LIMIT = 65_536;
+const MAX_STARTS = 32;
+
+function firstObject(input: string): { ok: true; value: unknown } | { ok: false } {
+  const text = input.slice(0, SCAN_LIMIT);
+  let tries = 0;
   for (let start = text.indexOf("{"); start >= 0; start = text.indexOf("{", start + 1)) {
+    if (++tries > MAX_STARTS) break;
     const end = balancedEnd(text, start);
     if (end < 0) continue;
     const parsed = tryParse(text.slice(start, end + 1));
@@ -117,7 +126,8 @@ const FENCE = /```[a-zA-Z]*[^\S\n]*\n?([\s\S]*?)```/g;
  *    (objeto, lista, número…); a validação da ação recusa o formato errado depois;
  * 2. o conteúdo de cada bloco cercado por ``` (com ou sem `json`), na ordem;
  * 3. o primeiro objeto `{...}` balanceado no meio do texto que seja JSON válido (o primeiro
- *    vence quando há dois); listas soltas no meio de prosa não são extraídas.
+ *    vence quando há dois), olhando só os primeiros 64 mil caracteres e as primeiras 32
+ *    aberturas `{`; listas soltas no meio de prosa não são extraídas.
  * Se o resultado for uma string que contém JSON (JSON codificado duas vezes), ela é aberta uma
  * vez. Nada aproveitável → `not_json`.
  */
@@ -192,7 +202,9 @@ function requiredText(
 // ---------------------------------------------------------------------------------------------
 // Vazamento de nome e apelidos na dica
 //
-// Regra: texto e apelido são normalizados (minúsculas, NFD, sem marcas combinantes) e quebrados
+// Regra: texto e apelido são normalizados (NFKC, que desfaz larguras e compatibilidades como
+// "ＧＥＭＩＮＩ"; sem caracteres de formatação `\p{Cf}`, como hífen suave e os de largura zero;
+// minúsculas; NFD; sem marcas combinantes) e quebrados
 // em tokens = sequências máximas de letras e dígitos (`[\p{L}\p{N}]+`); qualquer outro caractere
 // (espaço, pontuação, hífen, apóstrofo, ponto, emoji) separa tokens. O apelido vaza quando:
 // - a sequência de tokens dele aparece em tokens consecutivos do texto ("gpt-5" casa com
@@ -201,9 +213,22 @@ function requiredText(
 // Assim "professora" não casa com "sora", nem "qwen" com "qwen3" (que é apelido próprio).
 // Apelidos em escritas sem espaço entre palavras (chinês, japonês, tailandês) casam como
 // substring do texto normalizado, já que ali não há fronteira de palavra visível.
+// Os indicadores ordinais "º" e "ª" viram separadores antes do NFKC (que os transformaria em
+// "o"/"a"), para que "4º lugar" não case com o apelido "4o".
+//
+// Limites aceitos (não são pegos, de propósito ou por custo): letras espaçadas ("k i m i"),
+// leetspeak ("k1m1"), plurais e compostos colados ("kimis", "geminizinho"), o "ı" sem ponto do
+// turco (não vira "i"), e grafias que só diferem por espaço quando o dossiê não lista as duas
+// ("deep seek" × "deepseek"; os dossiês devem listar as variantes).
 
 function normalize(text: string): string {
-  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  return text
+    .replace(/[ºª]/gu, " ")
+    .normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
 }
 
 function tokens(text: string): string[] {
@@ -315,7 +340,7 @@ export function validateHint(
 }
 
 /**
- * Palpite: `{ target, quip? }`. `target` é o id exato de um candidato da view, sem diferença de
+ * Palpite: `{ target, quip? }`. `target` é o id exato de um candidato da view, diferenciando
  * maiúsculas (nome não vale); só os espaços nas pontas são ignorados. Chutar a si mesmo ou o
  * próprio alvo vale quando eles estão entre os candidatos (SPEC §4.5). `quip` `null` conta como
  * ausente; presente, não pode ser vazio nem passar do limite.

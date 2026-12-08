@@ -160,6 +160,20 @@ describe("extractJson", () => {
     expect(failure(extractJson(text)).code).toBe("not_json");
   });
 
+  it("200 mil chaves abertas → not_json (o passo 3 tem teto e termina)", () => {
+    expect(failure(extractJson("{".repeat(200_000))).code).toBe("not_json");
+    expect(failure(extractJson(`${"{ ".repeat(100_000)}"a": 1`)).code).toBe("not_json");
+  });
+
+  it("o passo 3 só olha os primeiros 64 mil caracteres", () => {
+    expect(failure(extractJson(`${"x".repeat(70_000)} {"a":1}`)).code).toBe("not_json");
+    expect(value(extractJson(`${"x".repeat(60_000)} {"a":1}`))).toEqual({ a: 1 });
+  });
+
+  it("depois de muitas aberturas soltas, o objeto ainda é achado se estiver no começo", () => {
+    expect(value(extractJson(`texto { solto {"a":1} ${"{".repeat(200_000)}`))).toEqual({ a: 1 });
+  });
+
   it("string JSON que não contém JSON continua string", () => {
     expect(value(extractJson(json("só texto")))).toBe("só texto");
   });
@@ -333,6 +347,21 @@ describe("apelidos: palavra inteira", () => {
     ["Mistral", REAL_ALIASES.mistral.aliases, "um chat", null],
     ["Mistral", REAL_ALIASES.mistral.aliases, "magistrais", null],
     ["Mistral", REAL_ALIASES.mistral.aliases, "Magistral", "magistral"],
+    // NFKC e caracteres de formatação (\p{Cf})
+    ["Gemini", REAL_ALIASES.gemini.aliases, "ＧＥＭＩＮＩ chegou", "Gemini"],
+    ["Gemini", REAL_ALIASES.gemini.aliases, "gemi\u00ADni", "Gemini"],
+    ["Gemini", REAL_ALIASES.gemini.aliases, "gem\u200Bini", "Gemini"],
+    ["Gemini", REAL_ALIASES.gemini.aliases, "gemi\u200Dni", "Gemini"],
+    ["Gemini", REAL_ALIASES.gemini.aliases, "\u2060Gemini\uFEFF", "Gemini"],
+    ["GPT", REAL_ALIASES.gpt.aliases, "ｓｏｒａ", "sora"],
+    ["GPT", REAL_ALIASES.gpt.aliases, "ficou em 4º lugar", null],
+    ["GPT", REAL_ALIASES.gpt.aliases, "a 3ª versão", null],
+    ["GPT", REAL_ALIASES.gpt.aliases, "pro\u00ADfessora", null],
+    // Limites aceitos (documentados em validate.ts)
+    ["Kimi", ["kimi"], "k i m i", null],
+    ["Kimi", ["kimi"], "k1m1", null],
+    ["Kimi", ["kimi"], "geminizinho kimis", null],
+    ["X", ["deepseek"], "deep seek", null],
   ];
 
   it.each(table)("%s %j em %j → %s", (name, aliases, text, expected) => {
@@ -558,6 +587,18 @@ describe("schema do palpite com quip anulável", () => {
     expect(guessResponseSchema.safeParse({ target: "kimi", quip: "" }).success).toBe(false);
     expect(guessResponseJsonSchema.required).toEqual(["target"]);
     expect(JSON.stringify(guessResponseJsonSchema.properties)).toContain('"null"');
+  });
+  it("JSON Schema do palpite fixado: quip é string|null fora de required", () => {
+    expect(guessResponseJsonSchema).toEqual({
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        target: { type: "string", minLength: 1 },
+        quip: { anyOf: [{ type: "string", minLength: 1 }, { type: "null" }] },
+      },
+      required: ["target"],
+      additionalProperties: false,
+    });
   });
   it("o limite da dica vem da engine", () => {
     expect(TEXT_LIMITS.hint).toBe(HINT_MAX_LENGTH);
