@@ -15,5 +15,5 @@ function useHashRoute() {
 
 export function App() {
   const route = useHashRoute();
-  return route.kind === "list" ? <MatchList /> : <MatchPage id={route.id} />;
+  return route.kind === "list" ? <MatchList /> : <MatchPage key={route.id} id={route.id} />;
 }

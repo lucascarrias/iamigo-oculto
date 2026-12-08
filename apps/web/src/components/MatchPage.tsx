@@ -22,7 +22,10 @@ export function MatchPage({ id, fetchFn }: { id: string; fetchFn?: FetchLike }) 
             Carregando partida…
           </p>
         ) : !result.ok ? (
-          <ErrorState message={result.error.message} onRetry={retry} />
+          <ErrorState
+            message={result.error.message}
+            onRetry={result.error.retryable ? retry : undefined}
+          />
         ) : (
           <p className="placeholder">
             Partida {result.value.id} carregada: {result.value.events.length} eventos.

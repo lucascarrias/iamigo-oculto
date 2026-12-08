@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../../fixtures/matches/prototipo.json?raw";
+import { App } from "../src/App.tsx";
 import { MatchList } from "../src/components/MatchList.tsx";
 import { MatchPage } from "../src/components/MatchPage.tsx";
 
@@ -72,6 +73,23 @@ describe("MatchPage", () => {
     const fetchFn = vi.fn(async () => json(fixture));
     render(<MatchPage id="../x" fetchFn={fetchFn} />);
     expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Tentar de novo" })).toBeNull();
     expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it("trocar de partida não mostra o conteúdo da anterior", async () => {
+    const other = fixture.replace('"id": "prototipo"', '"id": "outra"');
+    vi.stubGlobal("fetch", async (url: string) =>
+      json(url.endsWith("outra.json") ? other : fixture),
+    );
+    render(<App />);
+    window.location.hash = "#/p/prototipo";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(await screen.findByText(/Partida prototipo carregada/)).toBeTruthy();
+    window.location.hash = "#/p/outra";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(screen.queryByText(/Partida prototipo carregada/)).toBeNull();
+    expect(screen.getByRole("status").textContent).toMatch(/Carregando/);
+    vi.unstubAllGlobals();
   });
 });

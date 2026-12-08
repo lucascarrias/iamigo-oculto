@@ -305,11 +305,11 @@ type EventMeta = {
   indentado para gerar diffs legíveis. A escrita é atômica (arquivo temporário + `rename`).
   Um `matches/index.json` gerado pelo CLI lista as partidas para o `web`.
 - **Índice de partidas:** `matches/index.json` tem o formato
-  `{ "version": 1, "matches": [{ "id", "createdAt", "participants": [{ "id", "name", "color"? }] }] }`,
-  com as partidas da mais nova para a mais antiga. O CLI o gera (M4-03) e o `web` o valida
-  antes de listar as partidas: `id` segue o mesmo formato do `Match`, `createdAt` é data ISO
-  em UTC, há ao menos um participante por partida, `color` é `#RRGGBB` e não há `id`
-  repetido.
+  `{ "version": 1, "matches": [{ "id", "createdAt", "participants": [{ "id", "name", "color"? }] }] }`.
+  O CLI o gera (M4-03), da partida mais nova para a mais antiga; o `web` o valida antes de
+  listar e mostra as partidas nessa ordem, sem reordenar. Regras: `id` segue o formato do
+  `Match` (e `index` é reservado), `createdAt` é data ISO em UTC, há ao menos um participante
+  por partida, `color` é `#RRGGBB` e não há `id` repetido.
 - Esse JSON é o **formato canônico**: é a entrada do replay, a fixture de teste e o formato
   de exportação/importação, mesmo que um banco seja adotado no futuro.
 

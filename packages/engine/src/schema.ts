@@ -5,7 +5,11 @@ export const SCHEMA_VERSION = 1 as const;
 export const MIN_PARTICIPANTS = 3;
 export const MAX_PARTICIPANTS = 12;
 
-export const matchIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+// "index" é reservado: `matches/index.json` é o índice, não uma partida.
+export const matchIdSchema = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]*$/)
+  .refine((id) => id !== "index", { message: 'O identificador "index" é reservado' });
 export const participantIdSchema = z.string().min(1);
 export const participantSchema = z.strictObject({
   id: participantIdSchema,

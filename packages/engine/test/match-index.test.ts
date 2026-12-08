@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MatchValidationError, parseMatchIndex } from "../src/index.ts";
+import { MatchValidationError, matchIdSchema, parseMatchIndex } from "../src/index.ts";
 
 const entry = (id = "partida-1") => ({
   id,
@@ -15,6 +15,12 @@ describe("parseMatchIndex", () => {
   it("aceita um índice válido, inclusive vazio", () => {
     expect(parseMatchIndex(index()).matches).toHaveLength(2);
     expect(parseMatchIndex({ version: 1, matches: [] }).matches).toEqual([]);
+  });
+
+  it('reserva o id "index" no índice e na partida', () => {
+    expect(() => parseMatchIndex({ version: 1, matches: [entry("index")] })).toThrow(/reservado/);
+    expect(parseMatchIndex({ version: 1, matches: [entry("index-2")] }).matches).toHaveLength(1);
+    expect(matchIdSchema.safeParse("index").success).toBe(false);
   });
 
   it("rejeita versão diferente de 1", () => {

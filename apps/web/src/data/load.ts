@@ -1,15 +1,23 @@
-import { type Match, type MatchIndex, parseMatch, parseMatchIndex } from "@iamigo/engine";
+import {
+  type Match,
+  type MatchIndex,
+  matchIdSchema,
+  parseMatch,
+  parseMatchIndex,
+} from "@iamigo/engine";
 
 export type LoadErrorKind = "network" | "http" | "parse" | "schema";
-export type LoadError = { kind: LoadErrorKind; message: string };
+export type LoadError = { kind: LoadErrorKind; message: string; retryable: boolean };
 export type LoadResult<T> = { ok: true; value: T } | { ok: false; error: LoadError };
 export type FetchLike = (input: string) => Promise<Response>;
 
-const ID = /^[a-z0-9][a-z0-9-]*$/;
-
-const fail = (kind: LoadErrorKind, message: string): { ok: false; error: LoadError } => ({
+const fail = (
+  kind: LoadErrorKind,
+  message: string,
+  retryable = true,
+): { ok: false; error: LoadError } => ({
   ok: false,
-  error: { kind, message },
+  error: { kind, message, retryable },
 });
 
 // Busca e valida um JSON. Nunca lança: todo problema vira um erro tipado em pt-BR.
@@ -61,7 +69,8 @@ export async function loadMatch(
   id: string,
   fetchFn: FetchLike = defaultFetch,
 ): Promise<LoadResult<Match>> {
-  // Só ids no formato do Match entram na URL: sem "/", "..", "?" nem "#".
-  if (!ID.test(id)) return fail("schema", "Identificador de partida inválido.");
+  // Só ids válidos do Match entram na URL: sem "/", "..", "?" nem "#", e nunca "index".
+  if (!matchIdSchema.safeParse(id).success)
+    return fail("schema", "Identificador de partida inválido.", false);
   return load(`${import.meta.env.BASE_URL}matches/${id}.json`, parseMatch, "a partida", fetchFn);
 }
