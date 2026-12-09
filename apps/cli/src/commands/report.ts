@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { type Match, parseMatch } from "@iamigo/engine";
+import { displayPath, translateParseError } from "../cli-utils.ts";
 import { type CliDeps, EXIT_OK, EXIT_USAGE } from "../deps.ts";
 import { UsageError } from "../errors.ts";
 import { aggregate, GROUP_BYS, type GroupBy } from "../report/aggregate.ts";
@@ -43,25 +44,6 @@ function parseReportArgs(argv: readonly string[]): ReportValues {
     }).values;
   } catch (error) {
     throw new UsageError(translateParseError(error));
-  }
-}
-
-function translateParseError(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
-  const code = (error as { code?: unknown } | null)?.code;
-  const quoted = /'([^' ]+)/.exec(message)?.[1];
-  switch (code) {
-    case "ERR_PARSE_ARGS_UNKNOWN_OPTION":
-      return `Opção desconhecida: ${quoted ?? message}`;
-    case "ERR_PARSE_ARGS_UNEXPECTED_POSITIONAL":
-      return `Argumento inesperado: ${quoted ?? message}`;
-    case "ERR_PARSE_ARGS_INVALID_OPTION_VALUE":
-      return (
-        `A opção ${quoted ?? ""} está sem valor ou com um valor inválido ` +
-        '(para um valor que começa com "-", use --opção=valor).'
-      );
-    default:
-      return `Opções inválidas: ${message}`;
   }
 }
 
@@ -144,8 +126,8 @@ export async function report(argv: readonly string[], deps: CliDeps): Promise<nu
   if (matches.length === 0) {
     deps.stdout(
       found === undefined
-        ? `A pasta ${dir} não existe; nenhuma partida encontrada.\n`
-        : `Nenhuma partida encontrada em ${dir}.\n`,
+        ? `A pasta ${displayPath(dir, deps.cwd)} não existe; nenhuma partida encontrada.\n`
+        : `Nenhuma partida encontrada em ${displayPath(dir, deps.cwd)}.\n`,
     );
     return EXIT_OK;
   }
