@@ -26,8 +26,14 @@ As partidas usam o [OpenCode Zen](https://opencode.ai). Crie uma chave na sua co
 export OPENCODE_API_KEY=sk-...
 ```
 
+Ou, para não deixar a chave no histórico do shell:
+
+```sh
+read -rs OPENCODE_API_KEY && export OPENCODE_API_KEY
+```
+
 - A chave vem apenas dessa variável de ambiente; o CLI não a aceita como flag e nunca a imprime.
-- Nunca commite a chave. O `.env` está no `.gitignore`.
+- Nunca commite a chave. O CLI não lê `.env`; se guardar a chave num arquivo, ele já está no `.gitignore`, mas carregue-o você mesmo no shell.
 - Sem a variável, `pnpm iamigo generate` termina com código 2 e uma mensagem de configuração.
 
 ### Gerar uma partida
@@ -53,7 +59,7 @@ pnpm iamigo generate --list-selections
 pnpm iamigo generate --participants 4 --seed teste --id minha-partida
 ```
 
-Custo e tempo: referência, uma partida de 8 modelos custou ~US$ 0,54 e leva cerca de 15 minutos. Partidas menores (`--participants`) custam menos.
+Custo e tempo, como referência: uma partida de 8 modelos custou ~US$ 0,54 e teve cerca de 6 minutos de chamadas (as de cada lote rodam em paralelo); o tempo real varia com a latência dos provedores. Partidas menores (`--participants`) custam menos.
 
 A geração é tudo ou nada: se a partida falhar ou for interrompida com Ctrl+C (código 130), nada é gravado em `matches/`.
 
@@ -73,7 +79,7 @@ pnpm iamigo report --by model
 pnpm iamigo report --json
 ```
 
-Exemplo, sobre as partidas de `fixtures/matches` (`--dir` escolhe outra pasta):
+Exemplo com as partidas de `fixtures/matches` (`--dir` escolhe outra pasta):
 
 ```sh
 pnpm iamigo report --dir fixtures/matches
@@ -104,7 +110,7 @@ pnpm --filter @iamigo/web build
 pnpm --filter @iamigo/web preview
 ```
 
-O build gera o site estático em `apps/web/dist/`, com as partidas de `matches/` copiadas para `apps/web/dist/matches/` (as fixtures nunca entram). Sem `matches/`, o índice sai vazio. Para hospedar em um subcaminho, defina `VITE_BASE` no build:
+O build gera o site estático em `apps/web/dist/`, com as partidas de `matches/` copiadas para `apps/web/dist/matches/` (as fixtures nunca entram). Sem `matches/index.json` (rode `pnpm iamigo index`), o build publica só um índice vazio e nenhuma partida. Para hospedar em um subcaminho, defina `VITE_BASE` no build:
 
 ```sh
 VITE_BASE=/iamigo/ pnpm --filter @iamigo/web build
