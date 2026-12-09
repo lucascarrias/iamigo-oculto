@@ -70,20 +70,33 @@ function isGroupBy(value: string): value is GroupBy {
 }
 
 /** Lê as partidas válidas da pasta; as inválidas viram aviso (nunca fatal). */
-function readMatches(dir: string, warn: (text: string) => void): Match[] {
+function readMatches(dir: string, warn: (text: string) => void): Match[] | undefined {
   const stat = statSync(dir, { throwIfNoEntry: false });
-  if (stat === undefined) return [];
+  if (stat === undefined) return undefined;
   if (!stat.isDirectory())
     throw new UsageError(`--dir aponta para um arquivo, não para uma pasta: ${dir}`);
   const matches: Match[] = [];
+  const seen = new Map<string, string>();
   const files = readdirSync(dir)
     .filter((name) => name.endsWith(".json") && name !== "index.json")
     .sort();
   for (const name of files) {
     try {
-      matches.push(parseMatch(JSON.parse(readFileSync(join(dir, name), "utf8"))));
+      const match = parseMatch(JSON.parse(readFileSync(join(dir, name), "utf8")));
+      const first = seen.get(match.id);
+      if (first !== undefined) {
+        warn(`Aviso: ${name} ignorado (o id "${match.id}" já foi lido em ${first}).\n`);
+        continue;
+      }
+      seen.set(match.id, name);
+      matches.push(match);
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
+      const reason =
+        error instanceof SyntaxError
+          ? "JSON inválido"
+          : error instanceof Error
+            ? error.message
+            : String(error);
       warn(`Aviso: ${name} ignorado (${reason}).\n`);
     }
   }
@@ -114,21 +127,26 @@ export async function report(argv: readonly string[], deps: CliDeps): Promise<nu
     return EXIT_USAGE;
   }
 
-  let matches: Match[];
+  let found: Match[] | undefined;
   try {
-    matches = readMatches(dir, deps.stderr);
+    found = readMatches(dir, deps.stderr);
   } catch (error) {
     if (!(error instanceof UsageError)) throw error;
     deps.stderr(`${error.message}\n`);
     return EXIT_USAGE;
   }
 
+  const matches = found ?? [];
   if (values.json === true) {
     deps.stdout(`${JSON.stringify(aggregate(matches, by), null, 2)}\n`);
     return EXIT_OK;
   }
   if (matches.length === 0) {
-    deps.stdout(`Nenhuma partida encontrada em ${dir}.\n`);
+    deps.stdout(
+      found === undefined
+        ? `A pasta ${dir} não existe; nenhuma partida encontrada.\n`
+        : `Nenhuma partida encontrada em ${dir}.\n`,
+    );
     return EXIT_OK;
   }
   deps.stdout(`${formatReport(aggregate(matches, by))}\n`);

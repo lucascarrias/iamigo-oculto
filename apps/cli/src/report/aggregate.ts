@@ -1,8 +1,8 @@
 import type { Match, MatchEvent } from "@iamigo/engine";
 
 // Agregação do `iamigo report`: pura (sem I/O, sem relógio). Cada chamada de modelo é um evento
-// com `meta` (SPEC §7); eventos sem `meta` (falas de emergência não entram aqui, mas eventos de
-// regra como `round_scored` sim) não são chamadas.
+// com `meta` (SPEC §7); eventos sem `meta` (regra, como `round_scored`, e jogadores sem LLM)
+// não são chamadas; falas de emergência têm `meta.fallback = true` e contam (é a taxa de fallback).
 
 export const GROUP_BYS = ["match", "model", "seat", "day", "week", "month"] as const;
 export type GroupBy = (typeof GROUP_BYS)[number];
@@ -11,7 +11,7 @@ export type GroupBy = (typeof GROUP_BYS)[number];
 export type ReportRow = {
   /** Valor do agrupamento: id da partida, modelo, id do participante, `AAAA-MM-DD`, `AAAA-Www` ou `AAAA-MM`; `TOTAL` na linha final. */
   key: string;
-  /** Partidas distintas com ao menos uma chamada no grupo (no total: todas as partidas lidas). */
+  /** match/período: partidas do grupo; model/seat: partidas distintas com ao menos uma chamada; TOTAL: todas as partidas lidas. */
   matches: number;
   /** Eventos com `meta`. */
   calls: number;
@@ -41,6 +41,9 @@ export type Report = {
   total: ReportRow;
 };
 
+/** Assento de uma chamada cujo participante não se resolve (ex.: dica sem `turn_started`). */
+export const UNKNOWN_SEAT = "?";
+
 /** Uma chamada de modelo, com o assento (participante) que a produziu. */
 export type Call = {
   matchId: string;
@@ -63,8 +66,9 @@ export function matchCalls(match: Match): Call[] {
   const calls: Call[] = [];
   for (const event of match.events) {
     if (event.type === "turn_started") presenters.set(event.turn, event.presenter);
-    const seat = eventSeat(event, presenters);
-    if (!("meta" in event) || event.meta === undefined || seat === undefined) continue;
+    if (!("meta" in event) || event.meta === undefined) continue;
+    // Nunca descarta uma chamada: sem assento resolvível, entra como "?".
+    const seat = eventSeat(event, presenters) ?? UNKNOWN_SEAT;
     const { meta } = event;
     calls.push({
       matchId: match.id,

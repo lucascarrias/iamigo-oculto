@@ -148,6 +148,11 @@ describe("aggregate sobre as fixtures", () => {
     expect(r.total.costUsd).toBeCloseTo(0.5394642899999996, 10);
     expect(r.total.callsWithoutCost).toBe(0);
     expect(r.total.callsWithoutUsage).toBe(0);
+    expect(r.total.attempts).toBe(85);
+    expect(r.total.inputTokens).toBe(154918);
+    expect(r.total.outputTokens).toBe(45614);
+    expect(r.total.avgLatencyMs).toBeCloseTo(10023.606, 3);
+    expect(r.total.p95LatencyMs).toBeCloseTo(21348.091, 3);
     expect(r.rows[0]).toEqual({ ...r.total, key: "llm-classica-8" });
   });
 
@@ -293,6 +298,30 @@ describe("aggregate sobre partidas sintéticas", () => {
     expect(total.p95LatencyMs).toBe(600);
   });
 
+  it('evento com meta sem assento resolvível entra como "?" (nada some)', () => {
+    const base = synthetic("o1", "2026-05-01T00:00:00.000Z", [{}, {}, {}, {}, {}, {}]);
+    const orphan = parseMatch({
+      ...base,
+      events: [
+        base.events[0],
+        {
+          seq: 2,
+          at: "2026-01-01T00:00:00.000Z",
+          type: "hint_given",
+          turn: 1,
+          round: 1,
+          text: "dica",
+          meta: metaOf({ usage: { inputTokens: 1, outputTokens: 1, costUsd: 5 } }),
+        },
+      ],
+    });
+    const seats = aggregate([orphan], "seat");
+    expect(seats.total.calls).toBe(1);
+    expect(seats.total.costUsd).toBe(5);
+    expect(row(seats, "?").calls).toBe(1);
+    expect(aggregate([orphan], "model").total.costUsd).toBe(5);
+  });
+
   it("sem partidas: total zerado e nulos", () => {
     const r = aggregate([], "model");
     expect(r.rows).toEqual([]);
@@ -353,6 +382,29 @@ describe("iamigo report", () => {
     expect(h.stderr()).toContain("Aviso: invalida.json ignorado");
     expect(h.stderr()).toContain("Aviso: quebrada.json ignorado");
     expect(h.stderr()).not.toContain("index.json");
+    expect(h.stderr()).toContain("JSON inválido");
+    expect(
+      h
+        .stderr()
+        .split("\n")
+        .filter((l) => l.startsWith("Aviso:")),
+    ).toHaveLength(2);
+  });
+
+  it("--json com arquivo quebrado: stdout continua JSON; aviso no stderr", async () => {
+    const h = setup({ "llm-classica-8.json": classicaText, "quebrada.json": "{ nope" });
+    expect(await main(["report", "--json"], h.deps)).toBe(0);
+    expect((JSON.parse(h.stdout()) as Report).total.calls).toBe(80);
+    expect(h.stderr()).toContain("Aviso: quebrada.json ignorado (JSON inválido)");
+  });
+
+  it("id repetido em outro arquivo: avisa e não conta duas vezes", async () => {
+    const h = setup({ "a.json": classicaText, "b.json": classicaText });
+    expect(await main(["report", "--json"], h.deps)).toBe(0);
+    expect((JSON.parse(h.stdout()) as Report).total.calls).toBe(80);
+    expect(h.stderr()).toContain(
+      'Aviso: b.json ignorado (o id "llm-classica-8" já foi lido em a.json)',
+    );
   });
 
   it("--dir relativo e --by", async () => {
@@ -376,7 +428,7 @@ describe("iamigo report", () => {
     expect(empty.stdout()).toContain("Nenhuma partida encontrada");
     const missing = harness({ env: {} });
     expect(await report(["--dir", "nada"], missing.deps)).toBe(0);
-    expect(missing.stdout()).toContain("Nenhuma partida encontrada");
+    expect(missing.stdout()).toContain("não existe; nenhuma partida encontrada.");
   });
 
   it("--help", async () => {
@@ -402,5 +454,6 @@ describe("iamigo report", () => {
   it("--dir apontando para um arquivo: código 2", async () => {
     const h = setup({ "a.json": "{}" });
     expect(await main(["report", "--dir", "matches/a.json"], h.deps)).toBe(2);
+    expect(h.stderr()).toContain("--dir aponta para um arquivo, não para uma pasta");
   });
 });
