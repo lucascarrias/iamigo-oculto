@@ -6,7 +6,8 @@
 import { randomBytes } from "node:crypto";
 import { createZenProvider } from "@iamigo/providers/zen";
 import { generate } from "./commands/generate.ts";
-import { type CliDeps, EXIT_OK, EXIT_USAGE } from "./deps.ts";
+import { type CliDeps, EXIT_FAILED, EXIT_OK, EXIT_USAGE } from "./deps.ts";
+import { createRedactor } from "./redact.ts";
 import { DEFAULT_DOSSIERS_DIR } from "./selection.ts";
 
 export type { CliDeps } from "./deps.ts";
@@ -18,7 +19,18 @@ Comandos:
 
 Use "pnpm iamigo <comando> --help" para ver as opções de cada comando.`;
 
+/** Nunca rejeita: um erro inesperado vira mensagem (sem a chave) e código 1. */
 export async function main(argv: readonly string[], deps: CliDeps): Promise<number> {
+  try {
+    return await dispatch(argv, deps);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    deps.stderr(createRedactor(deps.env).redact(`Erro inesperado: ${message}\n`));
+    return EXIT_FAILED;
+  }
+}
+
+async function dispatch(argv: readonly string[], deps: CliDeps): Promise<number> {
   const [command, ...rest] = argv;
   if (command === undefined || command === "--help" || command === "-h" || command === "help") {
     deps.stdout(`${USAGE}\n`);
@@ -36,7 +48,7 @@ export function randomSeed(): string {
 
 if (import.meta.main) {
   const controller = new AbortController();
-  // Primeiro Ctrl+C: para no fim do lote em curso, sem gravar. O segundo encerra na hora.
+  // Primeiro Ctrl+C: interrompe a partida sem gravar. O segundo usa o tratamento padrão.
   process.once("SIGINT", () => {
     process.stderr.write("\nInterrompendo...\n");
     controller.abort();
@@ -52,7 +64,8 @@ if (import.meta.main) {
     dossiersDir: DEFAULT_DOSSIERS_DIR,
     signal: controller.signal,
   });
-  // Chamadas ainda em voo (outros jogadores do lote, depois de uma falha ou de Ctrl+C) não
-  // seguram o processo.
+  // Com Ctrl+C, `main` devolve 130 na hora (corrida com o sinal), sem esperar o lote em curso;
+  // depois de uma falha, outros jogadores do lote podem ainda estar chamando o provedor.
+  // `process.exit` descarta essas chamadas em voo em vez de esperar por elas.
   process.exit(code);
 }

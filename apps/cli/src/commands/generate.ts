@@ -4,9 +4,17 @@ import { parseArgs } from "node:util";
 import { type Match, type MatchEvent, parseMatch, runMatch } from "@iamigo/engine";
 import { createLlmPlayer } from "@iamigo/players";
 import { type LlmProvider, ProviderError } from "@iamigo/providers";
-import { type CliDeps, EXIT_FAILED, EXIT_INTERRUPTED, EXIT_OK, EXIT_USAGE } from "../deps.ts";
+import {
+  API_KEY_ENV,
+  type CliDeps,
+  EXIT_FAILED,
+  EXIT_INTERRUPTED,
+  EXIT_OK,
+  EXIT_USAGE,
+} from "../deps.ts";
 import { UsageError } from "../errors.ts";
 import { createProgress } from "../progress.ts";
+import { createRedactor } from "../redact.ts";
 import { DEFAULT_SELECTION, listSelections, loadSelectionParticipants } from "../selection.ts";
 import { formatSummary } from "../summary.ts";
 import {
@@ -15,16 +23,15 @@ import {
   matchFilePath,
   nextFreeMatchId,
   serializeMatch,
-  writeFileAtomic,
+  writeNewFileAtomic,
 } from "../write.ts";
 
 // `iamigo generate`: joga uma partida de verdade e grava `<out>/<id>.json` (SPEC §7, §11, §12).
 // Tudo ou nada: só grava quando a partida termina (`match_finished`).
 
-export const API_KEY_ENV = "OPENCODE_API_KEY";
 export const DEFAULT_OUT = "matches";
-const REDACTED = "[chave omitida]";
-const MIN_SECRET_LENGTH = 8;
+/** Tentativas de achar um id livre na hora de gravar (o arquivo pode surgir no meio). */
+const MAX_WRITE_ATTEMPTS = 100;
 
 export const GENERATE_USAGE = `Uso: pnpm iamigo generate [opções]
 
@@ -163,15 +170,8 @@ function whenAborted(signal: AbortSignal | undefined): Promise<typeof ABORTED> {
 export async function generate(argv: readonly string[], deps: CliDeps): Promise<number> {
   // Chave: só do ambiente. Nunca é impressa nem gravada; toda saída deste comando passa por
   // `redact`, por garantia (inclusive erros de uso que repetem o que foi digitado).
-  const rawKey = deps.env[API_KEY_ENV] ?? "";
-  const apiKey = rawKey.trim();
-  // Chaves de verdade são longas; com um valor curto demais, apagar cada ocorrência estragaria
-  // a saída sem proteger nada.
-  const secrets = [...new Set([rawKey, apiKey])].filter(
-    (secret) => secret.length >= MIN_SECRET_LENGTH,
-  );
-  const redact = (text: string): string =>
-    secrets.reduce((result, secret) => result.split(secret).join(REDACTED), text);
+  const apiKey = (deps.env[API_KEY_ENV] ?? "").trim();
+  const { redact, containsSecret } = createRedactor(deps.env);
   const out = (text: string): void => deps.stdout(redact(text));
   const err = (text: string): void => deps.stderr(redact(text));
 
@@ -290,28 +290,39 @@ export async function generate(argv: readonly string[], deps: CliDeps): Promise<
 
   try {
     // Outro processo pode ter criado o arquivo durante a partida: nunca sobrescreve, e a partida
-    // (já paga) vai para o próximo id livre.
-    const id = nextFreeMatchId(target.outDir, match.id);
-    if (id !== match.id) {
-      err(`O id ${match.id} foi ocupado durante a partida; gravando como ${id}.\n`);
-      match = parseMatch({ ...match, id });
-    } else {
-      match = parseMatch(match);
+    // (já paga) vai para o próximo id livre. A gravação também recusa destino existente, então
+    // um arquivo que surja entre a escolha do id e a gravação leva ao id seguinte.
+    const original = match.id;
+    for (let attempt = 1; ; attempt += 1) {
+      const id = nextFreeMatchId(target.outDir, original);
+      const final = parseMatch(id === original ? match : { ...match, id });
+      const content = serializeMatch(final);
+      if (containsSecret(content)) {
+        err("A partida contém o valor da chave; por segurança, nada foi gravado.\n");
+        return EXIT_FAILED;
+      }
+      const file = matchFilePath(target.outDir, id);
+      try {
+        writeNewFileAtomic(file, content);
+      } catch (error) {
+        if (isAlreadyExists(error) && attempt < MAX_WRITE_ATTEMPTS) continue;
+        throw error;
+      }
+      if (id !== original) {
+        err(`O id ${original} foi ocupado durante a partida; gravada como ${id}.\n`);
+      }
+      const wallMs = deps.now().getTime() - started.getTime();
+      out(`${formatSummary({ match: final, file: displayPath(file, deps.cwd), wallMs })}\n`);
+      return EXIT_OK;
     }
-    const content = serializeMatch(match);
-    if (secrets.some((secret) => content.includes(secret))) {
-      err("A partida contém o valor da chave; por segurança, nada foi gravado.\n");
-      return EXIT_FAILED;
-    }
-    const file = matchFilePath(target.outDir, id);
-    writeFileAtomic(file, content);
-    const wallMs = deps.now().getTime() - started.getTime();
-    out(`${formatSummary({ match, file: displayPath(file, deps.cwd), wallMs })}\n`);
-    return EXIT_OK;
   } catch (error) {
     err(`Não foi possível gravar a partida: ${errorMessage(error)}\n`);
     return EXIT_FAILED;
   }
+}
+
+function isAlreadyExists(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === "EEXIST";
 }
 
 function errorMessage(error: unknown): string {

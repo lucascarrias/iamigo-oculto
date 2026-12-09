@@ -71,9 +71,10 @@ describe("iamigo generate: partida completa com provedor falso", () => {
       `Gerando a partida ${DEFAULT_ID}: Clássica 8, 3 participantes, semente "semente-sorteada".`,
     );
     expect(lines[1]).toBe("Modelos: kimi (kimi-k3), gpt (gpt-5.5), glm (glm-5.3)");
-    expect(lines[2]).toMatch(/^presentes escolhidos \(3\/3\) · US\$ 0,00$/);
+    // 3 × US$ 0,0013: abaixo de um centavo, com quatro casas.
+    expect(lines[2]).toBe("presentes escolhidos (3/3) · US$ 0,0039");
     expect(lines).toContainEqual(
-      expect.stringMatching(/^turno 1\/3 · dica 1 · \d\/2 acertos · US\$ \d+,\d\d$/),
+      expect.stringMatching(/^turno 1\/3 · dica 1 · \d\/2 acertos · US\$ \d+,\d+$/),
     );
     expect(lines).toContainEqual(expect.stringMatching(/^turno 3\/3 concluído · US\$ /));
     const { match } = readMatch(h.dir, DEFAULT_ID);
@@ -107,6 +108,30 @@ describe("iamigo generate: partida completa com provedor falso", () => {
     ]);
     expect(readFileSync(join(h.dir, "matches", `${DEFAULT_ID}.json`), "utf8")).toBe("ocupado");
     expect(readMatch(h.dir, `${DEFAULT_ID}-3`).match.id).toBe(`${DEFAULT_ID}-3`);
+  });
+
+  it("id ocupado durante a partida: grava com -2, sem tocar no original", async () => {
+    const h = harness({
+      provider: createFakeProvider({
+        intercept: ({ index }) => {
+          if (index === 5) {
+            mkdirSync(join(h.dir, "matches"), { recursive: true });
+            writeFileSync(join(h.dir, "matches", `${DEFAULT_ID}.json`), "de outro processo");
+          }
+          return undefined;
+        },
+      }),
+    });
+    expect(await main(["generate", "--participants", "3"], h.deps)).toBe(0);
+    expect(h.files()).toEqual([`${DEFAULT_ID}-2.json`, `${DEFAULT_ID}.json`]);
+    expect(readFileSync(join(h.dir, "matches", `${DEFAULT_ID}.json`), "utf8")).toBe(
+      "de outro processo",
+    );
+    expect(readMatch(h.dir, `${DEFAULT_ID}-2`).match.id).toBe(`${DEFAULT_ID}-2`);
+    expect(h.stderr()).toContain(
+      `O id ${DEFAULT_ID} foi ocupado durante a partida; gravada como ${DEFAULT_ID}-2.`,
+    );
+    expect(h.stdout()).toContain(`Partida gravada em matches/${DEFAULT_ID}-2.json`);
   });
 
   it("aceita --id e --out", async () => {
@@ -252,6 +277,30 @@ describe("iamigo generate: chave", () => {
     expect(h.files()).toEqual([]);
     expect(h.stdout()).not.toContain(key);
     expect(h.stderr()).not.toContain(key);
+  });
+
+  it("chave com aspas e acento usada como semente: nada é gravado nem impresso", async () => {
+    // No JSON a aspa vira \" : a conferência também procura a forma escapada.
+    const key = 'sk-"aspas"-e-ç-çã-0123';
+    const h = harness({ provider: createFakeProvider(), env: { OPENCODE_API_KEY: key } });
+    expect(await main(["generate", "--participants", "3", "--seed", key], h.deps)).toBe(1);
+    expect(h.files()).toEqual([]);
+    expect(h.stderr()).toContain("nada foi gravado");
+    for (const text of [h.stdout(), h.stderr()]) {
+      expect(text).not.toContain(key);
+      expect(text).not.toContain(JSON.stringify(key).slice(1, -1));
+    }
+  });
+
+  it("lacuna aceita: chaves com menos de 6 caracteres não são apagadas da saída", async () => {
+    // Chaves de verdade são longas; apagar um texto curto em toda a saída a estragaria.
+    const short = harness({ provider: createFakeProvider(), env: { OPENCODE_API_KEY: "abcde" } });
+    expect(await main(["generate", "--selection", "abcde"], short.deps)).toBe(2);
+    expect(short.stderr()).toContain('"abcde"');
+    const six = harness({ provider: createFakeProvider(), env: { OPENCODE_API_KEY: "abcdef" } });
+    expect(await main(["generate", "--selection", "abcdef"], six.deps)).toBe(2);
+    expect(six.stderr()).not.toContain("abcdef");
+    expect(six.stderr()).toContain("[chave omitida]");
   });
 
   it("a chave usada como semente não é impressa nem gravada", async () => {

@@ -3,11 +3,16 @@ import type { MatchEvent } from "@iamigo/engine";
 // Progresso da partida: uma linha por marco (presentes, cada dica pontuada, cada turno
 // concluído, fim), com o custo acumulado dos eventos vistos até ali.
 
-/** Valor em dólar no formato brasileiro: `US$ 0,54` (duas casas, vírgula decimal). */
+/**
+ * Valor em dólar no formato brasileiro: `US$ 0,54` (duas casas, vírgula decimal). Abaixo de
+ * um centavo, quatro casas (`US$ 0,0013`), para o começo da partida não parecer de graça.
+ */
 export function formatUsd(value: number): string {
-  const [integer = "0", cents = "00"] = Math.abs(value).toFixed(2).split(".");
-  const sign = value < 0 && Number(`${integer}.${cents}`) > 0 ? "-" : "";
-  return `${sign}US$ ${groupThousands(integer)},${cents}`;
+  const absolute = Math.abs(value);
+  const digits = absolute > 0 && absolute < 0.01 ? 4 : 2;
+  const [integer = "0", decimals = ""] = absolute.toFixed(digits).split(".");
+  const sign = value < 0 && Number(`${integer}.${decimals}`) > 0 ? "-" : "";
+  return `${sign}US$ ${groupThousands(integer)},${decimals}`;
 }
 
 /** Inteiro com separador de milhar brasileiro: `155123` → `155.123`. */

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { main, randomSeed, USAGE } from "../src/main.ts";
 import { listSelections } from "../src/selection.ts";
-import { harness, tempDir } from "./helpers.ts";
+import { createFakeProvider } from "./fake-provider.ts";
+import { harness, SENTINEL_KEY, tempDir } from "./helpers.ts";
 
 describe("iamigo", () => {
   for (const argv of [[], ["--help"], ["help"]]) {
@@ -13,6 +14,17 @@ describe("iamigo", () => {
       expect(h.stdout()).toBe(`${USAGE}\n`);
     });
   }
+
+  it("erro inesperado: sai com 1, sem rejeitar e sem vazar a chave", async () => {
+    const h = harness({ provider: createFakeProvider() });
+    h.deps.randomSeed = () => {
+      throw new Error(`EACCES perto de ${SENTINEL_KEY}`);
+    };
+    expect(await main(["generate", "--participants", "3"], h.deps)).toBe(1);
+    expect(h.stderr()).toBe("Erro inesperado: EACCES perto de [chave omitida]\n");
+    expect(h.stdout()).toBe("");
+    expect(h.files()).toEqual([]);
+  });
 
   it("comando desconhecido sai com 2", async () => {
     const h = harness({});

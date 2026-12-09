@@ -7,6 +7,7 @@ import {
   matchFilePath,
   nextFreeMatchId,
   writeFileAtomic,
+  writeNewFileAtomic,
 } from "../src/write.ts";
 import { tempDir } from "./helpers.ts";
 
@@ -50,5 +51,24 @@ describe("writeFileAtomic", () => {
     expect(() => writeFileAtomic(join(dir, "x.json"), "novo")).toThrow();
     expect(readdirSync(dir)).toEqual(["x.json"]);
     expect(existsSync(join(dir, "x.json", "dentro"))).toBe(true);
+  });
+});
+
+describe("writeNewFileAtomic", () => {
+  it("cria a pasta e grava sem deixar temporários", () => {
+    const dir = join(tempDir(), "a");
+    writeNewFileAtomic(join(dir, "x.json"), "conteúdo\n");
+    expect(readFileSync(join(dir, "x.json"), "utf8")).toBe("conteúdo\n");
+    expect(readdirSync(dir)).toEqual(["x.json"]);
+  });
+
+  it("nunca substitui um destino existente e apaga o temporário", () => {
+    const dir = tempDir();
+    writeFileSync(join(dir, "x.json"), "original");
+    expect(() => writeNewFileAtomic(join(dir, "x.json"), "novo")).toThrow(
+      expect.objectContaining({ code: "EEXIST" }),
+    );
+    expect(readFileSync(join(dir, "x.json"), "utf8")).toBe("original");
+    expect(readdirSync(dir)).toEqual(["x.json"]);
   });
 });

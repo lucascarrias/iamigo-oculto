@@ -20,6 +20,9 @@ export type CliDeps = {
   signal?: AbortSignal;
 };
 
+/** A chave do OpenCode Zen vem só desta variável de ambiente. */
+export const API_KEY_ENV = "OPENCODE_API_KEY";
+
 export const EXIT_OK = 0;
 export const EXIT_FAILED = 1;
 export const EXIT_USAGE = 2;

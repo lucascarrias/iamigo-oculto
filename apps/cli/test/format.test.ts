@@ -19,7 +19,9 @@ describe("formatação", () => {
   it("formata dólares no padrão brasileiro", () => {
     expect(formatUsd(0.5394)).toBe("US$ 0,54");
     expect(formatUsd(0)).toBe("US$ 0,00");
-    expect(formatUsd(0.004)).toBe("US$ 0,00");
+    expect(formatUsd(0.004)).toBe("US$ 0,0040");
+    expect(formatUsd(0.0013)).toBe("US$ 0,0013");
+    expect(formatUsd(0.01)).toBe("US$ 0,01");
     expect(formatUsd(1234.5)).toBe("US$ 1.234,50");
   });
 
@@ -44,7 +46,7 @@ describe("progresso", () => {
     const lines = createProgress().push(match.events);
     const rounds = match.events.filter((e) => e.type === "round_scored").length;
     expect(lines).toHaveLength(1 + rounds + 8 + 1);
-    expect(lines[0]).toMatch(/^presentes escolhidos \(8\/8\) · US\$ \d+,\d\d$/);
+    expect(lines[0]).toMatch(/^presentes escolhidos \(8\/8\) · US\$ \d+,\d+$/);
     expect(lines[1]).toMatch(/^turno 1\/8 · dica 1 · \d\/7 acertos · US\$ /);
     expect(lines.filter((line) => / concluído · /.test(line))).toHaveLength(8);
     expect(lines.at(-1)).toBe(`partida concluída · ${formatUsd(total)}`);

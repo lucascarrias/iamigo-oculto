@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, linkSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Match, matchIdSchema } from "@iamigo/engine";
 
@@ -40,8 +40,9 @@ export function nextFreeMatchId(outDir: string, base: string): string {
 }
 
 /**
- * Escrita atômica: arquivo temporário na mesma pasta e `rename` por cima do destino. Cria a
- * pasta se preciso; em caso de erro, o temporário é apagado.
+ * Escrita atômica que substitui o destino: arquivo temporário na mesma pasta e `rename` por
+ * cima. Cria a pasta se preciso; em caso de erro, o temporário é apagado. (Para o índice, no
+ * M4-02; partidas usam `writeNewFileAtomic`.)
  */
 export function writeFileAtomic(file: string, content: string): void {
   mkdirSync(dirname(file), { recursive: true });
@@ -52,5 +53,21 @@ export function writeFileAtomic(file: string, content: string): void {
   } catch (error) {
     rmSync(temporary, { force: true });
     throw error;
+  }
+}
+
+/**
+ * Escrita atômica que nunca substitui: grava um temporário na mesma pasta e o liga ao destino
+ * com `link`, que falha com `EEXIST` se o destino já existe (sem a janela entre conferir e
+ * gravar). O temporário é apagado em todos os casos. Usada para as partidas.
+ */
+export function writeNewFileAtomic(file: string, content: string): void {
+  mkdirSync(dirname(file), { recursive: true });
+  const temporary = `${file}.${randomBytes(6).toString("hex")}.tmp`;
+  try {
+    writeFileSync(temporary, content, { encoding: "utf8", flag: "wx" });
+    linkSync(temporary, file);
+  } finally {
+    rmSync(temporary, { force: true });
   }
 }
