@@ -6,6 +6,7 @@
 import { randomBytes } from "node:crypto";
 import { createZenProvider } from "@iamigo/providers/zen";
 import { generate } from "./commands/generate.ts";
+import { indexCommand } from "./commands/index.ts";
 import { type CliDeps, EXIT_FAILED, EXIT_OK, EXIT_USAGE } from "./deps.ts";
 import { createRedactor } from "./redact.ts";
 import { DEFAULT_DOSSIERS_DIR } from "./selection.ts";
@@ -16,6 +17,7 @@ export const USAGE = `Uso: pnpm iamigo <comando> [opções]
 
 Comandos:
   generate    joga uma partida entre modelos e grava o JSON em matches/
+  index       reconstrói matches/index.json a partir das partidas da pasta
 
 Use "pnpm iamigo <comando> --help" para ver as opções de cada comando.`;
 
@@ -37,6 +39,7 @@ async function dispatch(argv: readonly string[], deps: CliDeps): Promise<number>
     return EXIT_OK;
   }
   if (command === "generate") return generate(rest, deps);
+  if (command === "index") return indexCommand(rest, deps);
   deps.stderr(`Comando desconhecido: ${command}\n\n${USAGE}\n`);
   return EXIT_USAGE;
 }
