@@ -201,7 +201,10 @@ interface MatchMachine<P> {
 }
 
 function createMatchMachine<P>(config: MatchConfig<P>): MatchMachine<P>
-function runMatch<P>(config: MatchConfig<P> & { players: readonly Player<P>[] }): Promise<Match>
+function runMatch<P>(config: MatchConfig<P> & {
+  players: readonly Player<P>[]
+  onEvents?: (events: readonly MatchEvent[]) => void        // progresso, opcional
+}): Promise<Match>
 ```
 
 `createMatchMachine` é o núcleo síncrono: `pending()` devolve os pedidos do momento atual, cada
@@ -212,6 +215,12 @@ gera erro e a partida não avança; palpite com alvo fora dos candidatos não é
 entrega as respostas e devolve `toMatch()` ao fim. Quem emite os eventos é sempre a máquina, na
 ordem dos assentos, e não na ordem em que os jogadores respondem. `pending()` e `events`
 devolvem cópias, então alterá-las não afeta a partida.
+
+`onEvents` (opcional) acompanha o progresso: `runMatch` o chama uma vez com os eventos da
+criação (`match_started` e `draw_completed`) e depois uma vez a cada lote que a máquina aceitou,
+com cópias dos eventos novos, na ordem do log. Cada evento chega exatamente uma vez e nunca
+antes de a máquina validá-lo. Um erro lançado pelo callback interrompe a partida e é o erro
+devolvido por `runMatch`. Sem `onEvents`, nada muda.
 
 O `value` de cada resposta tem o formato da ação: `chooseGift` é `{ name, line }`; `giveHint` é
 um texto (§8); `guess` é `{ target, quip? }`; `thank` é um texto. Um `value` que foge disso,
