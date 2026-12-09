@@ -422,6 +422,23 @@ describe("iamigo report", () => {
     expect(parsed.total.costUsd).toBeCloseTo(0.5394642899999996, 10);
   });
 
+  it("id repetido: vale o arquivo <id>.json, mesmo que outro venha antes na ordem", async () => {
+    const cheap = JSON.parse(classicaText) as {
+      events: { meta?: { usage?: { costUsd?: number } } }[];
+    };
+    for (const event of cheap.events) if (event.meta?.usage) event.meta.usage.costUsd = 0;
+    const h = setup({
+      "llm-classica-8 copy.json": JSON.stringify(cheap),
+      "llm-classica-8.json": classicaText,
+    });
+    expect(await main(["report", "--json"], h.deps)).toBe(0);
+    const parsed = JSON.parse(h.stdout()) as Report;
+    expect(parsed.total.matches).toBe(1);
+    expect(parsed.total.costUsd).toBeCloseTo(0.5394642899999996, 10);
+    expect(h.stderr()).toContain("Aviso: llm-classica-8 copy.json ignorado");
+    expect(h.stderr()).not.toContain("Aviso: llm-classica-8.json");
+  });
+
   it("pasta vazia ou inexistente: mensagem amigável, código 0", async () => {
     const empty = setup({});
     expect(await report([], empty.deps)).toBe(0);

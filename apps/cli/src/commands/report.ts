@@ -58,7 +58,8 @@ function readMatches(dir: string, warn: (text: string) => void): Match[] | undef
   if (!stat.isDirectory())
     throw new UsageError(`--dir aponta para um arquivo, não para uma pasta: ${dir}`);
   const matches: Match[] = [];
-  const seen = new Map<string, string>();
+  // id → arquivo escolhido e posição em `matches`.
+  const seen = new Map<string, { name: string; index: number }>();
   const files = readdirSync(dir)
     .filter((name) => name.endsWith(".json") && name !== "index.json")
     .sort();
@@ -67,10 +68,18 @@ function readMatches(dir: string, warn: (text: string) => void): Match[] | undef
       const match = parseMatch(JSON.parse(readFileSync(join(dir, name), "utf8")));
       const first = seen.get(match.id);
       if (first !== undefined) {
-        warn(`Aviso: ${name} ignorado (o id "${match.id}" já foi lido em ${first}).\n`);
+        // Em id repetido, vale o arquivo `<id>.json` (o único que `iamigo index` aceita),
+        // em qualquer ordem; sem ele, vale o primeiro na ordem dos nomes.
+        if (name === `${match.id}.json`) {
+          warn(`Aviso: ${first.name} ignorado (o id "${match.id}" já foi lido em ${name}).\n`);
+          matches[first.index] = match;
+          seen.set(match.id, { name, index: first.index });
+        } else {
+          warn(`Aviso: ${name} ignorado (o id "${match.id}" já foi lido em ${first.name}).\n`);
+        }
         continue;
       }
-      seen.set(match.id, name);
+      seen.set(match.id, { name, index: matches.length });
       matches.push(match);
     } catch (error) {
       const reason =
