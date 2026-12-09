@@ -40,6 +40,24 @@ describe("buildIndex", () => {
     expect(Object.keys(entry?.participants[0] ?? {})).toEqual(["id", "name"]);
   });
 
+  it("cor fora de #RRGGBB: pula só essa partida, com aviso que nomeia o arquivo", () => {
+    const dir = tempDir();
+    put(dir, "ok.json");
+    const participants = base.participants.map((p: object) => ({ ...p, color: "red" }));
+    put(dir, "vermelha.json", { participants });
+    const { index, warnings } = buildIndex(dir);
+    expect(index.matches.map((m) => m.id)).toEqual(["ok"]);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('"vermelha.json"');
+  });
+
+  it("datas com precisões diferentes ordenam pelo instante", () => {
+    const dir = tempDir();
+    put(dir, "a.json", { createdAt: "2026-01-01T00:00:00Z" });
+    put(dir, "b.json", { createdAt: "2026-01-01T00:00:00.500Z" });
+    expect(buildIndex(dir).index.matches.map((m) => m.id)).toEqual(["b", "a"]);
+  });
+
   it("ignora index.json e avisa de arquivos inválidos, sem lançar", () => {
     const dir = tempDir();
     put(dir, "ok.json");
@@ -114,13 +132,20 @@ describe("iamigo index", () => {
       matches: [],
     });
     expect(h.stdout()).toContain("(0 partidas)");
+    expect(h.stderr()).toContain("A pasta não existia");
   });
 
   it("flag desconhecida: uso, código 2, nada gravado", async () => {
     const h = harness({});
     expect(await main(["index", "--nada"], h.deps)).toBe(2);
-    expect(h.stderr()).toContain("Opção inválida: --nada");
+    expect(h.stderr()).toContain("Opção desconhecida: --nada");
     expect(h.files()).toEqual([]);
+  });
+
+  it("--out sem valor: mesma mensagem do generate", async () => {
+    const h = harness({});
+    expect(await main(["index", "--out"], h.deps)).toBe(2);
+    expect(h.stderr()).toContain("A opção --out está sem valor");
   });
 
   it("--help e --out apontando para arquivo", async () => {

@@ -1,9 +1,10 @@
 import { statSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { type Match, type MatchEvent, parseMatch, runMatch } from "@iamigo/engine";
 import { createLlmPlayer } from "@iamigo/players";
 import { type LlmProvider, ProviderError } from "@iamigo/providers";
+import { displayPath, translateParseError } from "../cli-utils.ts";
 import {
   API_KEY_ENV,
   type CliDeps,
@@ -84,32 +85,6 @@ function parseGenerateArgs(argv: readonly string[]): GenerateValues {
   } catch (error) {
     throw new UsageError(translateParseError(error));
   }
-}
-
-/** Mensagens do `parseArgs` (em inglês) em português. */
-function translateParseError(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
-  const code = (error as { code?: unknown } | null)?.code;
-  const quoted = /'([^' ]+)/.exec(message)?.[1];
-  switch (code) {
-    case "ERR_PARSE_ARGS_UNKNOWN_OPTION":
-      return `Opção desconhecida: ${quoted ?? message}`;
-    case "ERR_PARSE_ARGS_UNEXPECTED_POSITIONAL":
-      return `Argumento inesperado: ${quoted ?? message}`;
-    case "ERR_PARSE_ARGS_INVALID_OPTION_VALUE":
-      return (
-        `A opção ${quoted ?? ""} está sem valor ou com um valor inválido ` +
-        '(para um valor que começa com "-", use --opção=valor).'
-      );
-    default:
-      return `Opções inválidas: ${message}`;
-  }
-}
-
-/** Caminho relativo à pasta atual quando o arquivo está dentro dela; senão, absoluto. */
-function displayPath(file: string, cwd: string): string {
-  const path = relative(cwd, file);
-  return path === "" || path.startsWith("..") ? file : path;
 }
 
 function parseCount(text: string | undefined): number | undefined {
@@ -322,7 +297,7 @@ export async function generate(argv: readonly string[], deps: CliDeps): Promise<
       } catch (error) {
         err(
           `AVISO: a partida foi gravada, mas não foi possível atualizar o índice ` +
-            `(${errorMessage(error)}). Rode "pnpm iamigo index" para reconstruí-lo.\n`,
+            `(${errorMessage(error)}). Rode "${indexHint(target.outDir, deps.cwd)}" para reconstruí-lo.\n`,
         );
       }
       return EXIT_OK;
@@ -331,6 +306,14 @@ export async function generate(argv: readonly string[], deps: CliDeps): Promise<
     err(`Não foi possível gravar a partida: ${errorMessage(error)}\n`);
     return EXIT_FAILED;
   }
+}
+
+/** Comando que reconstrói o índice; repete `--out` quando a pasta não é a padrão. */
+function indexHint(outDir: string, cwd: string): string {
+  const shown = displayPath(outDir, cwd);
+  return shown === DEFAULT_OUT
+    ? "pnpm iamigo index"
+    : `pnpm iamigo index --out ${JSON.stringify(shown)}`;
 }
 
 function isAlreadyExists(error: unknown): boolean {

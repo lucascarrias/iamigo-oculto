@@ -421,13 +421,22 @@ describe("iamigo generate: índice", () => {
     expect(h.files().some((f) => f.endsWith(".tmp"))).toBe(false);
   });
 
+  it("falha no índice com --out: a dica repete --out", async () => {
+    const h = harness({ provider: createFakeProvider() });
+    mkdirSync(join(h.dir, "saida", "index.json"), { recursive: true });
+    expect(
+      await main(["generate", "--participants", "3", "--quiet", "--out", "saida"], h.deps),
+    ).toBe(0);
+    expect(h.stderr()).toContain('pnpm iamigo index --out "saida"');
+  });
+
   it("falha no índice: a partida fica, sai com 0 e avisa no stderr", async () => {
     const h = harness({ provider: createFakeProvider() });
     mkdirSync(join(h.dir, "matches", "index.json"), { recursive: true });
     expect(await main(["generate", "--participants", "3", "--quiet"], h.deps)).toBe(0);
     expect(readMatch(h.dir, DEFAULT_ID).match.id).toBe(DEFAULT_ID);
     expect(h.stderr()).toContain("a partida foi gravada, mas não foi possível atualizar o índice");
-    expect(h.stderr()).toContain("pnpm iamigo index");
+    expect(h.stderr()).toContain('"pnpm iamigo index"');
     expect(h.stdout()).not.toContain("Índice atualizado");
     expect(h.files().some((f) => f.endsWith(".tmp"))).toBe(false);
   });

@@ -1,6 +1,7 @@
 import { statSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { displayPath, translateParseError } from "../cli-utils.ts";
 import { type CliDeps, EXIT_FAILED, EXIT_OK, EXIT_USAGE } from "../deps.ts";
 import { writeIndex } from "../index-file.ts";
 import { createRedactor } from "../redact.ts";
@@ -19,11 +20,6 @@ Reconstrói <out>/index.json a partir das partidas (<id>.json) da pasta.
 Arquivos inválidos são ignorados, com um aviso. Códigos de saída: 0 índice gravado,
 1 falha ao gravar, 2 erro de uso.`;
 
-function displayPath(file: string, cwd: string): string {
-  const path = relative(cwd, file);
-  return path === "" || path.startsWith("..") ? file : path;
-}
-
 export async function indexCommand(argv: readonly string[], deps: CliDeps): Promise<number> {
   const { redact } = createRedactor(deps.env);
   const out = (text: string): void => deps.stdout(redact(text));
@@ -38,9 +34,7 @@ export async function indexCommand(argv: readonly string[], deps: CliDeps): Prom
       allowPositionals: false,
     }));
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    const quoted = /'([^' ]+)/.exec(message)?.[1] ?? message;
-    err(`Opção inválida: ${quoted}\n\nVeja: pnpm iamigo index --help\n`);
+    err(`${translateParseError(error)}\n\nVeja: pnpm iamigo index --help\n`);
     return EXIT_USAGE;
   }
   if (values.help === true) {
@@ -54,7 +48,9 @@ export async function indexCommand(argv: readonly string[], deps: CliDeps): Prom
     return EXIT_USAGE;
   }
   try {
+    const existed = stat !== undefined;
     const { index, warnings, file } = writeIndex(outDir);
+    if (!existed) err("A pasta não existia; índice vazio criado.\n");
     for (const warning of warnings) err(`${warning}\n`);
     out(`Índice atualizado: ${displayPath(file, deps.cwd)} (${index.matches.length} partidas)\n`);
     return EXIT_OK;
