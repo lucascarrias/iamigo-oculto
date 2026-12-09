@@ -535,3 +535,121 @@ describe("runMatch: chamadas e erros", () => {
       });
   });
 });
+
+describe("runMatch: onEvents", () => {
+  // Joga com `onEvents` e guarda cada lote recebido.
+  async function playWithProgress(n: number, plans: readonly TurnPlan[]) {
+    const config = makeConfig(n);
+    const batches: MatchEvent[][] = [];
+    const match = await runMatch({
+      ...config,
+      players: scriptedPlayers(config, buildScripts(config, plans)),
+      onEvents: (events) => {
+        batches.push([...events]);
+      },
+    });
+    return { match, batches };
+  }
+
+  it("entrega cada evento uma vez, na ordem, começando pelos da criação", async () => {
+    const plans: TurnPlan[] = [{ rounds: 2 }, { rounds: 3, fullHit: false }];
+    const { match, batches } = await playWithProgress(5, plans);
+    expect(batches.flat()).toEqual(match.events);
+    expect(batches[0]?.map((e) => e.type)).toEqual(["match_started", "draw_completed"]);
+    expect(batches[1]?.map((e) => e.type)).toEqual([
+      ...Array(5).fill("gift_chosen"),
+      "turn_started",
+    ]);
+    expect(batches.every((batch) => batch.length > 0)).toBe(true);
+  });
+
+  it("é chamado uma vez na criação e uma vez por lote respondido", async () => {
+    const plans: TurnPlan[] = [{ rounds: 2 }, { rounds: 3, fullHit: false }];
+    const { match, batches } = await playWithProgress(5, plans);
+    const hints = ofType(match.events, "hint_given").length;
+    const turns = ofType(match.events, "turn_started").length;
+    // Criação + presentes + (dica + palpites) por dica + agradecimento por turno.
+    expect(batches).toHaveLength(1 + 1 + 2 * hints + turns);
+    expect(batches.at(-1)?.at(-1)?.type).toBe("match_finished");
+  });
+
+  it("não muda a partida quando ausente ou presente", async () => {
+    const plans: TurnPlan[] = [{ rounds: 3 }];
+    const { match } = await playWithProgress(6, plans);
+    expect(match).toEqual(await play(6, plans));
+  });
+
+  it("entrega cópias: alterar os eventos recebidos não afeta a partida", async () => {
+    const config = makeConfig(4);
+    const reference = await play(4, []);
+    const match = await runMatch({
+      ...config,
+      players: scriptedPlayers(config, buildScripts(config, [])),
+      onEvents: (events) => {
+        corrupt(events);
+      },
+    });
+    expect(match).toEqual(reference);
+  });
+
+  it("só entrega eventos de lotes aceitos pela máquina", async () => {
+    const config = makeConfig(4);
+    const players = scriptedPlayers(config, buildScripts(config, []));
+    const presenter = cycleOf(config)[0] as ParticipantId;
+    const index = seatingOf(config).indexOf(presenter);
+    const original = players[index] as Player<Profile>;
+    // Dica fora do contrato (sem o prefixo): a máquina recusa o lote.
+    players[index] = { ...original, giveHint: async () => ({ value: "dica sem prefixo" }) };
+    const received: MatchEvent[] = [];
+    await expect(
+      runMatch({ ...config, players, onEvents: (events) => received.push(...events) }),
+    ).rejects.toThrow();
+    expect(received.map((e) => e.type)).toEqual([
+      "match_started",
+      "draw_completed",
+      ...Array(4).fill("gift_chosen"),
+      "turn_started",
+    ]);
+    expect(received.map((e) => e.seq)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it("um erro no callback interrompe a partida com esse erro", async () => {
+    const config = makeConfig(4);
+    const counter = { calls: 0 };
+    const players = scriptedPlayers(config, buildScripts(config, [])).map((p) =>
+      counted(p, counter),
+    );
+    const failure = new Error("falha no progresso");
+    let calls = 0;
+    const run = runMatch({
+      ...config,
+      players,
+      onEvents: () => {
+        calls += 1;
+        if (calls === 2) throw failure;
+      },
+    });
+    await expect(run).rejects.toBe(failure);
+    // Parou depois do lote de presentes: nenhum jogador foi chamado de novo.
+    expect(counter.calls).toBe(4);
+  });
+
+  it("um erro na primeira chamada impede qualquer chamada aos jogadores", async () => {
+    const config = makeConfig(4);
+    const counter = { calls: 0 };
+    const players = scriptedPlayers(config, buildScripts(config, [])).map((p) =>
+      counted(p, counter),
+    );
+    const failure = new Error("falha logo de início");
+    await expect(
+      runMatch({
+        ...config,
+        players,
+        onEvents: () => {
+          throw failure;
+        },
+      }),
+    ).rejects.toBe(failure);
+    expect(counter.calls).toBe(0);
+  });
+});

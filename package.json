@@ -10,6 +10,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
+    "iamigo": "node apps/cli/src/main.ts",
     "dossiers:check": "node packages/dossiers/src/check.ts",
     "cassettes:record": "node scripts/record-cassette.ts",
     "prepare": "lefthook install"

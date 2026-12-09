@@ -1,7 +1,7 @@
 import { PlayerContractError, PlayerSetupError } from "./errors.ts";
 import type { ActionAnswer, ActionRequest, GuessValue, MatchConfig } from "./machine.ts";
 import { createMatchMachine } from "./machine.ts";
-import type { EventMeta, Gift, Match, ParticipantId } from "./schema.ts";
+import type { EventMeta, Gift, Match, MatchEvent, ParticipantId } from "./schema.ts";
 import type { GiftView, GuessView, HintView, PlayerView, ThanksView } from "./views.ts";
 
 // Envelope de toda resposta: quem não é LLM (como o ScriptedPlayer) não devolve `meta`.
@@ -15,7 +15,13 @@ export interface Player<P> {
   thank(view: ThanksView<P>): Promise<Answer<string>>;
 }
 
-export type RunMatchConfig<P> = MatchConfig<P> & { players: readonly Player<P>[] };
+export type RunMatchConfig<P> = MatchConfig<P> & {
+  players: readonly Player<P>[];
+  // Progresso (opcional): recebe cópias dos eventos novos, na ordem, cada evento uma vez só e só
+  // depois de a máquina aceitá-los. A primeira chamada traz os eventos da criação. Um erro lançado
+  // aqui interrompe a partida e é o erro de `runMatch`.
+  onEvents?: (events: readonly MatchEvent[]) => void;
+};
 
 // Confere que há exatamente um jogador para cada participante, antes de qualquer chamada.
 function playersById<P>(
@@ -66,19 +72,31 @@ async function ask<P>(player: Player<P>, req: ActionRequest<P>): Promise<ActionA
 // Laço assíncrono sobre a máquina: pede, chama os jogadores do lote em paralelo e responde.
 // Quem emite eventos é sempre a máquina, na ordem dos assentos.
 export async function runMatch<P>(config: RunMatchConfig<P>): Promise<Match> {
-  const { players, ...matchConfig } = config;
+  const { players, onEvents, ...matchConfig } = config;
   const machine = createMatchMachine(matchConfig);
   const byId = playersById(
     matchConfig.participants.map((participant) => participant.id),
     players,
   );
+  // Quantos eventos já foram entregues ao `onEvents`.
+  let delivered = 0;
+  const report = (): void => {
+    if (onEvents === undefined) return;
+    // `machine.events` já devolve uma cópia.
+    const fresh = machine.events.slice(delivered);
+    if (fresh.length === 0) return;
+    delivered += fresh.length;
+    onEvents(fresh);
+  };
 
+  report();
   while (!machine.finished) {
     const answers = await Promise.all(
       // `playersById` garante um jogador para cada participante.
       machine.pending().map((req) => ask(byId.get(req.participant) as Player<P>, req)),
     );
     machine.submit(answers);
+    report();
   }
   return machine.toMatch();
 }
