@@ -13,6 +13,7 @@ import {
   EXIT_USAGE,
 } from "../deps.ts";
 import { UsageError } from "../errors.ts";
+import { writeIndex } from "../index-file.ts";
 import { createProgress } from "../progress.ts";
 import { createRedactor } from "../redact.ts";
 import { DEFAULT_SELECTION, listSelections, loadSelectionParticipants } from "../selection.ts";
@@ -313,6 +314,17 @@ export async function generate(argv: readonly string[], deps: CliDeps): Promise<
       }
       const wallMs = deps.now().getTime() - started.getTime();
       out(`${formatSummary({ match: final, file: displayPath(file, deps.cwd), wallMs })}\n`);
+      // A partida já está gravada (e paga): falha no índice avisa, mas não muda o código de saída.
+      try {
+        const built = writeIndex(target.outDir);
+        for (const warning of built.warnings) err(`${warning}\n`);
+        out(`Índice atualizado: ${displayPath(built.file, deps.cwd)}\n`);
+      } catch (error) {
+        err(
+          `AVISO: a partida foi gravada, mas não foi possível atualizar o índice ` +
+            `(${errorMessage(error)}). Rode "pnpm iamigo index" para reconstruí-lo.\n`,
+        );
+      }
       return EXIT_OK;
     }
   } catch (error) {

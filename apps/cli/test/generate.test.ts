@@ -1,12 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Match, parseMatch } from "@iamigo/engine";
+import { type Match, parseMatch, parseMatchIndex } from "@iamigo/engine";
 import { ProviderError } from "@iamigo/providers";
 import { describe, expect, it } from "vitest";
 import { main } from "../src/main.ts";
 import { formatUsd } from "../src/progress.ts";
 import { createFakeProvider } from "./fake-provider.ts";
 import { DEFAULT_ID, harness, SENTINEL_KEY } from "./helpers.ts";
+
+const FIXTURES = join(import.meta.dirname, "..", "..", "..", "fixtures", "matches");
 
 const readMatch = (dir: string, id: string): { text: string; match: Match } => {
   const text = readFileSync(join(dir, "matches", `${id}.json`), "utf8");
@@ -34,7 +36,7 @@ describe("iamigo generate: partida completa com provedor falso", () => {
     const h = harness({ provider });
     const code = await main(["generate", "--participants", "3", "--seed", "semente-teste"], h.deps);
     expect(code).toBe(0);
-    expect(h.files()).toEqual([`${DEFAULT_ID}.json`]);
+    expect(h.files()).toEqual([`${DEFAULT_ID}.json`, "index.json"]);
     const { text, match } = readMatch(h.dir, DEFAULT_ID);
     expect(text).toBe(`${JSON.stringify(match, null, 2)}\n`);
     expect(match.id).toBe(DEFAULT_ID);
@@ -105,6 +107,7 @@ describe("iamigo generate: partida completa com provedor falso", () => {
       `${DEFAULT_ID}-2.json`,
       `${DEFAULT_ID}-3.json`,
       `${DEFAULT_ID}.json`,
+      "index.json",
     ]);
     expect(readFileSync(join(h.dir, "matches", `${DEFAULT_ID}.json`), "utf8")).toBe("ocupado");
     expect(readMatch(h.dir, `${DEFAULT_ID}-3`).match.id).toBe(`${DEFAULT_ID}-3`);
@@ -123,7 +126,7 @@ describe("iamigo generate: partida completa com provedor falso", () => {
       }),
     });
     expect(await main(["generate", "--participants", "3"], h.deps)).toBe(0);
-    expect(h.files()).toEqual([`${DEFAULT_ID}-2.json`, `${DEFAULT_ID}.json`]);
+    expect(h.files()).toEqual([`${DEFAULT_ID}-2.json`, `${DEFAULT_ID}.json`, "index.json"]);
     expect(readFileSync(join(h.dir, "matches", `${DEFAULT_ID}.json`), "utf8")).toBe(
       "de outro processo",
     );
@@ -395,5 +398,37 @@ describe("iamigo generate: erros de uso (código 2, sem provedor, sem arquivo)",
     const h = harness({ provider: createFakeProvider(), env: {} });
     expect(await main(["generate", "--participants", "2"], h.deps)).toBe(2);
     expect(h.stderr()).not.toContain("OPENCODE_API_KEY");
+  });
+});
+
+describe("iamigo generate: índice", () => {
+  const indexOf = (dir: string) =>
+    parseMatchIndex(JSON.parse(readFileSync(join(dir, "matches", "index.json"), "utf8")));
+
+  it("grava a partida e o índice, com a mais nova primeiro e uma partida antiga já existente", async () => {
+    const h = harness({ provider: createFakeProvider() });
+    mkdirSync(join(h.dir, "matches"));
+    const old = JSON.parse(readFileSync(join(FIXTURES, "llm-test-3.json"), "utf8"));
+    writeFileSync(
+      join(h.dir, "matches", "antiga.json"),
+      JSON.stringify({ ...old, id: "antiga", createdAt: "2020-01-01T00:00:00.000Z" }),
+    );
+    expect(await main(["generate", "--participants", "3", "--quiet"], h.deps)).toBe(0);
+    expect(h.files()).toEqual(["antiga.json", `${DEFAULT_ID}.json`, "index.json"]);
+    expect(indexOf(h.dir).matches.map((m) => m.id)).toEqual([DEFAULT_ID, "antiga"]);
+    expect(h.stdout()).toContain("Índice atualizado: matches/index.json\n");
+    expect(h.stderr()).toBe("");
+    expect(h.files().some((f) => f.endsWith(".tmp"))).toBe(false);
+  });
+
+  it("falha no índice: a partida fica, sai com 0 e avisa no stderr", async () => {
+    const h = harness({ provider: createFakeProvider() });
+    mkdirSync(join(h.dir, "matches", "index.json"), { recursive: true });
+    expect(await main(["generate", "--participants", "3", "--quiet"], h.deps)).toBe(0);
+    expect(readMatch(h.dir, DEFAULT_ID).match.id).toBe(DEFAULT_ID);
+    expect(h.stderr()).toContain("a partida foi gravada, mas não foi possível atualizar o índice");
+    expect(h.stderr()).toContain("pnpm iamigo index");
+    expect(h.stdout()).not.toContain("Índice atualizado");
+    expect(h.files().some((f) => f.endsWith(".tmp"))).toBe(false);
   });
 });
