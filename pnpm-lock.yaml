@@ -194,6 +194,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: 21.2.4
         version: 21.2.4
+      '@types/node':
+        specifier: 24.19.4
+        version: 24.19.4
       lefthook:
         specifier: 2.2.2
         version: 2.2.2

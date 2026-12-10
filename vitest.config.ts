@@ -5,6 +5,7 @@ export default defineConfig({
     projects: [
       { test: { name: "packages", root: "./packages" } },
       { test: { name: "apps", root: "./apps" } },
+      { test: { name: "scripts", root: "./scripts" } },
     ],
     passWithNoTests: true,
   },
