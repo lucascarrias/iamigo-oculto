@@ -9,10 +9,12 @@ import {
   guessResponseJsonSchema,
   guessResponseSchema,
   HINT_LADDER,
+  hintFacts,
   hintPrompt,
   hintResponseJsonSchema,
   hintResponseSchema,
   type Prompt,
+  stableHash,
   thanksPrompt,
   thanksResponseJsonSchema,
   thanksResponseSchema,
@@ -84,15 +86,19 @@ describe("escada das dicas", () => {
   });
 
   it.each([
-    [1, "obscure", "Nível desta dica: obscura"],
-    [2, "medium", "Nível desta dica: média"],
-    [3, "easy", "Nível desta dica: quase entregando"],
-  ] as const)("rodada %i oferece só os fatos %s do alvo", (round, level, instruction) => {
+    [1, "obscure", "Nível desta dica: obscura", 3],
+    [2, "medium", "Nível desta dica: média", 2],
+    [3, "easy", "Nível desta dica: quase entregando", 2],
+  ] as const)("rodada %i oferece só fatos %s do alvo", (round, level, instruction, count) => {
     const { user } = hintPrompt(hintView(snapshotSource(round - 1, round - 1), "gemini"));
     expect(user).toContain(instruction);
+    const offered = hintFacts(profiles.kimi, round, "gemini", "kimi");
+    expect(offered).toHaveLength(count);
     for (const fact of profiles.kimi.facts) {
-      if (fact.level === level) expect(user).toContain(fact.text);
-      else expect(user).not.toContain(fact.text);
+      if (offered.includes(fact.text)) {
+        expect(fact.level).toBe(level);
+        expect(user).toContain(fact.text);
+      } else expect(user).not.toContain(fact.text);
     }
     for (const roast of profiles.kimi.roast) expect(user).not.toContain(roast);
     if (round === 1) expect(user).not.toContain(profiles.kimi.persona);
@@ -120,6 +126,100 @@ describe("escada das dicas", () => {
     expect(user).toContain('Começa exatamente com "O meu amigo oculto"');
     expect(user).toContain("Até 200 caracteres");
   });
+
+  it("giveaways aparecem como proibidos só nas dicas 1 e 2", () => {
+    const line = (round: Round): string | undefined =>
+      hintPrompt(hintView(snapshotSource(round - 1, round - 1), "gemini"))
+        .user.split("\n")
+        .find((entry) => entry.startsWith("Também proibidas"));
+    const expected =
+      "Também proibidas nesta dica (entregam demais; liberadas só na 3ª): Pink Floyd, Pequim.";
+    expect(line(1)).toBe(expected);
+    expect(line(2)).toBe(expected);
+    expect(line(3)).toBeUndefined();
+  });
+
+  it("sem giveaways (ou só repetindo nome e apelidos), não há a linha extra", () => {
+    const source = snapshotSource(0, 0);
+    const withProfile = (giveaways: string[] | undefined) => {
+      const participants = source.participants.map((entry) => {
+        if (entry.id !== "kimi") return entry;
+        const { giveaways: _, ...rest } = entry.profile;
+        return { ...entry, profile: giveaways === undefined ? rest : { ...rest, giveaways } };
+      });
+      return hintPrompt(hintView({ ...source, participants }, "gemini")).user;
+    };
+    expect(withProfile(undefined)).not.toContain("Também proibidas");
+    expect(withProfile([])).not.toContain("Também proibidas");
+    expect(withProfile(["KIMI", "Móonshot"])).not.toContain("Também proibidas");
+    expect(withProfile(["kimi", "Pink Floyd", "pink floyd"])).toContain(
+      "(entregam demais; liberadas só na 3ª): Pink Floyd.",
+    );
+  });
+
+  it("regras por rodada: charada sem números na 1ª, números na 2ª, quase tudo na 3ª", () => {
+    const user = (round: Round) =>
+      hintPrompt(hintView(snapshotSource(round - 1, round - 1), "gemini")).user;
+    const first = user(1);
+    expect(first).toContain("É uma charada, não uma citação");
+    expect(first).toContain(
+      "Sem datas, números, nomes de produtos, nomes de pessoas, cidades ou países.",
+    );
+    expect(first).toContain("Mire em até 140 caracteres.");
+    expect(first).toContain("Não use os seus próprios tiques como pista.");
+    expect(first).not.toContain("Se ninguém acertou");
+    expect(user(2)).toContain("Pode usar números, mas ainda sem nomes de produtos nem de pessoas.");
+    expect(user(2)).not.toContain("Sem datas, números");
+    expect(user(3)).toContain("Vale tudo, menos o nome e os apelidos.");
+    for (const round of ROUNDS)
+      expect(user(round)).toContain(
+        "Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.",
+      );
+    for (const round of [2, 3] as const) expect(user(round)).toContain("Se ninguém acertou");
+  });
+});
+
+describe("fatos oferecidos na dica (hintFacts)", () => {
+  const facts = (level: "obscure" | "medium" | "easy", n: number) =>
+    Array.from({ length: n }, (_, index) => ({ level, text: `${level}-${index}` }));
+  const profile = {
+    ...profiles.kimi,
+    facts: [...facts("obscure", 7), ...facts("medium", 5), ...facts("easy", 1)],
+  };
+
+  it("é determinístico: o mesmo par recebe sempre os mesmos fatos", () => {
+    for (const round of ROUNDS)
+      expect(hintFacts(profile, round, "a", "b")).toEqual(hintFacts(profile, round, "a", "b"));
+  });
+
+  it("pares diferentes recebem subconjuntos diferentes", () => {
+    const subsets = new Set(
+      ["claude", "gemini", "gpt", "kimi", "mistral", "qwen", "glm", "deepseek"].map((presenter) =>
+        hintFacts(profile, 1, presenter, "alvo").join("|"),
+      ),
+    );
+    expect(subsets.size).toBeGreaterThan(1);
+    expect(hintFacts(profile, 1, "a", "b")).not.toEqual(hintFacts(profile, 1, "b", "a"));
+  });
+
+  it("só o nível da rodada, 3/2/2 fatos seguidos ou todos se houver menos", () => {
+    const first = hintFacts(profile, 1, "a", "b");
+    expect(first).toHaveLength(3);
+    for (const fact of first) expect(fact).toMatch(/^obscure-/);
+    const indexes = first.map((fact) => Number(fact.split("-")[1]));
+    for (let i = 1; i < indexes.length; i++)
+      expect(indexes[i]).toBe(((indexes[i - 1] ?? 0) + 1) % 7);
+    const second = hintFacts(profile, 2, "a", "b");
+    expect(second).toHaveLength(2);
+    for (const fact of second) expect(fact).toMatch(/^medium-/);
+    expect(hintFacts(profile, 3, "a", "b")).toEqual(["easy-0"]);
+    expect(hintFacts({ ...profile, facts: facts("medium", 2) }, 1, "a", "b")).toEqual([]);
+  });
+
+  it("stableHash é estável (FNV-1a)", () => {
+    expect(stableHash("")).toBe(0x811c9dc5);
+    expect(stableHash("a")).toBe(0xe40c292c);
+  });
 });
 
 describe("palpite", () => {
@@ -128,7 +228,6 @@ describe("palpite", () => {
     for (const id of ["claude", "kimi", "mistral", "gpt"] as const) {
       expect(user).toContain(`- ${id}: ${profiles[id].name} (${profiles[id].lab})`);
       expect(user).toContain(profiles[id].persona);
-      for (const fact of profiles[id].facts) expect(user).toContain(fact.text);
     }
     expect(user).toContain("- mistral: Mistral (Mistral AI) (você)");
     expect(user).not.toContain("- gemini:");
@@ -136,6 +235,33 @@ describe("palpite", () => {
     expect(user).toContain("o seu amigo oculto é GPT (OpenAI), id gpt");
     expect(user).toContain("Chutar você mesmo ou o seu próprio amigo oculto é permitido.");
     expect(user).toContain("- dica 1: GPT (gpt)\n- dica 2: Kimi (kimi)");
+  });
+
+  it("nenhum fato nem provocação de ninguém chega ao prompt do palpite", () => {
+    for (const round of ROUNDS) {
+      const prompt = guessPrompt(guessView(snapshotSource(round, round - 1), "mistral"));
+      const all = `${prompt.system}\n${prompt.user}`;
+      for (const profile of Object.values(profiles)) {
+        for (const fact of profile.facts) expect(all).not.toContain(fact.text);
+        for (const roast of profile.roast) expect(all).not.toContain(roast);
+        for (const giveaway of "giveaways" in profile ? profile.giveaways : [])
+          expect(all).not.toContain(giveaway);
+      }
+      expect(prompt.user).not.toContain("Fatos:");
+    }
+  });
+
+  it("explica a 1ª dica difícil e a regra do comentário", () => {
+    const { user } = guessPrompt(guessView(snapshotSource(1, 0), "mistral"));
+    expect(user).toContain(
+      "A 1ª dica é feita para ser difícil: errar nela é normal e não custa nada.",
+    );
+    expect(user).toContain("não por quem sobrou na lista");
+    expect(user).toContain("quip: opcional, até 80 caracteres (nunca mais de 100)");
+    expect(user).toContain("Diga algo que a dica não disse");
+    expect(user).toContain("Não repita palavras da dica.");
+    expect(user).toContain("Se não tiver nada novo, deixe de fora.");
+    expect(user).toContain("Lembrete: o seu amigo oculto é");
   });
 
   it("na rodada 1 não há acertos anteriores nem palpites anteriores", () => {

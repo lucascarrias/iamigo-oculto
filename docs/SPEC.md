@@ -85,8 +85,13 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 |--------------------|------------|------------------------------------------------------------------------------------------|
 | Escolher presente  | qualquer   | seu alvo, dossiê do alvo, lista de participantes                                         |
 | Dar dica           | apresentador | seu alvo, dossiê do alvo, dicas já dadas no turno, rodada atual, acertos da rodada anterior |
-| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, dossiês dos candidatos, **o próprio alvo**, dossiê do apresentador, o próprio dossiê |
+| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, perfil público dos candidatos (nome, laboratório, personalidade), **o próprio alvo**, dossiê do apresentador, o próprio dossiê |
 | Agradecer          | alvo       | quem o tirou, o presente, dossiê do apresentador                                         |
+
+Para palpitar, os candidatos, o apresentador e o próprio alvo chegam ao modelo só com nome,
+laboratório e personalidade: os fatos e as provocações dos dossiês ficam com quem dá a dica
+(fatos) e com quem agradece (provocações). A view continua levando o perfil; é o prompt que
+recorta.
 
 A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nunca lê; cada view
 contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
@@ -331,6 +336,8 @@ Toda resposta de LLM passa por validação antes de virar evento:
   (campo `aliases` do dossiê, sem diferenciar maiúsculas de acentos); até 200 caracteres.
   O apelido casa como palavra inteira, sem diferenciar maiúsculas nem acentos; `professora`
   não casa com `sora`.
+  Também não contém, na 1ª e na 2ª dica, as palavras do campo `giveaways` do dossiê do alvo
+  (mesma regra de casamento dos apelidos); na 3ª dica elas são permitidas.
 - **Palpite:** alvo dentro dos candidatos (4.5).
 - **Textos:** tamanho máximo por ação; nenhum conteúdo vazio.
 
@@ -377,6 +384,7 @@ name: Kimi
 lab: Moonshot AI
 models: [kimi-k3]            # IDs aceitos no provedor
 aliases: [kimi, moonshot]     # usados no bloqueio de vazamento
+giveaways: [pink floyd, pequim]  # opcional; proibidas nas dicas 1 e 2
 persona: Sonhador e calmo, faz referências a rock e ao espaço.
 facts:
   - level: obscure            # obscure | medium | easy
@@ -390,6 +398,8 @@ color: "#F3CF63"                       # cor do mascote, #RRGGBB
 ```
 
 - O `id` é igual ao nome do arquivo, e cada dossiê tem pelo menos 2 fatos de cada nível.
+- `giveaways` (opcional): pistas que entregam demais (fundadores, produtos famosos, sede,
+  termos marcantes); sem repetição (ignorando maiúsculas e acentos) e sem repetir um apelido.
 - `color`, `avatar` e `avatarThinking` alimentam o player: `color` e `avatar` são copiados
   para o participante na geração (§7); `avatar` e `avatarThinking` precisam existir no disco.
 

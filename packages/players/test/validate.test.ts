@@ -13,6 +13,7 @@ import {
   codePointLength,
   extractJson,
   findAliasLeak,
+  giveawaysBlocked,
   guessResponseJsonSchema,
   guessResponseSchema,
   hintPrompt,
@@ -265,6 +266,66 @@ describe("validateHint", () => {
     expect(failure(validateHint(hint(`${P} veio da MOONSHOT.`), hintV)).detail?.alias).toBe(
       "moonshot",
     );
+  });
+
+  describe("giveaways do alvo (Pink Floyd, Pequim)", () => {
+    const viewAt = (round: 1 | 2 | 3) => hintView(snapshotSource(round - 1, round - 1), "gemini");
+
+    it.each([1, 2] as const)("rodada %i: giveaway → giveaway_leak", (round) => {
+      expect(failure(validateHint(hint(`${P} ouve pink-floyd no talo.`), viewAt(round)))).toEqual({
+        code: "giveaway_leak",
+        message:
+          'a dica cita uma palavra proibida nas dicas 1 e 2 (entrega demais o seu amigo oculto): "Pink Floyd"',
+        detail: { field: "hint", alias: "Pink Floyd" },
+      });
+      expect(
+        failure(validateHint(hint(`${P} nasceu em PEQUIM.`), viewAt(round))).detail?.alias,
+      ).toBe("Pequim");
+    });
+
+    it("rodada 3: giveaway liberado", () => {
+      const text = `${P} nasceu em Pequim e ouve Pink Floyd.`;
+      expect(value(validateHint(hint(text), viewAt(3)))).toBe(text);
+    });
+
+    it.each([1, 2, 3] as const)("rodada %i: apelido continua bloqueado", (round) => {
+      expect(failure(validateHint(hint(`${P} é da Moonshot.`), viewAt(round))).code).toBe(
+        "alias_leak",
+      );
+    });
+
+    it("o apelido é verificado antes do giveaway", () => {
+      expect(failure(validateHint(hint(`${P} é Kimi e Pink Floyd.`), hintV)).code).toBe(
+        "alias_leak",
+      );
+    });
+
+    it("alvo sem giveaways só bloqueia nome e apelidos", () => {
+      const view = hintFor("Kimi", ["kimi", "moonshot"]);
+      const { giveaways: _, ...profile } = view.target.profile;
+      const plain = { ...view, target: { ...view.target, profile } };
+      expect(value(validateHint(hint(`${P} ouve Pink Floyd.`), plain))).toBe(
+        `${P} ouve Pink Floyd.`,
+      );
+    });
+
+    it("o giveaway citado está na lista de palavras proibidas do prompt da mesma rodada", () => {
+      for (const round of [1, 2] as const) {
+        const error = failure(validateHint(hint(`${P} ouve Pink Floyd.`), viewAt(round)));
+        const line = hintPrompt(viewAt(round))
+          .user.split("\n")
+          .find((entry) => entry.startsWith("Também proibidas"));
+        expect(line).toContain(String(error.detail?.alias));
+      }
+    });
+
+    it("giveawaysBlocked: rodadas 1 e 2", () => {
+      expect([1, 2, 3].map((round) => giveawaysBlocked(round as 1 | 2 | 3))).toEqual([
+        true,
+        true,
+        false,
+      ]);
+    });
   });
 
   it("o prefixo é verificado antes do apelido; o vazio antes do prefixo", () => {
@@ -525,6 +586,7 @@ describe("mensagens de falha", () => {
     failure(validateHint(hint(` ${leaky}`), hintV)),
     failure(validateHint(hint(`${leaky}${"a".repeat(200)}`), hintV)),
     failure(validateHint(hint(`${leaky} Kimi`), hintV)),
+    failure(validateHint(hint(`${leaky} Pink Floyd`), hintV)),
     failure(validateGift(json({ name: leaky.repeat(2), line: "x" }), giftV)),
     failure(validateGuess(json({ target: leaky }), guessV)),
   ];
@@ -539,12 +601,13 @@ describe("mensagens de falha", () => {
         "hint_too_long",
         "text_too_long",
         "alias_leak",
+        "giveaway_leak",
         "target_not_candidate",
       ]),
     );
   });
 
-  it("estão em português e não trazem dados de perfil (só o apelido do próprio alvo)", () => {
+  it("estão em português e não trazem dados de perfil (só o apelido ou giveaway do próprio alvo)", () => {
     const secrets = Object.values(profiles).flatMap((profile) => [
       profile.persona,
       profile.lab,
@@ -558,11 +621,12 @@ describe("mensagens de falha", () => {
       const names = Object.values(profiles).flatMap((profile) => [
         profile.name,
         ...profile.aliases,
+        ...("giveaways" in profile ? profile.giveaways : []),
       ]);
       // Exceções: o apelido do próprio alvo (alias_leak) e os ids dos candidatos (palpite),
       // que já estão na view e no prompt da ação.
       const allowed = (
-        error.code === "alias_leak"
+        error.code === "alias_leak" || error.code === "giveaway_leak"
           ? [String(error.detail?.alias)]
           : error.code === "target_not_candidate"
             ? guessV.candidates.map((candidate) => candidate.id)

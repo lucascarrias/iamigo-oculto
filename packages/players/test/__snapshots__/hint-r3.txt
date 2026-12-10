@@ -37,9 +37,13 @@ Dicas que você já deu neste turno (traga algo novo):
 
 Na dica anterior, 2 de 4 acertaram.
 
+Se ninguém acertou a dica anterior, facilite; se quase todos acertaram, não tem problema: siga a escada.
+
 Regras da dica:
 - Começa exatamente com "O meu amigo oculto".
 - Até 200 caracteres, numa frase só.
 - Não escreve o nome nem nenhum apelido do seu amigo oculto.
+- Vale tudo, menos o nome e os apelidos.
+- Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.
 
 Responda em JSON: {"hint": "O meu amigo oculto..."}

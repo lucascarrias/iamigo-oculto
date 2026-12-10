@@ -2,6 +2,7 @@ import type { Round, ViewSource } from "@iamigo/engine";
 import type { PlayerProfile } from "../src/index.ts";
 
 // Perfis curtos no formato dos dossiês (texto adaptado de packages/dossiers), para os snapshots.
+// O Kimi tem 4 fatos obscuros (a 1ª dica oferece 3) e `giveaways`.
 export const profiles = {
   claude: {
     name: "Claude",
@@ -68,12 +69,21 @@ export const profiles = {
     lab: "Moonshot AI",
     persona: "Sonhador e tranquilo, faz referências ao espaço e a discos de rock.",
     aliases: ["kimi", "moonshot", "moonshot ai"],
+    giveaways: ["Pink Floyd", "Pequim"],
     facts: [
       {
         level: "obscure",
         text: "O laboratório dele foi batizado em homenagem a um álbum clássico de rock.",
       },
       { level: "obscure", text: "O laboratório dele foi fundado em março de 2023, em Pequim." },
+      {
+        level: "obscure",
+        text: "Um otimizador com nome de méson foi usado no treino de uma versão dele.",
+      },
+      {
+        level: "obscure",
+        text: "Uma versão dele foi treinada para pensar em centenas de passos com ferramentas.",
+      },
       {
         level: "medium",
         text: "Quando estreou, já lia até 200 mil caracteres chineses numa conversa.",
