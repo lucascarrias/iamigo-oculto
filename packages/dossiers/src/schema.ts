@@ -42,6 +42,25 @@ const relativePath = (field: string) =>
     { error: `${field} precisa ser um caminho relativo dentro da pasta dos dossiês` },
   );
 
+// Lista sem itens repetidos, comparando com `normalizeAlias` (ignora maiúsculas e acentos).
+const noDuplicates =
+  (item: string, field: string) => (values: readonly string[], ctx: z.RefinementCtx) => {
+    const seen = new Map<string, number>();
+    values.forEach((value, index) => {
+      const key = normalizeAlias(value);
+      const first = seen.get(key);
+      if (first === undefined) {
+        seen.set(key, index);
+        return;
+      }
+      ctx.addIssue({
+        code: "custom",
+        path: [index],
+        message: `${item} duplicado de ${field}[${first}] (ignorando maiúsculas e acentos)`,
+      });
+    });
+  };
+
 export const factSchema = z.strictObject({
   level: z.enum(FACT_LEVELS, {
     error: (issue) =>
@@ -51,46 +70,53 @@ export const factSchema = z.strictObject({
   source: z.string().refine(isHttpsUrl, { error: "source precisa ser uma URL https" }),
 });
 
-export const dossierSchema = z.strictObject({
-  id: z
-    .string()
-    .regex(ID_PATTERN, { error: "id precisa ter só minúsculas, dígitos e hífens (ex.: kimi)" }),
-  name: text("name"),
-  lab: text("lab"),
-  models: nonEmptyList("models", "modelo"),
-  aliases: nonEmptyList("aliases", "alias").superRefine((aliases, ctx) => {
-    const seen = new Map<string, number>();
-    aliases.forEach((alias, index) => {
-      const key = normalizeAlias(alias);
-      const first = seen.get(key);
-      if (first === undefined) {
-        seen.set(key, index);
-        return;
+export const dossierSchema = z
+  .strictObject({
+    id: z
+      .string()
+      .regex(ID_PATTERN, { error: "id precisa ter só minúsculas, dígitos e hífens (ex.: kimi)" }),
+    name: text("name"),
+    lab: text("lab"),
+    models: nonEmptyList("models", "modelo"),
+    aliases: nonEmptyList("aliases", "alias").superRefine(noDuplicates("alias", "aliases")),
+    // Pistas que entregam demais (fundadores, produtos famosos, sede, termos marcantes): proibidas
+    // nas dicas 1 e 2, liberadas na 3ª (SPEC §8). Opcional.
+    giveaways: z
+      .array(text("giveaway"))
+      .superRefine(noDuplicates("giveaway", "giveaways"))
+      .optional(),
+    persona: text("persona"),
+    facts: z.array(factSchema).superRefine((facts, ctx) => {
+      for (const level of FACT_LEVELS) {
+        const count = facts.filter((fact) => fact.level === level).length;
+        if (count < MIN_FACTS_PER_LEVEL) {
+          ctx.addIssue({
+            code: "custom",
+            message: `precisa de pelo menos ${MIN_FACTS_PER_LEVEL} fatos de nível ${level} (tem ${count})`,
+          });
+        }
       }
+    }),
+    roast: nonEmptyList("roast", "roast"),
+    avatar: relativePath("avatar"),
+    avatarThinking: relativePath("avatarThinking").optional(),
+    color: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/, { error: "color precisa ser uma cor hex #RRGGBB" }),
+  })
+  .superRefine((dossier, ctx) => {
+    // Um giveaway não repete um alias: o alias já é proibido em todas as dicas.
+    const aliases = new Map(dossier.aliases.map((alias, index) => [normalizeAlias(alias), index]));
+    dossier.giveaways?.forEach((giveaway, index) => {
+      const alias = aliases.get(normalizeAlias(giveaway));
+      if (alias === undefined) return;
       ctx.addIssue({
         code: "custom",
-        path: [index],
-        message: `alias duplicado de aliases[${first}] (ignorando maiúsculas e acentos)`,
+        path: ["giveaways", index],
+        message: `giveaway repete aliases[${alias}] (ignorando maiúsculas e acentos)`,
       });
     });
-  }),
-  persona: text("persona"),
-  facts: z.array(factSchema).superRefine((facts, ctx) => {
-    for (const level of FACT_LEVELS) {
-      const count = facts.filter((fact) => fact.level === level).length;
-      if (count < MIN_FACTS_PER_LEVEL) {
-        ctx.addIssue({
-          code: "custom",
-          message: `precisa de pelo menos ${MIN_FACTS_PER_LEVEL} fatos de nível ${level} (tem ${count})`,
-        });
-      }
-    }
-  }),
-  roast: nonEmptyList("roast", "roast"),
-  avatar: relativePath("avatar"),
-  avatarThinking: relativePath("avatarThinking").optional(),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, { error: "color precisa ser uma cor hex #RRGGBB" }),
-});
+  });
 
 export type Dossier = z.infer<typeof dossierSchema>;
 export type Fact = z.infer<typeof factSchema>;
