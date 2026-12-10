@@ -16,16 +16,16 @@ import { buildSystemPrompt } from "./system.ts";
 /** Alvo de tamanho do comentário no prompt; o limite validado continua `TEXT_LIMITS.quip`. */
 export const QUIP_TARGET_LENGTH = 80;
 
-// Só nome, laboratório e personalidade (SPEC §5): fatos e provocações dos candidatos ficam
-// fora do palpite, para o modelo chutar pelo que sabe e não procurar a dica num texto.
+// Só nome e laboratório (SPEC §5): personalidade, fatos e provocações dos candidatos ficam
+// fora do palpite. A personalidade traz os mesmos tiques que as dicas imitam, então vira
+// ficha de consulta e entrega a resposta; o modelo chuta pelo que sabe dos modelos.
 function candidateBlock(candidate: Profiled, selfId: string): string {
   const you = candidate.id === selfId ? " (você)" : "";
-  return `- ${candidate.id}: ${nameAndLab(candidate)}${you}
-  Personalidade: ${candidate.profile.persona}`;
+  return `- ${candidate.id}: ${nameAndLab(candidate)}${you}`;
 }
 
-// Palpitar (SPEC §4.5, §5): as dicas do turno, os candidatos (nome, laboratório e
-// personalidade), quem apresenta, o próprio alvo, os próprios palpites anteriores e os acertos
+// Palpitar (SPEC §4.5, §5): as dicas do turno, os candidatos (nome e laboratório),
+// quem apresenta, o próprio alvo, os próprios palpites anteriores e os acertos
 // da rodada anterior. A view traz os perfis inteiros; é este prompt que recorta.
 export function guessPrompt(view: GuessView<PlayerProfile>): Prompt {
   const presenter = view.presenter.profile;
@@ -42,7 +42,7 @@ export function guessPrompt(view: GuessView<PlayerProfile>): Prompt {
 
   const user = blocks(
     `Ação: palpitar quem é o amigo oculto de ${presenter.name}, depois da dica ${view.round} de 3.`,
-    `Quem apresenta: ${nameAndLab(view.presenter)}.\nPersonalidade: ${presenter.persona}`,
+    `Quem apresenta: ${nameAndLab(view.presenter)}.`,
     `Dicas deste turno:\n${numbered(view.hints)}`,
     hitsLine(view.previousRoundHits),
     ownGuesses,
