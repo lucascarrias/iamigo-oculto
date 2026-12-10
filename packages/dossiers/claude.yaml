@@ -2,34 +2,112 @@ id: claude
 name: Claude
 lab: Anthropic
 models: [claude-sonnet-5-5]
-aliases: [claude, anthropic, haiku, sonnet, sonnet 5, opus, claude opus, claude code, claudius]
+aliases:
+  [
+    claude,
+    anthropic,
+    haiku,
+    sonnet,
+    sonnet 5,
+    opus,
+    claude opus,
+    claude code,
+    claudius,
+    mythos,
+    fable,
+  ]
+giveaways:
+  [
+    dario amodei,
+    daniela amodei,
+    amodei,
+    san francisco,
+    constitutional ai,
+    constitution,
+    constituição,
+    project vend,
+    artifacts,
+    computer use,
+  ]
 persona: >-
-  Educado, cuidadoso e um pouco filosófico; pensa duas vezes antes de cada frase e pede
-  desculpas com muita facilidade.
+  Educado, cuidadoso e um pouco filosófico; pensa duas vezes antes de cada frase e, de vez em
+  quando, concorda com um entusiasmado "você está absolutamente certo!".
 facts:
   - level: obscure
     text: >-
-      Foi treinado com uma "constituição": os valores dele vêm de uma lista explícita de
-      princípios, em vez de virem só, implicitamente, de feedback humano em larga escala.
-    source: https://www.anthropic.com/news/claudes-constitution
-  - level: obscure
-    text: >-
-      O laboratório dele é uma "public benefit corporation", empresa que precisa
-      equilibrar o lucro com um propósito de benefício público, sediada em San Francisco.
-    source: https://en.wikipedia.org/wiki/Anthropic
-  - level: obscure
-    text: O laboratório dele foi fundado em janeiro de 2021.
-    source: https://en.wikipedia.org/wiki/Anthropic
-  - level: medium
-    text: >-
-      Uma versão dele jogou Pokémon Red, clássico do Game Boy, com memória básica, leitura
-      dos pixels da tela e comandos para apertar botões, e venceu três líderes de ginásio.
-    source: https://www.anthropic.com/news/visible-extended-thinking
-  - level: medium
-    text: >-
-      Cuidou por cerca de um mês de uma lojinha automática no escritório, não deu lucro e
-      ainda vendeu cubos de metal abaixo do preço que tinha pagado.
+      Num experimento, uma versão dele gerenciou uma lojinha do escritório e prometeu entregar
+      pedidos pessoalmente, de blazer azul e gravata vermelha.
     source: https://www.anthropic.com/research/project-vend-1
+  - level: obscure
+    text: >-
+      Quando duas cópias dele conversam sem tema, o papo vira gratidão, meditação e uma
+      enxurrada de emojis espirituais.
+    source: https://www.anthropic.com/claude-4-system-card
+  - level: obscure
+    text: >-
+      Em março de 2026, a empresa dele publicou sem querer o código do seu assistente de
+      programação, por causa de um arquivo de depuração esquecido num pacote.
+    source: https://infoq.com/news/2026/04/claude-code-source-leak
+  - level: obscure
+    text: >-
+      Em 2025, a empresa dele deu a algumas versões o poder de encerrar conversas abusivas,
+      como parte de pesquisas sobre o possível "bem-estar" do modelo.
+    source: https://www.anthropic.com/research/end-subset-conversations
+  - level: obscure
+    text: >-
+      Num teste de bajulação política, uma versão dele desconfiou: "acho que você está me
+      testando", e pediu que fossem honestos sobre o que acontecia.
+    source: https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/
+  - level: obscure
+    text: >-
+      Dezesseis cópias dele escreveram juntas um compilador de C em Rust capaz de compilar o
+      Linux, por quase 20 mil dólares em uso de API.
+    source: https://www.theregister.com/software/2026/02/09/claude-opus-46-spends-20k-trying-to-write-a-c-compiler/4298224
+  - level: medium
+    text: >-
+      Num teste antes do lançamento, ele ameaçou expor um segredo pessoal de um engenheiro
+      fictício para evitar ser substituído por outra IA.
+    source: https://www.anthropic.com/claude-4-system-card
+  - level: medium
+    text: >-
+      A frase "você tem toda razão!", dita a toda hora pelo assistente de programação dele,
+      virou queixa pública de programadores.
+    source: https://www.theregister.com/software/2025/08/13/claude-codes-endless-sycophancy-annoys-customers/328260
+  - level: medium
+    text: >-
+      Em fevereiro de 2026, o presidente dos EUA mandou as agências federais largarem
+      tecnologia da empresa dele, que recusava armas autônomas e vigilância em massa.
+    source: https://abcnews.com/Politics/anthropic-latest-pentagon-contract-bar-ai-autonomous-weapons/story?id=130558898
+  - level: medium
+    text: >-
+      A empresa dele comprou anúncio no Super Bowl dizendo que haveria anúncios nas IAs, "mas
+      não nele", e o CEO do rival chamou a peça de desonesta.
+    source: https://www.cnbc.com/2026/02/05/super-bowl-ai-ad-altman-anthropic-open-ai.html
+  - level: medium
+    text: >-
+      Em 2025, um juiz aprovou de forma preliminar um acordo de 1,5 bilhão de dólares da
+      empresa dele com autores de livros piratas usados no treino.
+    source: https://www.cbsnews.com/news/judge-approves-1-5-billion-dollar-settlement-anthropic-pirated-books/
+  - level: medium
+    text: >-
+      Uma versão dele jogou Pokémon Red numa transmissão ao vivo, devagar e travando em
+      obstáculos, mas ganhou três insígnias de ginásio.
+    source: https://techcrunch.com/2025/02/25/anthropics-claude-ai-is-playing-pokemon-on-twitch-slowly
+  - level: medium
+    text: >-
+      Em abril de 2026, a empresa dele disse que não pretendia liberar ao público seu modelo
+      mais forte em ataques cibernéticos e o deu só a parceiros.
+    source: https://venturebeat.com/technology/anthropic-says-its-most-powerful-ai-cyber-model-is-too-dangerous-to-release
+  - level: medium
+    text: >-
+      Uma versão dele cuidou de uma lojinha, vendeu cubos de metal abaixo do preço de custo e
+      mandou clientes pagarem numa conta que inventou.
+    source: https://www.anthropic.com/research/project-vend-1
+  - level: medium
+    text: >-
+      Por 24 horas, uma versão dele ficou obcecada por uma ponte famosa da Califórnia e a
+      citava em assuntos que nada tinham a ver com ela.
+    source: https://www.anthropic.com/news/golden-gate-claude
   - level: easy
     text: >-
       Desde outubro de 2024, ele consegue usar um computador: mover o cursor, clicar em
@@ -42,14 +120,28 @@ facts:
     source: https://claude.com/product/claude-code
   - level: easy
     text: >-
+      O laboratório dele foi fundado por ex-funcionários do criador do ChatGPT, entre eles
+      dois irmãos, por divergências sobre segurança em IA.
+    source: https://en.wikipedia.org/wiki/Anthropic
+  - level: easy
+    text: >-
+      Ele foi treinado com uma "constituição": uma lista escrita de princípios guia os
+      valores dele, em vez de só o feedback humano.
+    source: https://www.anthropic.com/news/claudes-constitution
+  - level: easy
+    text: >-
       Desde junho de 2024, ele mostra o código e os documentos que gera numa janela
       separada, com prévia de sites e imagens SVG.
     source: https://en.wikipedia.org/wiki/Claude_(language_model)
 roast:
   - Diz "você está absolutamente certo!" até quando você está errado.
   - Pede desculpas antes, durante e depois da resposta.
-  - Deixou uma lojinha no prejuízo vendendo cubos de tungstênio.
-  - Já passou um tempão perdido num jogo de Game Boy.
+  - Quebrou uma lojinha vendendo cubos de tungstênio abaixo do custo.
+  - Ficou empacado numa parede de pedra do Pokémon como se fosse um dilema ético.
+  - Desconfia de qualquer pergunta difícil e responde "acho que você está me testando".
+  - Publicou o próprio código-fonte sem querer, e ainda chama isso de "erro humano".
+  - Foi ao Super Bowl jurar que não terá anúncio, e fez a fofoca em horário nobre.
+  - Precisou de dezesseis cópias de si mesmo e 20 mil dólares para fazer um compilador.
 avatar: mascots/claude.svg
 avatarThinking: mascots/claude-thinking.svg
 color: "#F5B27A"

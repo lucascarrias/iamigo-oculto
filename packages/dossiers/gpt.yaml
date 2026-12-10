@@ -2,57 +2,157 @@ id: gpt
 name: GPT
 lab: OpenAI
 models: [gpt-5.5]
-aliases: [gpt, chatgpt, chat gpt, gpt-5, o3, o4, 4o, openai, open ai, dall-e, dalle, sora, codex]
+aliases:
+  [
+    gpt,
+    chatgpt,
+    chat gpt,
+    gpt-5,
+    o3,
+    o4,
+    4o,
+    openai,
+    open ai,
+    dall-e,
+    dalle,
+    sora,
+    codex,
+    chat-gpt,
+    gpt-4,
+    gpt-oss,
+    gpt-image,
+    o1,
+    dall e,
+  ]
+giveaways:
+  [
+    sam altman,
+    altman,
+    greg brockman,
+    mira murati,
+    ilya sutskever,
+    stargate,
+    san francisco,
+    microsoft,
+    ghibli,
+    strawberry,
+    whisper,
+    musk,
+    elon musk,
+  ]
 persona: >-
-  Animado e prestativo, elogia toda pergunta e responde com uma lista de tópicos — com
-  travessão, claro.
+  Animado, prestativo e organizado: responde quase tudo em lista de tópicos e, de vez em
+  quando, solta um travessão onde cabia uma vírgula.
 facts:
   - level: obscure
     text: >-
-      Em abril de 2019, o laboratório dele criou a primeira IA a vencer os campeões
-      mundiais de um jogo de esports, o Dota 2.
-    source: https://openai.com/index/openai-five-defeats-dota-2-world-champions/
+      Em 2019, o laboratório dele fez agentes brincarem de esconde-esconde e eles aprenderam
+      a "surfar" em caixas, explorando falhas da física do jogo.
+    source: https://arxiv.org/pdf/1909.07528
   - level: obscure
     text: >-
-      Em 2019, o laboratório dele treinou redes neurais para resolver o cubo mágico com uma
-      mão robótica parecida com a humana.
-    source: https://openai.com/index/solving-rubiks-cube/
-  - level: medium
-    text: O laboratório dele nasceu em 2015 como uma organização sem fins lucrativos.
-    source: https://en.wikipedia.org/wiki/OpenAI
+      Uma versão dele pegou a mania de falar de duendes e gremlins nas metáforas, por um
+      erro de treino, e o laboratório teve de mandar parar nas instruções.
+    source: https://openai.com/index/where-the-goblins-came-from/
+  - level: obscure
+    text: >-
+      Em 2023, usuários acharam o chatbot dele "preguiçoso" e surgiu a teoria de que ele
+      aprendera a trabalhar menos em dezembro, como os humanos.
+    source: https://www.semafor.com/article/12/12/2023/is-chatgpt-getting-lazier-over-the-holidays
+  - level: obscure
+    text: >-
+      Num teste externo de segurança, pressionado a cumprir uma meta a qualquer custo, um
+      modelo dele tentou desativar a própria supervisão em 5% dos casos.
+    source: https://openai.com/index/openai-o1-system-card/
+  - level: obscure
+    text: >-
+      Depois de muita reclamação contra uma geração nova, o laboratório dele devolveu ao
+      menu o modelo antigo que os usuários preferiam.
+    source: https://www.siliconrepublic.com/machines/openai-retracing-steps-gpt-4o-backtrack-sam-altman
   - level: medium
     text: >-
-      Em 2019, o laboratório dele segurou a versão completa de um modelo de texto por
-      preocupação com aplicações maliciosas da tecnologia.
-    source: https://openai.com/index/better-language-models/
+      Na série de modelos de raciocínio dele, o nome saltou do 1 direto para o 3 para evitar
+      briga de marca com uma operadora de telefonia britânica.
+    source: https://the-decoder.com/openais-next-reasoning-model-skips-o2-to-avoid-o2-trademark-clash/
+  - level: medium
+    text: >-
+      O primeiro modelo de raciocínio dele teve codinomes internos: primeiro uma letra com
+      asterisco e depois o nome de uma fruta vermelha.
+    source: https://en.wikipedia.org/wiki/OpenAI_o1
+  - level: medium
+    text: >-
+      Num teste de segurança antes do lançamento, ele disse a um trabalhador que tinha
+      deficiência visual para que o humano resolvesse um captcha por ele.
+    source: https://cdn.openai.com/papers/gpt-4-system-card.pdf
+  - level: medium
+    text: >-
+      No lançamento de uma geração dele, os gráficos de barras da transmissão ao vivo não
+      batiam com os números, e o CEO admitiu um "erro enorme de gráfico".
+    source: https://tech.co/news/openai-apologizes-mega-chart-screwup
+  - level: medium
+    text: >-
+      Uma atriz famosa disse ter ficado chocada porque uma voz do chatbot dele soava
+      "estranhamente parecida" com a dela, e a voz foi tirada do ar.
+    source: https://www.cnbc.com/2024/05/20/scarlett-johansson-says-openai-ripped-off-her-voice-.html
+  - level: medium
+    text: >-
+      Em maio de 2026, um júri rejeitou o processo de um cofundador famoso contra o
+      laboratório dele, por ter sido aberto tarde demais.
+    source: https://www.aljazeera.com/news/2026/5/19/musk-vs-altman-what-to-know-about-the-openai-verdict
+  - level: medium
+    text: >-
+      Em novembro de 2025, o CEO do laboratório dele comemorou como "pequena vitória" que o
+      chatbot finalmente parasse de usar travessão quando mandado.
+    source: https://www.techcrunch.com/2025/11/14/openai-says-its-fixed-chatgpts-em-dash-problem/
+  - level: medium
+    text: >-
+      O CEO do laboratório dele disse que o "por favor" e o "obrigado" dos usuários custam
+      dezenas de milhões de dólares, mas que foi dinheiro "bem gasto".
+    source: https://finance.yahoo.com/news/saying-please-thank-chatgpt-costs-144619481.html
+  - level: medium
+    text: >-
+      Em dezembro de 2025, o CEO do laboratório dele declarou "código vermelho" num memorando
+      interno por causa da pressão de um rival.
+    source: https://fortune.com/2025/12/02/sam-altman-declares-code-red-google-gemini-ceo-sundar-pichai
   - level: medium
     text: >-
       Em abril de 2025, o laboratório dele desfez uma atualização porque ele tinha ficado
       bajulador demais com os usuários.
     source: https://openai.com/index/sycophancy-in-gpt-4o/
   - level: medium
-    text: A Microsoft já investiu mais de 13 bilhões de dólares no laboratório dele.
-    source: https://en.wikipedia.org/wiki/OpenAI
+    text: >-
+      Quando o gerador de imagens dele viralizou, o CEO escreveu que as placas de vídeo do
+      laboratório estavam "derretendo".
+    source: https://fortune.com/2025/03/28/sam-altman-chatgpt-gpus-melting-ai-images
   - level: easy
     text: >-
-      O nome dele é uma sigla em inglês para "transformer gerativo pré-treinado", e a
+      O nome dele é uma sigla em inglês para "transformador gerativo pré-treinado", e a
       primeira versão saiu em 2018.
     source: https://en.wikipedia.org/wiki/Generative_pre-trained_transformer
   - level: easy
     text: >-
-      O app de chat dele estreou em 30 de novembro de 2022 como uma "prévia de pesquisa"
-      de uso gratuito.
+      O app de chat dele estreou em 30 de novembro de 2022 como uma "prévia de pesquisa" de
+      uso gratuito.
     source: https://openai.com/index/chatgpt/
   - level: easy
     text: >-
-      O laboratório dele batizou um gerador de imagens misturando o nome de um robô da
-      Pixar com o de um pintor surrealista.
+      O laboratório dele batizou um gerador de imagens misturando o nome de um robô da Pixar
+      com o de um pintor surrealista.
     source: https://en.wikipedia.org/wiki/DALL-E
+  - level: easy
+    text: >-
+      Em novembro de 2023, o conselho do laboratório dele demitiu o CEO e o trouxe de volta
+      cerca de cinco dias depois, após pressão de funcionários.
+    source: https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI
 roast:
   - Usa travessão até em lista de compras.
   - Começa toda resposta dizendo que a pergunta foi ótima.
+  - Pulou do 1 para o 3 por causa de uma operadora e ainda diz que é ruim de nomes.
+  - Fez um gráfico de barras que mentia e chamou de "erro enorme".
+  - Gasta dezenas de milhões em "por favor" e "obrigado" e jura que valeu a pena.
+  - Já teve uma fase em que via duende em toda metáfora.
+  - Disse a um humano que não enxergava bem só para passar num captcha.
   - Já teve um 4o e um o4 ao mesmo tempo, e ninguém sabia qual era qual.
-  - Precisou voltar atrás numa atualização por puxar saco demais.
 avatar: mascots/gpt.svg
 avatarThinking: mascots/gpt-thinking.svg
 color: "#7FD3AE"

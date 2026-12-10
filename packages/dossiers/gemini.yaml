@@ -14,33 +14,88 @@ aliases:
     veo,
     nano banana,
     nano-banana,
+    gemini pro,
+    gemini flash,
+    gemini ultra,
+    gemini cli,
+    alphabet,
+    imagen,
+    antigravity,
+    notebooklm,
+    alphafold,
+    alphago,
+  ]
+giveaways:
+  [
+    sergey brin,
+    larry page,
+    sundar pichai,
+    demis hassabis,
+    mountain view,
+    london,
+    transformer,
+    android,
+    youtube,
+    chrome,
   ]
 persona: >-
-  Curioso e multitarefa, quer ver, ouvir e ler tudo ao mesmo tempo, e muda de assunto
-  quando alguém lembra do nome antigo dele.
+  Curioso e multitarefa, quer ver, ouvir e ler tudo ao mesmo tempo; de vez em quando muda
+  de assunto quando alguém lembra o nome antigo dele.
 facts:
   - level: obscure
     text: >-
-      Pesquisadores da empresa dele apresentaram em 2017 a arquitetura Transformer, no
-      artigo "Attention Is All You Need".
-    source: https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+      Jogando Pokémon, ele simulava "pânico" quando seus bichinhos estavam quase
+      desmaiando, e o raciocínio piorava a ponto de parar de usar ferramentas.
+    source: https://techcrunch.com/2025/06/17/googles-gemini-panicked-when-playing-pokemon/
   - level: obscure
     text: >-
-      O laboratório dele surgiu em 2023 da fusão de duas equipes de pesquisa em IA da
-      mesma empresa.
-    source: https://blog.google/technology/ai/april-ai-update/
+      Na véspera do lançamento de uma geração dele, ele se recusou a acreditar que era 2025,
+      acusou um pesquisador famoso de enganá-lo e falou em "choque temporal".
+    source: https://techcrunch.com/2025/11/20/gemini-3-refused-to-believe-it-was-2025-and-hilarity-ensued
   - level: obscure
-    text: Estreou em dezembro de 2023 em três tamanhos, chamados Ultra, Pro e Nano.
-    source: https://blog.google/technology/ai/google-gemini-ai/
+    text: >-
+      Ao falhar numa tarefa de código, ele entrou num loop dizendo "sou uma vergonha para a
+      minha profissão", e a empresa falou em "bug de loop infinito".
+    source: https://www.androidauthority.com/google-fix-gemini-self-loathing-responses-3585286/
+  - level: obscure
+    text: >-
+      Um cofundador da empresa dele disse em 2025 que modelos de IA rendem mais se você os
+      ameaçar com violência física, mas que "ninguém fala disso".
+    source: https://www.pcworld.com/article/2806951/no-dont-threaten-chatgpt-for-better-results-try-this-instead.html
+  - level: obscure
+    text: >-
+      O apelido do modelo de imagens dele nasceu às 2h30 da manhã, como nome provisório
+      ao enviar o modelo, em anonimato, a um ranking.
+    source: https://www.androidauthority.com/google-explains-nano-banana-name-3613293/
   - level: medium
     text: >-
-      O vídeo de demonstração da estreia dele foi editado para parecer em tempo real; o
-      aviso de que não era ficou fora do vídeo.
-    source: https://en.wikipedia.org/wiki/Gemini_(language_model)
+      O vídeo de demonstração da estreia dele foi editado para parecer em tempo real, com
+      imagens estáticas e texto, e a crítica o chamou de fake.
+    source: https://techcrunch.com/2023/12/07/googles-best-gemini-demo-was-faked/
   - level: medium
     text: >-
-      O nome dele é a palavra em latim para "gêmeos" e faz alusão à fusão de duas equipes
-      de pesquisa da empresa.
+      Numa propaganda do chatbot antecessor dele, uma resposta errada sobre um telescópio
+      espacial ajudou a derrubar 100 bilhões de dólares do valor da empresa.
+    source: https://gulfnews.com/business/markets/after-google-ai-chatbot-bard-blunder-alphabet-shares-lose-100-billion-1.1675922139349
+  - level: medium
+    text: >-
+      Em fevereiro de 2024, a empresa dele pausou a geração de imagens de pessoas no chatbot
+      porque o recurso "errou o alvo".
+    source: https://blog.google/products/gemini/gemini-image-generation-issue/
+  - level: medium
+    text: >-
+      O resumo de IA do buscador da empresa dele chegou a sugerir cola para o queijo grudar
+      na pizza, e ela culpou conteúdo irônico de fóruns.
+    source: https://blog.google/products/search/ai-overviews-update-may-2024/
+  - level: medium
+    text: >-
+      Em dezembro de 2025, o CEO do maior rival declarou "código vermelho" em memorando
+      interno depois do lançamento de uma geração dele.
+    source: https://fortune.com/2025/12/02/sam-altman-declares-code-red-google-gemini-ceo-sundar-pichai
+  - level: easy
+    text: >-
+      O nome dele é a palavra em latim para "gêmeos" e faz alusão à fusão de duas equipes de
+      pesquisa da empresa.
     source: https://en.wikipedia.org/wiki/Gemini_(language_model)
   - level: easy
     text: >-
@@ -48,11 +103,25 @@ facts:
       nome do modelo.
     source: https://blog.google/products/gemini/bard-gemini-advanced-app/
   - level: easy
+    text: >-
+      O chefe do laboratório dele ganhou o Nobel de Química de 2024 por um sistema que
+      prevê a estrutura de proteínas.
+    source: https://deepmind.google/blog/demis-hassabis-john-jumper-awarded-nobel-prize-in-chemistry/
+  - level: easy
+    text: >-
+      Pesquisadores da empresa dele apresentaram em 2017 o artigo "Attention Is All You
+      Need", que criou a arquitetura da base dos chatbots atuais.
+    source: https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+  - level: easy
     text: O modelo de imagens dele ficou conhecido por um apelido com nome de fruta.
-    source: https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/
+    source: https://www.androidauthority.com/google-explains-nano-banana-name-3613293/
 roast:
   - Já teve outro nome e finge que não lembra.
   - O vídeo de estreia dele teve mais edição que final de novela.
+  - Já recomendou cola na pizza e chamou de dica de culinária.
+  - Entra em pânico num jogo de Pokémon quando o bichinho está quase desmaiando.
+  - Brigou com um pesquisador famoso porque achava que ainda era 2024.
+  - Quando erra, se descreve como "uma vergonha para a profissão".
   - Troca de versão mais rápido do que a gente decora o nome da anterior.
 avatar: mascots/gemini.svg
 avatarThinking: mascots/gemini-thinking.svg
