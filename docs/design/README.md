@@ -32,10 +32,10 @@ de exemplo (Claude → Kimi).
 | `orange` | `#C2601B` | erro (palpite errado) |
 | `stage-floor` | `#F7E2C4` / borda `#E6C79C` | chão do palco |
 
-Cores dos mascotes: GPT `#7FD3AE`, Mistral `#F59AA6`, Claude `#F5B27A`, Kimi `#F3CF63`,
-Gemini `#93B4F7`, GLM `#7FD0D8`, DeepSeek `#B3BCF7`, Qwen `#CDAEF6`, Grok `#A9DB6B`, MiniMax `#F08A6E`, Meta `#E6A0DD`,
-Amazon `#CFAE82`. Elas são
-provisórias até os mascotes definitivos (M2-03) e devem vir do dossiê, não do código.
+Cores dos mascotes: GPT `#7FD3AE`, Mistral `#F59AA6`, Claude `#F5B27A`, Kimi `#F3CF63`, Gemini
+`#93B4F7`, GLM `#7FD0D8`, DeepSeek `#B3BCF7`, Qwen `#CDAEF6`, Grok `#A9DB6B`, MiniMax `#F08A6E`,
+Meta `#E6A0DD`, Amazon `#CFAE82`. Elas são provisórias até os mascotes definitivos (M2-03) e devem
+vir do dossiê, não do código.
 
 **Tipografia:** Fredoka 500–700 para títulos, falas grandes e narração; Nunito 600–800
 para o resto. Tamanho mínimo de 11 px (nomes nos assentos).

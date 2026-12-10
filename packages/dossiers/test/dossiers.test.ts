@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { normalizeAlias } from "../src/index.ts";
@@ -60,8 +60,13 @@ describe("dossiês do pacote", () => {
 
   it("usa a cor de cada mascote da tabela do design", () => {
     const colors = designColors();
-    // A tabela já traz os mascotes novos (M4-06b), cujos dossiês chegam no M4-06a.
-    expect([...colors.keys()].sort()).toEqual(expect.arrayContaining(EXPECTED_IDS));
+    // A tabela cobre exatamente os mascotes do pacote (os dossiês dos novos chegam no M4-06a).
+    const mascotIds = readdirSync(new URL("../mascots/", import.meta.url))
+      .filter((file) => file.endsWith(".svg") && !file.endsWith("-thinking.svg"))
+      .map((file) => file.slice(0, -".svg".length))
+      .sort();
+    expect([...colors.keys()].sort()).toEqual(mascotIds);
+    expect(new Set(colors.values()).size).toBe(colors.size);
     for (const dossier of load()) {
       expect(dossier.color.toUpperCase(), dossier.id).toBe(colors.get(dossier.id));
     }

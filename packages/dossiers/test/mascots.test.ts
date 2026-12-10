@@ -246,6 +246,19 @@ describe("parseXml", () => {
 });
 
 describe("mascotes", () => {
+  it("as cores da lista batem com a tabela de docs/design/README.md", () => {
+    const readme = readFileSync(new URL("../../../docs/design/README.md", import.meta.url), "utf8");
+    const start = readme.indexOf("Cores dos mascotes:");
+    const section = readme.slice(start, readme.indexOf("\n\n", start));
+    const table = new Map<string, string>();
+    for (const match of section.matchAll(/([A-Za-z]+) `(#[0-9A-Fa-f]{6})`/g)) {
+      table.set((match[1] ?? "").toLowerCase(), (match[2] ?? "").toUpperCase());
+    }
+    expect(new Map(MASCOTS.map((mascot) => [mascot.id, mascot.color.toUpperCase()]))).toEqual(
+      table,
+    );
+  });
+
   for (const mascot of MASCOTS) {
     for (const expression of EXPRESSIONS) {
       const file = `${mascot.id}${expression.suffix}.svg`;
