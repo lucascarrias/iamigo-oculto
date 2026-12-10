@@ -60,7 +60,8 @@ describe("dossiês do pacote", () => {
 
   it("usa a cor de cada mascote da tabela do design", () => {
     const colors = designColors();
-    expect([...colors.keys()].sort()).toEqual(EXPECTED_IDS);
+    // A tabela já traz os mascotes novos (M4-06b), cujos dossiês chegam no M4-06a.
+    expect([...colors.keys()].sort()).toEqual(expect.arrayContaining(EXPECTED_IDS));
     for (const dossier of load()) {
       expect(dossier.color.toUpperCase(), dossier.id).toBe(colors.get(dossier.id));
     }
