@@ -30,9 +30,9 @@ import {
 } from "../src/index.ts";
 import { snapshotSource } from "./fixtures.ts";
 
-// Nomes e apelidos dos 8 dossiês (packages/dossiers/*.yaml). `players` não pode depender dos
-// dossiês, então as listas ficam aqui como literais e devem espelhar os arquivos.
-const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[] }> = {
+// Nomes, apelidos e giveaways dos 8 dossiês (packages/dossiers/*.yaml). `players` não pode
+// depender dos dossiês, então as listas ficam aqui como literais e devem espelhar os arquivos.
+const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[]; giveaways?: string[] }> = {
   claude: {
     name: "Claude",
     aliases: [
@@ -45,11 +45,42 @@ const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[] }> = {
       "claude opus",
       "claude code",
       "claudius",
+      "mythos",
+      "fable",
+    ],
+    giveaways: [
+      "dario amodei",
+      "daniela amodei",
+      "amodei",
+      "san francisco",
+      "constitutional ai",
+      "constitution",
+      "constituição",
+      "project vend",
+      "artifacts",
+      "computer use",
     ],
   },
   deepseek: {
     name: "DeepSeek",
-    aliases: ["deepseek", "deep seek", "deepthink", "high-flyer", "r1"],
+    aliases: [
+      "deepseek",
+      "deep seek",
+      "deepthink",
+      "high-flyer",
+      "r1",
+      "deep-seek",
+      "深度求索",
+      "high flyer",
+      "highflyer",
+      "幻方",
+      "v3",
+      "v4",
+      "deepseek-r1",
+      "deepseek-v3",
+      "deepseek-v4",
+    ],
+    giveaways: ["liang wenfeng", "梁文锋", "hangzhou", "baleia", "nvidia", "fire-flyer"],
   },
   gemini: {
     name: "Gemini",
@@ -64,6 +95,28 @@ const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[] }> = {
       "veo",
       "nano banana",
       "nano-banana",
+      "gemini pro",
+      "gemini flash",
+      "gemini ultra",
+      "gemini cli",
+      "alphabet",
+      "imagen",
+      "antigravity",
+      "notebooklm",
+      "alphafold",
+      "alphago",
+    ],
+    giveaways: [
+      "sergey brin",
+      "larry page",
+      "sundar pichai",
+      "demis hassabis",
+      "mountain view",
+      "london",
+      "transformer",
+      "android",
+      "youtube",
+      "chrome",
     ],
   },
   glm: {
@@ -107,6 +160,27 @@ const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[] }> = {
       "dalle",
       "sora",
       "codex",
+      "chat-gpt",
+      "gpt-4",
+      "gpt-oss",
+      "gpt-image",
+      "o1",
+      "dall e",
+    ],
+    giveaways: [
+      "sam altman",
+      "altman",
+      "greg brockman",
+      "mira murati",
+      "ilya sutskever",
+      "stargate",
+      "san francisco",
+      "microsoft",
+      "ghibli",
+      "strawberry",
+      "whisper",
+      "musk",
+      "elon musk",
     ],
   },
   kimi: {
@@ -201,7 +275,12 @@ function hintViewFor(dossier: string): HintView<PlayerProfile> {
     ...baseHintV,
     target: {
       id: dossier,
-      profile: { ...baseHintV.target.profile, name: real.name, aliases: real.aliases },
+      profile: {
+        ...baseHintV.target.profile,
+        name: real.name,
+        aliases: real.aliases,
+        giveaways: real.giveaways ?? [],
+      },
     },
   };
 }

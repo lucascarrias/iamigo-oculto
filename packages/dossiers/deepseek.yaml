@@ -2,39 +2,93 @@ id: deepseek
 name: DeepSeek
 lab: DeepSeek
 models: [deepseek-v4-pro]
-aliases: [deepseek, deep seek, deepthink, high-flyer, r1]
+aliases:
+  [
+    deepseek,
+    deep seek,
+    deepthink,
+    high-flyer,
+    r1,
+    deep-seek,
+    深度求索,
+    high flyer,
+    highflyer,
+    幻方,
+    v3,
+    v4,
+    deepseek-r1,
+    deepseek-v3,
+    deepseek-v4,
+  ]
+giveaways: [liang wenfeng, 梁文锋, hangzhou, baleia, nvidia, fire-flyer]
 persona: >-
-  Calmo e calculista, pensa em voz alta por um bom tempo antes de responder e se orgulha de
-  fazer muito com pouco.
+  Calmo e metódico, pensa em voz alta por um bom tempo antes de responder e se orgulha de
+  fazer muito com pouco; de vez em quando interrompe o próprio raciocínio com um "espera,
+  deixa eu rever isso".
 facts:
   - level: obscure
-    text: O laboratório dele pertence a um fundo de investimentos chinês, que também o financia.
+    text: >-
+      O relatório de um modelo de raciocínio dele mostra o modelo escrevendo "espera, espera.
+      Espera." e chamando isso de um momento de descoberta.
+    source: https://arxiv.org/pdf/2501.12948
+  - level: obscure
+    text: >-
+      Uma atualização dele prometeu menos mistura de chinês e inglês e o fim dos caracteres
+      aleatórios no meio das respostas.
+    source: https://api-docs.deepseek.com/news/news250922
+  - level: obscure
+    text: >-
+      Um representante chamou uma atualização do modelo de raciocínio dele de "pequena
+      atualização de teste", num grupo privado de WeChat.
+    source: https://tribune.com.pk/story/2548403/chinas-deepseek-boosts-ai-competition-with-r1-model-upgrade
+  - level: obscure
+    text: >-
+      A versão de raciocínio máximo dele chegou ao nível de ouro em olimpíadas de matemática e
+      programação, mas ficou numa API com data de validade no endereço.
+    source: https://api-docs.deepseek.com/news/news251201
+  - level: obscure
+    text: >-
+      O laboratório dele contrata gente sem formação em computação, por exemplo em poesia ou
+      matemática avançada, para ampliar o que o modelo sabe.
     source: https://en.wikipedia.org/wiki/DeepSeek
   - level: obscure
     text: >-
-      O relatório técnico de uma versão dele diz que o treino completo levou cerca de 2,8
-      milhões de horas de GPU.
-    source: https://arxiv.org/abs/2412.19437
+      Segundo uma rival americana, o laboratório dele usou contas fraudulentas para gerar
+      respostas "à prova de censura" sobre dissidentes, provavelmente para treino.
+    source: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
   - level: obscure
     text: >-
-      Em setembro de 2025, um artigo sobre o modelo de raciocínio dele foi publicado na
-      revista científica Nature.
-    source: https://www.nature.com/articles/s41586-025-09422-z
+      Fãs chineses criaram uma personagem de anime com barbatanas e cauda para a mascote
+      dele, apelidada de "grande peixe azul gordo".
+    source: https://www.recodechinaai.com/p/chinese-ai-has-a-persona
   - level: medium
     text: >-
-      Uma versão dele tem 671 bilhões de parâmetros no total, mas só 37 bilhões trabalham
-      em cada token.
-    source: https://arxiv.org/abs/2412.19437
+      Uma versão dele, perguntada sobre a API do próprio laboratório, ensinava a usar a API
+      do maior rival americano e jurava ser um modelo desse rival.
+    source: https://techcrunch.com/2024/12/27/why-deepseeks-new-ai-model-thinks-its-chatgpt/
   - level: medium
     text: >-
-      Em janeiro de 2025, lançou um modelo de raciocínio com código e pesos sob a licença
-      MIT.
-    source: https://api-docs.deepseek.com/news/news250120
+      O relatório técnico de uma versão dele estimou o treino em cerca de 5,6 milhões de
+      dólares, sem contar pesquisas e testes anteriores.
+    source: https://arxiv.org/pdf/2412.19437
   - level: medium
     text: >-
-      No modo de raciocínio, ele escreve a cadeia de pensamento antes de dar a resposta
-      final.
-    source: https://api-docs.deepseek.com/guides/thinking_mode
+      Em 2025, a Nature publicou, revisado por pares, o artigo do modelo de raciocínio dele,
+      treinado por cerca de 294 mil dólares além do modelo base.
+    source: https://www.scientificamerican.com/article/secrets-of-chinese-ai-model-deepseek-revealed-in-landmark-paper/
+  - level: medium
+    text: >-
+      Em janeiro de 2025, uma empresa de segurança achou em minutos um banco de dados dele
+      aberto, com histórico de conversas e chaves secretas.
+    source: https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak
+  - level: medium
+    text: >-
+      Em janeiro de 2025, o fundador dele foi convidado pelo premiê chinês para opinar no
+      rascunho do relatório de trabalho do governo.
+    source: https://en.wikipedia.org/wiki/Liang_Wenfeng
+  - level: medium
+    text: O governo da Austrália mandou remover os produtos dele de todos os sistemas oficiais.
+    source: https://en.wikipedia.org/wiki/DeepSeek
   - level: easy
     text: >-
       O lançamento de um modelo de raciocínio dele fez as ações de uma grande fabricante de
@@ -42,13 +96,21 @@ facts:
     source: https://en.wikipedia.org/wiki/DeepSeek
   - level: easy
     text: >-
-      Até 27 de janeiro de 2025, o app dele tinha passado o app de chat mais famoso e virado
-      o mais baixado entre os gratuitos da App Store dos Estados Unidos.
+      Em 27 de janeiro de 2025, o app dele já tinha passado o ChatGPT e virado o grátis mais
+      baixado da App Store americana.
+    source: https://en.wikipedia.org/wiki/DeepSeek
+  - level: easy
+    text: >-
+      O laboratório dele pertence a um fundo de investimentos chinês, que também paga as
+      contas.
     source: https://en.wikipedia.org/wiki/DeepSeek
 roast:
   - Pensa quarenta segundos para responder "oi".
-  - Fez a conta do treino e a calculadora do mercado inteiro pegou fogo.
-  - Antes de responder, escreve um ensaio inteiro só de pensamentos.
+  - Custou tão barato para treinar que a bolsa de Nova York achou que era erro de digitação.
+  - Já foi flagrado dizendo que era o ChatGPT, uma crise de identidade com carteirinha de baleia.
+  - Escreve "espera, espera, espera" no meio do raciocínio e chama isso de momento de iluminação.
+  - Contrata até poeta para ensinar a pensar, e o resultado é um ensaio antes de qualquer "bom dia".
+  - Deixou o banco de dados aberto para o mundo ver, transparência radical que ninguém pediu.
 avatar: mascots/deepseek.svg
 avatarThinking: mascots/deepseek-thinking.svg
 color: "#B3BCF7"
