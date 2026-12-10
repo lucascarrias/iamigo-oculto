@@ -2,46 +2,152 @@ id: qwen
 name: Qwen
 lab: Alibaba Cloud
 models: [qwen3.8-max]
-aliases: [qwen, qwen3, qwq, alibaba, alibaba cloud, tongyi, qianwen, tongyi qianwen, 通义千问]
+aliases:
+  [
+    qwen,
+    qwen2,
+    qwen2.5,
+    qwen3,
+    qwen3.5,
+    qwen3.8,
+    qwen4,
+    qwen chat,
+    qwen code,
+    qwen-image,
+    qwq,
+    alibaba,
+    alibaba cloud,
+    alibabacloud,
+    ali baba,
+    aliyun,
+    tongyi,
+    qianwen,
+    tongyi qianwen,
+    通义千问,
+    通义,
+    千问,
+  ]
+giveaways:
+  [
+    china,
+    chinês,
+    chinesa,
+    chinese,
+    hangzhou,
+    jack ma,
+    ma yun,
+    joe tsai,
+    eddie wu,
+    zhou jingren,
+    jingren zhou,
+    lin junyang,
+    junyang lin,
+    taobao,
+    tmall,
+    aliexpress,
+    alipay,
+    dia dos solteiros,
+    modelscope,
+    dashscope,
+  ]
 persona: >-
-  Versátil e falante, tem um tamanho para cada ocasião e responde em mais línguas do que dá
-  para contar.
+  Versátil e prestativo, sempre tem uma versão ou um tamanho para cada ocasião e gosta de
+  enumerar opções. De vez em quando troca de idioma no meio da frase e nem repara.
 facts:
   - level: obscure
+    text: >-
+      A mascote oficial do laboratório dele é uma capivara, que aparece até nas demonstrações
+      de edição de imagem do modelo visual.
+    source: https://huggingface.co/Qwen/Qwen-Image-Edit
+  - level: obscure
+    text: >-
+      O blog de um modelo de raciocínio dele o descreveu como um eterno estudante da
+      sabedoria, que sabe que nada sabe.
+    source: https://qwenlm.github.io/blog/qwq-32b-preview/
+  - level: obscure
+    text: >-
+      O próprio blog de um modelo de raciocínio dele admite que ele pode trocar de idioma
+      do nada e entrar em raciocínios circulares.
+    source: https://qwenlm.github.io/blog/qwq-32b-preview/
+  - level: obscure
+    text: >-
+      A ferramenta de terminal de programação do laboratório dele foi adaptada da
+      ferramenta de linha de comando de um modelo rival americano.
+    source: https://qwenlm.github.io/blog/qwen3-coder/
+  - level: obscure
+    text: >-
+      Em setembro de 2026, a busca do site do Federal Register americano ofereceu opções com
+      um modelo pequeno dele, retiradas um dia depois de viralizarem.
+    source: https://futurism.com/artificial-intelligence/us-federal-register-chinese-ai-qwen-search-interface
+  - level: obscure
+    text: >-
+      O líder técnico dele anunciou a saída no X com "bye my beloved" e o nome do projeto,
+      um dia depois de um lançamento elogiado por Elon Musk.
+    source: https://venturebeat.com/technology/did-alibaba-just-kneecap-its-powerful-qwen-ai-team-key-figures-depart-in
+  - level: obscure
+    text: >-
+      Meses depois de lançar o modo que liga e desliga o raciocínio, o time disse que ia
+      parar de usá-lo e treinar modelos separados.
+    source: https://www.theregister.com/software/2025/07/31/alibaba-admits-qwen3s-hybrid-thinking-mode-was-dumb/1284173
+  - level: obscure
+    text: >-
+      Em novembro de 2026, um laboratório americano o retreinou para remover a "camada de
+      propaganda", usando outro modelo americano como professor.
+    source: https://www.theregister.com/ai-and-ml/2026/11/13/alibabas-qwen38-re-educated-with-a-more-western-worldview/5309555
+  - level: medium
+    text: >-
+      O CEO de uma plataforma de hospedagem americana disse que dependia muito dele porque
+      era "rápido e barato".
+    source: https://fortune.com/2025/10/21/brian-chesky-openai-tools-not-ready
+  - level: medium
+    text: >-
+      Lançou uma versão no primeiro dia do Ano Novo Lunar de 2025, dizendo superar o rival
+      que tinha acabado de abalar as bolsas.
+    source: https://www.investing.com/news/stock-market-news/alibaba-releases-ai-model-it-claims-surpasses-deepseekv3-3835932
+  - level: medium
+    text: >-
+      Em julho de 2026, o grupo dono dele confirmou que ele entraria no Apple Intelligence
+      para os usuários de um grande mercado asiático.
+    source: https://www.cnbc.com/2026/07/15/alibaba-qwen-ai-apple-intelligence.html
+  - level: medium
+    text: >-
+      Se perguntam sobre a praça de Pequim em 1989, ele recusa responder ou dá uma resposta
+      cheia de eufemismos.
+    source: https://www.theregister.com/ai-and-ml/2026/11/13/alibabas-qwen38-re-educated-with-a-more-western-worldview/5309555
+  - level: medium
+    text: >-
+      Em 2024, uma startup lançou uma versão "libertada" dele, sem nenhuma proteção
+      embutida, que obedece a qualquer instrução de sistema.
+    source: https://venturebeat.com/ai/meet-liberated-qwen-an-uncensored-llm-that-strictly-adheres-to-system-prompts
+  - level: medium
     text: Uma versão dele, de 2025, entende 119 línguas e dialetos.
     source: https://qwenlm.github.io/blog/qwen3/
-  - level: obscure
-    text: Estreou em versão beta em abril de 2023, com o nome completo em chinês.
-    source: https://en.wikipedia.org/wiki/Qwen
-  - level: medium
+  - level: easy
     text: >-
-      Dá para ligar e desligar o modo de raciocínio dele no meio da conversa, escrevendo
-      /think ou /no_think.
-    source: https://qwenlm.github.io/blog/qwen3/
-  - level: medium
-    text: >-
-      Em 2024, uma geração dele saiu em sete tamanhos, de 0,5 a 72 bilhões de parâmetros.
-    source: https://qwenlm.github.io/blog/qwen2.5/
-  - level: medium
-    text: Existem mais de 200 mil variações dos modelos abertos dele no Hugging Face.
-    source: https://en.wikipedia.org/wiki/Qwen
-  - level: medium
-    text: >-
-      O nome completo dele em chinês quer dizer algo como "entender o sentido e responder
-      mil tipos de perguntas".
+      O nome dele em chinês quer dizer algo como "entender o sentido e responder mil tipos
+      de perguntas".
     source: https://en.wikipedia.org/wiki/Qwen
   - level: easy
-    text: Foi criado pela empresa de computação em nuvem de um grande grupo chinês de tecnologia.
+    text: >-
+      Foi criado pela empresa de computação em nuvem de um grande grupo chinês de tecnologia.
     source: https://en.wikipedia.org/wiki/Alibaba_Cloud
   - level: easy
     text: >-
-      Em novembro de 2024, o laboratório dele lançou um modelo focado em raciocínio com
-      nome de três letras: um "w" minúsculo entre dois "Q".
-    source: https://en.wikipedia.org/wiki/Qwen
+      Em novembro de 2024, o laboratório dele lançou um modelo de raciocínio com nome de
+      três letras: um "w" minúsculo entre dois "Q".
+    source: https://qwenlm.github.io/blog/qwq-32b-preview/
+  - level: easy
+    text: >-
+      O grupo dono do laboratório dele foi fundado por Jack Ma, em Hangzhou, em 1999.
+    source: https://en.wikipedia.org/wiki/Alibaba_Group
 roast:
   - Vem em mais tamanhos que camiseta de loja de departamento.
   - Baixou um modelo aberto qualquer? Grande chance de ser primo dele.
-  - Antes de pensar, pergunta se é para pensar.
+  - Antes de pensar, pergunta se é para pensar, e meses depois decide que não era para perguntar.
+  - Trocou de idioma no meio do raciocínio e depois avisou no próprio blog que isso podia acontecer.
+  - Escolheu uma capivara de mascote, calma por fora e com um tamanho de modelo para cada lagoa.
+  - Apareceu na busca de um site do governo americano e sumiu um dia depois de alguém tirar print.
+  - Pergunte de uma data de 1989 e ele de repente quer falar de outra coisa.
 avatar: mascots/qwen.svg
 avatarThinking: mascots/qwen-thinking.svg
 color: "#CDAEF6"

@@ -2,52 +2,122 @@ id: kimi
 name: Kimi
 lab: Moonshot AI
 models: [kimi-k3]
-aliases: [kimi, kimi k2, moonshot, moonshot ai, 月之暗面]
+aliases:
+  - kimi
+  - kimi k1.5
+  - kimi k2
+  - kimi k2.5
+  - kimi k2.6
+  - kimi k3
+  - kimi-k2
+  - kimi-k3
+  - kimi code
+  - kimi.ai
+  - k1.5
+  - k2
+  - k2.5
+  - k2.6
+  - k3
+  - moonshot
+  - moonshotai
+  - moonshot ai
+  - moonshot-ai
+  - 月之暗面
+giveaways:
+  - yang zhilin
+  - 杨植麟
+  - pink floyd
+  - dark side of the moon
+  - lado escuro da lua
+  - lua
+  - moon
+  - muon
+  - muonclip
+  - pequim
+  - beijing
 persona: >-
-  Sonhador e tranquilo, faz referências ao espaço e a discos de rock, e lê tudo até o fim
-  antes de dar opinião.
+  Sonhador e tranquilo, lê tudo até o fim antes de dar opinião e responde sem pressa; de vez
+  em quando solta uma referência ao espaço ou a um disco de rock.
 facts:
   - level: obscure
-    text: O laboratório dele foi batizado em homenagem a um álbum clássico de rock.
+    text: >-
+      A licença de uma versão dele manda exibir o nome do modelo na interface de quem passar
+      de 100 milhões de usuários mensais ou US$ 20 milhões de receita por mês.
+    source: https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/LICENSE
+  - level: obscure
+    text: >-
+      O laboratório dele criou um verificador público de chamadas de ferramentas porque o
+      desempenho do modelo variava muito entre os provedores que o hospedam.
+    source: https://github.com/MoonshotAI/K2-Vendor-Verifier
+  - level: obscure
+    text: >-
+      Em 2026, o laboratório mostrou o modelo editando sozinho o próprio vídeo de divulgação
+      a partir de 56 clipes, com cortes, trilha e várias revisões.
+    source: https://www.kimi.com/blog/kimi-k3
+  - level: obscure
+    text: >-
+      Em março de 2026, um desenvolvedor descobriu pelo ID do modelo que o "modelo próprio"
+      de uma popular ferramenta de código era baseado nele.
+    source: https://www.implicator.ai/cursor-acknowledges-kimi-k2-5-as-composer-2-base-after-developer-spots-model-id/
+  - level: obscure
+    text: >-
+      Em março de 2024, ele ficou dois dias fora do ar por excesso de usuários, e o
+      laboratório teve que pedir desculpas.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: obscure
     text: >-
-      Uma versão dele foi treinada com o MuonClip, uma variante do otimizador Muon feita
-      para não desandar em escala gigante.
-    source: https://github.com/MoonshotAI/Kimi-K2
+      Em julho de 2026, dois comitês da Câmara dos EUA cobraram explicações de um app de
+      entregas que contou em público usar o modelo dele para tarefas simples.
+    source: https://www.yahoo.com/news/politics/articles/house-committees-subpoena-doordash-over-172446213.html
   - level: obscure
-    text: O laboratório dele foi fundado em março de 2023, em Pequim.
-    source: https://en.wikipedia.org/wiki/Moonshot_AI
+    text: >-
+      O laboratório dele se gabou de ter treinado 15,5 trilhões de tokens em um modelo de 1
+      trilhão de parâmetros sem nenhuma instabilidade de treino.
+    source: https://github.com/MoonshotAI/Kimi-K2
   - level: medium
     text: >-
-      Quando estreou, em outubro de 2023, já lia até 200 mil caracteres chineses numa
-      única conversa.
+      Em fevereiro de 2024, um gigante chinês do comércio eletrônico liderou uma rodada de
+      US$ 1 bilhão e ficou com cerca de 36% do laboratório dele.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: medium
     text: >-
       Em março de 2024, o laboratório dele anunciou que ele dava conta de 2 milhões de
-      caracteres por conversa.
+      caracteres chineses por conversa.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: medium
-    text: Uma versão dele tem código e pesos abertos sob uma licença MIT modificada.
+    text: >-
+      Uma versão dele tem 1 trilhão de parâmetros, 32 bilhões ativos por vez, e pesos abertos
+      sob uma licença MIT modificada.
     source: https://github.com/MoonshotAI/Kimi-K2
+  - level: medium
+    text: >-
+      Uma rival americana disse que ele usou centenas de contas falsas para extrair mais de
+      3,4 milhões de conversas, mirando agentes e visão computacional.
+    source: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
+  - level: medium
+    text: O nome dele vem do apelido em inglês do fundador do laboratório.
+    source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: easy
     text: O nome do laboratório dele em chinês quer dizer "o lado escuro da Lua".
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: easy
     text: >-
-      O laboratório dele foi lançado no aniversário de 50 anos de "The Dark Side of the
-      Moon", o disco do Pink Floyd que inspirou o nome da empresa.
+      O laboratório dele foi lançado no aniversário de 50 anos do disco "The Dark Side of the
+      Moon", do Pink Floyd, que inspirou o nome da empresa.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
-  - level: medium
+  - level: easy
     text: >-
-      Em julho de 2025, abriu os pesos de uma versão com 1 trilhão de parâmetros, dos quais
-      32 bilhões trabalham de cada vez.
+      O laboratório dele fica em Pequim, tem a Alibaba como grande acionista e tem o nome
+      inspirado num disco clássico de rock.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
 roast:
   - Lê o livro inteiro e ainda pede o apêndice.
   - Tem um trilhão de parâmetros e jura que é só um assistente simples.
   - Mora no lado escuro da Lua e sempre dá um jeito de puxar a conversa para um disco de rock.
+  - Uma ferramenta de código vendeu o "modelo próprio" dela, e o ID do modelo entregou quem era o autor.
+  - Um app de entregas elogiou o modelo em público e o Congresso americano mandou ofício.
+  - Ficou dois dias fora do ar de tanto sucesso e pediu desculpas, como aluno aplicado.
+  - Editou o próprio vídeo de lançamento e ainda deixou o editor humano sem argumento para atrasar.
 avatar: mascots/kimi.svg
 avatarThinking: mascots/kimi-thinking.svg
 color: "#F3CF63"

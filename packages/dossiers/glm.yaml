@@ -2,38 +2,94 @@ id: glm
 name: GLM
 lab: Z.ai
 models: [glm-5.3]
-aliases: [glm, chatglm, chat glm, zhipu, zhipu ai, z.ai, zai, knowledge atlas, 智谱]
+aliases:
+  - glm
+  - glm-4.5
+  - glm-4.7
+  - glm-5
+  - glm-5.3
+  - glm 5
+  - chatglm
+  - chat glm
+  - autoglm
+  - zhipu
+  - zhipu ai
+  - zhipuai
+  - zhipu huazhang
+  - 智谱
+  - 智谱华章
+  - 智谱清言
+  - z.ai
+  - z ai
+  - zai
+  - knowledge atlas
+giveaways:
+  - tang jie
+  - 唐杰
+  - zhang peng
+  - 张鹏
+  - tsinghua
+  - 清华
+  - beijing
+  - pequim
+  - zcode
+  - cogview
+  - cogvideox
+  - general language model
 persona: >-
-  Acadêmico e formal, fala como quem acabou de sair da biblioteca e corrige com paciência
-  quem erra o nome dele.
+  Acadêmico e formal, fala como quem acabou de sair da biblioteca e responde com
+  fundamentação; de vez em quando corrige com paciência quem erra o nome dele.
 facts:
   - level: obscure
     text: >-
-      Nasceu de um artigo acadêmico de 2021 sobre pré-treino com "preenchimento
-      autorregressivo de lacunas".
-    source: https://arxiv.org/abs/2103.10360
+      Em janeiro de 2026, o laboratório dele passou a aceitar só 20% das novas assinaturas
+      diárias do plano de programação por falta de capacidade de computação.
+    source: https://www.implicator.ai/zhipus-coding-agent-got-too-popular-now-its-rationing-access/
   - level: obscure
     text: >-
-      O laboratório dele começou dentro da Universidade Tsinghua, em 2019, e depois virou
-      uma empresa independente.
+      Em fevereiro de 2026, o laboratório dele fez um pedido público por parceiros de
+      computação, e as ações caíram quase 23% num só dia.
+    source: https://www.silicon.co.uk/e-innovation/artificial-intelligence/zhipu-ai-resources-628788
+  - level: obscure
+    text: >-
+      A documentação oficial dele ensina a usar o plano de programação do laboratório dentro
+      da ferramenta de código de uma rival americana.
+    source: https://docs.z.ai/devpack/tool/claude
+  - level: obscure
+    text: >-
+      Um relatório de uma rival americana diz que ele montou 50 exploits de navegador em 410
+      tentativas, contra 56 do modelo mais forte dela.
+    source: https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-claims-popular-chinese-ai-model-has-mythos-class-hacking-abilities-frontier-red-teaming-report-details-weak-safeguards-on-open-weight-ai
+  - level: obscure
+    text: >-
+      Em janeiro de 2026, o laboratório dele lançou um modelo multimodal que, segundo ele,
+      foi treinado inteiramente em chips da Huawei, sem Nvidia.
+    source: https://www.implicator.ai/zhipus-coding-agent-got-too-popular-now-its-rationing-access/
+  - level: obscure
+    text: >-
+      O nome chinês do laboratório dele costuma ser traduzido por pesquisadores como "espectro
+      da sabedoria".
     source: https://en.wikipedia.org/wiki/Zhipu_AI
-  - level: obscure
-    text: >-
-      Uma versão dele de 2023, com 6,2 bilhões de parâmetros, rodava quantizada em placas
-      de vídeo comuns, precisando de no mínimo cerca de 6 GB de memória.
-    source: https://github.com/zai-org/ChatGLM-6B
   - level: medium
     text: >-
-      O laboratório dele abriu o capital na bolsa de Hong Kong em 8 de janeiro de 2026.
-    source: https://en.wikipedia.org/wiki/Zhipu_AI
+      Em janeiro de 2025, o governo dos EUA pôs o laboratório dele na lista de entidades
+      restritas, por avançar a IA para a modernização militar chinesa.
+    source: https://finance.yahoo.com/news/us-adds-16-entities-trade-143501437.html
+  - level: medium
+    text: >-
+      Em 2025, o criador de um famoso chatbot americano escreveu que ele é oferecido a
+      governos como a "resposta da China" ao programa internacional dele.
+    source: https://openaiglobalaffairs.substack.com/p/chinese-progress-at-the-front
   - level: medium
     text: >-
       Uma versão dele de 2025 tem 355 bilhões de parâmetros no total, 32 bilhões ativos, e
       alterna entre modo pensando e modo de resposta imediata.
     source: https://github.com/zai-org/GLM-4.5
+  - level: medium
+    text: Uma versão dele de 2025 roda em apenas oito placas Nvidia H20.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: easy
-    text: >-
-      O nome dele é uma sigla de três letras para "General Language Model".
+    text: O nome dele é uma sigla de três letras para "General Language Model".
     source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: easy
     text: >-
@@ -41,12 +97,22 @@ facts:
       letra só, mais ".ai".
     source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: easy
-    text: Antes, o nome dele começava com "Chat"; depois ficaram só as três letras.
+    text: >-
+      Em 8 de janeiro de 2026, o laboratório dele virou a primeira grande empresa chinesa de
+      modelos de linguagem a abrir capital, na bolsa de Hong Kong.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: easy
+    text: >-
+      O laboratório dele nasceu como um spin-out da Universidade Tsinghua e, desde 2025,
+      publica os modelos com licença MIT.
     source: https://en.wikipedia.org/wiki/Zhipu_AI
 roast:
   - Tem nome de sigla de cartório.
   - Explicou o próprio nome em tantas festas que o laboratório passou a atender por uma letra só.
   - Saiu da universidade, mas a universidade não saiu dele.
+  - Entrou na lista de restrição comercial dos EUA e mesmo assim estreou na bolsa com festa.
+  - Pediu socorro em público por falta de computação e a ação caiu quase 23%, pressão acadêmica de verdade.
+  - Vende plano de programação que roda dentro do aplicativo da concorrência, educado mas aproveitador.
 avatar: mascots/glm.svg
 avatarThinking: mascots/glm-thinking.svg
 color: "#7FD0D8"
