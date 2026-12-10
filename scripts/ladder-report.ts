@@ -11,6 +11,8 @@ import { parseArgs } from "node:util";
 import { type Match, parseMatch } from "../packages/engine/src/index.ts";
 import { buildReport, formatReport } from "./lib/ladder.ts";
 
+const USAGE = "Uso: node scripts/ladder-report.ts --dir <pasta> [--json]";
+
 export type Io = { out: (text: string) => void; err: (text: string) => void };
 
 /** Lê as partidas de uma pasta; o que não der para ler ou validar vira aviso. */
@@ -40,12 +42,12 @@ export function main(argv: string[], io: Io): number {
       options: { dir: { type: "string" }, json: { type: "boolean" } },
       strict: true,
     }).values;
-  } catch (error) {
-    io.err(`${error instanceof Error ? error.message : String(error)}\n`);
+  } catch {
+    io.err(`Argumentos inválidos.\n${USAGE}\n`);
     return 2;
   }
   if (values.dir === undefined) {
-    io.err("Uso: node scripts/ladder-report.ts --dir <pasta> [--json]\n");
+    io.err(`${USAGE}\n`);
     return 2;
   }
   let loaded: ReturnType<typeof loadMatches>;
@@ -61,6 +63,8 @@ export function main(argv: string[], io: Io): number {
   if (values.json) io.out(`${JSON.stringify(report, null, 2)}\n`);
   else {
     io.out(formatReport(report));
+    // Avisos (arquivos ignorados) vão para o stderr no modo texto; no --json ficam no relatório.
+    for (const warning of report.warnings) io.err(`Aviso: ${warning}\n`);
   }
   return loaded.matches.length === 0 ? 1 : 0;
 }

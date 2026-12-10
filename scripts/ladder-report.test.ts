@@ -10,7 +10,9 @@ import {
   buildReport,
   factReuse,
   formatPercent,
+  formatReport,
   hasApology,
+  isClaude,
   significantWords,
   summarize,
 } from "./lib/ladder.ts";
@@ -22,7 +24,9 @@ async function readFixture(name: string): Promise<Match> {
   return parseMatch(JSON.parse(readFileSync(fixturePath(name), "utf8")));
 }
 
-// Partida sintética de 6 jogadores (cada turno tem candidatos: 5, 5, 4, 3 → turnos 1-3 abertos).
+// Partida sintética de 6 jogadores (candidatos por turno: 5, 5, 4, 3 → turnos 1-3 abertos, 4
+// fechado). Cada rodada tem um palpite de cada um dos 5 jogadores que não apresentam, então o
+// `total` de `round_scored` (5) bate com a quantidade de `guess_made`.
 type Draft = Record<string, unknown>;
 const ids = ["a", "b", "c", "d", "e", "f"];
 
@@ -31,8 +35,30 @@ function syntheticMatch(scores: Record<string, number>, id = "sintetica"): Match
   const push = (event: Draft) => {
     events.push({ seq: events.length + 1, at: "2026-12-24T21:00:00.000Z", ...event });
   };
-  const scored = (turn: number, round: number, hits: number) =>
-    push({ type: "round_scored", turn, round, hits, total: 5 });
+  // Uma rodada: `hitters` acertam o alvo, os demais erram; `quips` por palpiteiro.
+  const round = (
+    turn: number,
+    roundNumber: number,
+    presenter: string,
+    target: string,
+    hitters: string[],
+    quips: Record<string, string> = {},
+  ) => {
+    for (const by of ids.filter((p) => p !== presenter)) {
+      const wrong = ids.find((p) => p !== target && p !== by) as string;
+      push({
+        type: "guess_made",
+        turn,
+        round: roundNumber,
+        by,
+        target: hitters.includes(by) ? target : wrong,
+        ...(quips[by] === undefined ? {} : { quip: quips[by] }),
+      });
+    }
+    push({ type: "round_scored", turn, round: roundNumber, hits: hitters.length, total: 5 });
+  };
+  const hint = (turn: number, roundNumber: number, text: string) =>
+    push({ type: "hint_given", turn, round: roundNumber, text });
   push({ type: "match_started", participants: ids, firstPresenter: "a" });
   push({ type: "draw_completed", cycle: ids });
   push({
@@ -40,54 +66,38 @@ function syntheticMatch(scores: Record<string, number>, id = "sintetica"): Match
     by: "a",
     gift: { name: "Cata-vento", line: "Sinto muito pelo vento." },
   });
-  // Turno 1 (a → b): acertos 1/5, 3/5, 5/5; a primeira dica tem dígito.
+  // Turno 1 (a → b): b acerta na dica 1 e ERRA na 2 (ainda conta como acerto acumulado).
   push({ type: "turn_started", turn: 1, presenter: "a" });
-  push({
-    type: "hint_given",
-    turn: 1,
-    round: 1,
-    text: "O meu amigo oculto nasceu em 2019 num laboratório.",
-  });
-  push({
-    type: "guess_made",
-    turn: 1,
-    round: 1,
-    by: "b",
-    target: "c",
-    quip: "Laboratório de 2019, óbvio",
-  });
-  push({ type: "guess_made", turn: 1, round: 1, by: "c", target: "b", quip: "Parece o Claude" });
-  push({ type: "guess_made", turn: 1, round: 1, by: "d", target: "b" });
-  scored(1, 1, 1);
-  push({ type: "hint_given", turn: 1, round: 2, text: "O meu amigo oculto é chinês e barato." });
-  scored(1, 2, 3);
-  push({
-    type: "hint_given",
-    turn: 1,
-    round: 3,
-    text: "O meu amigo oculto se chama como um peixe.",
-  });
-  scored(1, 3, 5);
+  hint(1, 1, "O meu amigo oculto nasceu em 2019 num laboratório.");
+  round(1, 1, "a", "b", ["b"], { b: "Laboratório de 2019, óbvio", c: "Parece o Claude" });
+  hint(1, 2, "O meu amigo oculto é chinês e barato.");
+  round(1, 2, "a", "b", ["c", "d", "e"]);
+  hint(1, 3, "O meu amigo oculto se chama como um peixe.");
+  round(1, 3, "a", "b", ["b", "c", "d", "e", "f"]);
   push({ type: "friend_revealed", turn: 1, presenter: "a", target: "b" });
-  // Turno 2 (b → c): 5/5 na dica 1.
+  // Turno 2 (b → c): todos acertam na dica 1.
   push({ type: "turn_started", turn: 2, presenter: "b" });
-  push({ type: "hint_given", turn: 2, round: 1, text: "O meu amigo oculto adora poesia." });
-  scored(2, 1, 5);
+  hint(2, 1, "O meu amigo oculto adora poesia.");
+  round(2, 1, "b", "c", ["a", "c", "d", "e", "f"]);
   push({ type: "friend_revealed", turn: 2, presenter: "b", target: "c" });
   push({ type: "thanks_given", turn: 2, by: "c", to: "b", text: "Perdão, mas gostei." });
-  // Turno 3 (c → d): 2/5 e 5/5.
+  // Turno 3 (c → d): 2/5 e depois 5/5.
   push({ type: "turn_started", turn: 3, presenter: "c" });
-  push({ type: "hint_given", turn: 3, round: 1, text: "O meu amigo oculto mora numa nuvem." });
-  scored(3, 1, 2);
-  push({ type: "hint_given", turn: 3, round: 2, text: "O meu amigo oculto fala muito." });
-  scored(3, 2, 5);
+  hint(3, 1, "O meu amigo oculto mora numa nuvem.");
+  round(3, 1, "c", "d", ["a", "b"]);
+  hint(3, 2, "O meu amigo oculto fala muito.");
+  round(3, 2, "c", "d", ["a", "b", "d", "e", "f"]);
   push({ type: "friend_revealed", turn: 3, presenter: "c", target: "d" });
-  // Turno 4 (d → e): fechado, 5/5.
+  // Turno 4 (d → e): fechado, todos acertam.
   push({ type: "turn_started", turn: 4, presenter: "d" });
-  push({ type: "hint_given", turn: 4, round: 1, text: "O meu amigo oculto gosta de mapas." });
-  scored(4, 1, 5);
+  hint(4, 1, "O meu amigo oculto gosta de mapas.");
+  round(4, 1, "d", "e", ["a", "b", "c", "e", "f"]);
   push({ type: "friend_revealed", turn: 4, presenter: "d", target: "e" });
   push({ type: "match_finished", scores });
+  return buildMatch(events, id);
+}
+
+function buildMatch(events: Draft[], id = "sintetica"): Match {
   return parseMatch({
     id,
     schemaVersion: 1,
@@ -96,8 +106,8 @@ function syntheticMatch(scores: Record<string, number>, id = "sintetica"): Match
     participants: ids.map((p) => ({
       id: p,
       name: p.toUpperCase(),
-      dossier: p,
-      model: p === "a" ? "claude-sonnet-5-5" : `modelo-${p}`,
+      dossier: p === "a" ? "claude" : p,
+      model: `modelo-${p}`,
       provider: "x",
     })),
     events,
@@ -114,8 +124,9 @@ describe("auxiliares de texto", () => {
     expect(hasApology("Tudo certo por aqui")).toBe(false);
   });
 
-  it("considera só palavras de 4 letras ou mais, sem acento", () => {
-    expect([...significantWords("O Laboratório é de 2019, ok")]).toEqual(["laboratorio"]);
+  it("considera palavras de 4 letras ou mais e números, sem acento", () => {
+    expect([...significantWords("O Laboratório é de 2019, ok")]).toEqual(["laboratorio", "2019"]);
+    expect([...significantWords("119 línguas")]).toEqual(["119", "linguas"]);
   });
 
   it("formata porcentagem em pt-BR", () => {
@@ -149,7 +160,8 @@ describe("partida sintética", () => {
     expect(stats.open.turns).toBe(3);
     expect(stats.closed.turns).toBe(1);
     expect(stats.open.hitRateByHint).toEqual([8 / 15, 8 / 10, 1]);
-    expect(stats.open.cumulativeHitRate).toEqual([8 / 15, 13 / 15, 1]);
+    // Acumulado por palpiteiro: no turno 1, b acerta na dica 1 e erra na 2, mas segue contando.
+    expect(stats.open.cumulativeHitRate).toEqual([8 / 15, 14 / 15, 1]);
     expect(stats.open.reachedHint).toEqual([2 / 3, 1 / 3]);
     expect(stats.closed.cumulativeHitRate).toEqual([1, 1, 1]);
     expect(stats.closed.reachedHint).toEqual([0, 0]);
@@ -176,23 +188,28 @@ describe("partida sintética", () => {
     // Dicas da rodada 1: 4, uma com dígito.
     expect(stats.round1Hints).toBe(4);
     expect(stats.round1DigitRate).toBe(0.25);
-    // 3 palpites, 2 com comentário; só "Laboratório de 2019, óbvio" repete palavras da dica (1 de 2).
-    expect(stats.quips.guesses).toBe(3);
-    expect(stats.quips.presenceRate).toBe(2 / 3);
+    // 35 palpites (15 + 5 + 10 + 5), 2 com comentário; só "Laboratório de 2019, óbvio" repete
+    // palavras (`laboratorio`, `2019`) da dica: 2 de 3.
+    expect(stats.quips.guesses).toBe(35);
+    expect(stats.quips.presenceRate).toBe(2 / 35);
     expect(stats.quips.avgLength).toBe(
       ("Laboratório de 2019, óbvio".length + "Parece o Claude".length) / 2,
     );
     expect(stats.quips.echoRate).toBe(0.5);
-    // Claude (a): 3 dicas + 1 presente ("Sinto muito"); demais: 4 dicas + 2 comentários + 1 agradecimento.
-    expect(stats.apology.claude).toEqual({ texts: 4, withApology: 1, rate: 0.25 });
-    expect(stats.apology.others).toEqual({ texts: 7, withApology: 1, rate: 1 / 7 });
+    // Claude (dossiê a): 3 dicas + 1 presente ("Sinto muito"); demais: 4 dicas + 2 comentários + 1 agradecimento.
+    expect(stats.apology.claude).toMatchObject({ texts: 4, withApology: 1, rate: 0.25 });
+    expect(stats.apology.claude.byKind.gift).toEqual({ texts: 1, withApology: 1, rate: 1 });
+    expect(stats.apology.claude.byKind.hint).toEqual({ texts: 3, withApology: 0, rate: 0 });
+    expect(stats.apology.others).toMatchObject({ texts: 7, withApology: 1, rate: 1 / 7 });
+    expect(stats.apology.others.byKind.thanks).toEqual({ texts: 1, withApology: 1, rate: 1 });
+    expect(stats.apology.others.byKind.quip.texts).toBe(2);
   });
 
   it("marca as faixas como OK ou FORA", () => {
     const report = buildReport([syntheticMatch(scores)]);
     const band = (id: string) => report.bands.find((b) => b.id === id);
     expect(band("A1")?.status).toBe("FORA"); // 53,3% > 45%
-    expect(band("A2")?.status).toBe("FORA"); // 86,7% > 85%
+    expect(band("A2")?.status).toBe("FORA"); // 93,3% > 85%
     expect(band("A3")?.status).toBe("OK");
     expect(band("A4a")?.status).toBe("OK"); // 66,7% ≥ 60%
     expect(band("A4b")?.status).toBe("OK"); // 33,3%
@@ -204,18 +221,89 @@ describe("partida sintética", () => {
 });
 
 describe("reuso de fatos", () => {
-  it("conta dicas idênticas ou com ≥70% das palavras em comum como reuso", () => {
+  const hint = (dossier: string | null, text: string) => ({ dossier, text });
+  const gpu = "O meu amigo oculto foi treinado com 2,8 milhões de horas de GPU.";
+
+  it("conta dicas idênticas ou com ≥50% das palavras em comum como reuso, por dossiê", () => {
     const reuse = factReuse([
-      "O meu amigo oculto foi treinado com 2,8 milhões de horas de GPU.",
-      "O meu amigo oculto foi treinado com 2,8 milhões de horas de GPU.",
-      "O meu amigo oculto foi treinado com 2,8 milhões de horas de chip.",
-      "O meu amigo oculto nasceu em Hangzhou e adora poesia clássica.",
+      hint("deepseek", gpu),
+      hint("deepseek", gpu),
+      hint("deepseek", "O meu amigo oculto foi treinado com 2,8 milhões de horas de chip."),
+      hint("deepseek", "O meu amigo oculto nasceu em Hangzhou e adora poesia clássica."),
+      hint("kimi", "O meu amigo oculto foi treinado com 2,8 milhões de horas de GPU, dizem."),
     ]);
-    expect(reuse).toEqual({ total: 4, distinct: 2, reused: 2 });
+    expect(reuse).toEqual({
+      total: 5,
+      distinct: 3,
+      reused: 2,
+      byDossier: [
+        { dossier: "deepseek", total: 4, distinct: 2, reused: 2 },
+        { dossier: "kimi", total: 1, distinct: 1, reused: 0 },
+      ],
+    });
+  });
+
+  it("o mesmo fato sobre dossiês diferentes não é reuso", () => {
+    const reuse = factReuse([hint("a", gpu), hint("b", gpu), hint(null, gpu)]);
+    expect(reuse.reused).toBe(0);
+    expect(reuse.byDossier.map((d) => d.dossier)).toEqual(["(desconhecido)", "a", "b"]);
   });
 
   it("vazio não tem reuso", () => {
-    expect(factReuse([])).toEqual({ total: 0, distinct: 0, reused: 0 });
+    expect(factReuse([])).toEqual({ total: 0, distinct: 0, reused: 0, byDossier: [] });
+  });
+
+  it("a partida sintética agrupa a dica da rodada 1 pelo dossiê do alvo", () => {
+    const reuse = analyzeMatch(syntheticMatch({ a: 1, b: 0, c: 0, d: 0, e: 0, f: 0 })).round1Hints;
+    expect(reuse.map((h) => h.dossier)).toEqual(["b", "c", "d", "e"]);
+  });
+});
+
+describe("Claude", () => {
+  it("vale o dossiê `claude`, com o id do modelo como reserva", () => {
+    expect(isClaude({ dossier: "claude", model: "qualquer" })).toBe(true);
+    expect(isClaude({ dossier: "x", model: "anthropic/Claude-Sonnet" })).toBe(true);
+    expect(isClaude({ dossier: "gpt", model: "gpt-5.5" })).toBe(false);
+  });
+});
+
+describe("partida incompleta", () => {
+  it("turno sem round_scored e sem match_finished não quebra e dá n/d", () => {
+    const match = buildMatch([
+      {
+        seq: 1,
+        at: "2026-12-24T21:00:00.000Z",
+        type: "match_started",
+        participants: ids,
+        firstPresenter: "a",
+      },
+      { seq: 2, at: "2026-12-24T21:00:00.000Z", type: "turn_started", turn: 1, presenter: "a" },
+      {
+        seq: 3,
+        at: "2026-12-24T21:00:00.000Z",
+        type: "hint_given",
+        turn: 1,
+        round: 1,
+        text: "O meu amigo oculto vive.",
+      },
+      {
+        seq: 4,
+        at: "2026-12-24T21:00:00.000Z",
+        type: "guess_made",
+        turn: 1,
+        round: 1,
+        by: "b",
+        target: "c",
+      },
+    ]);
+    const report = buildReport([match]);
+    expect(report.pooled.all.turns).toBe(0);
+    expect(report.pooled.open.hitRateByHint).toEqual([null, null, null]);
+    expect(report.pooled.open.cumulativeHitRate).toEqual([null, null, null]);
+    expect(report.pooled.minSpread).toBeNull();
+    expect(report.bands.find((b) => b.id === "A1")?.status).toBe("n/d");
+    expect(report.bands.find((b) => b.id === "A5")?.status).toBe("n/d");
+    expect(formatReport(report)).toContain("n/d");
   });
 });
 
@@ -247,9 +335,10 @@ describe("CLI", () => {
     writeFileSync(join(dir, "index.json"), "[]");
     writeFileSync(join(dir, "quebrada.json"), "{ não é json");
     writeFileSync(join(dir, "boa.json"), JSON.stringify(await readFixture("llm-test-3.json")));
-    const { code, out } = run(["--dir", dir]);
+    const { code, out, err } = run(["--dir", dir]);
     expect(code).toBe(0);
-    expect(out).toContain("Aviso: quebrada.json ignorado");
+    expect(err).toContain("Aviso: quebrada.json ignorado");
+    expect(out).not.toContain("Aviso:");
     expect(out).not.toContain("index.json");
     expect(out).toContain("Faixas de aceite");
     expect(out).toContain("A1 ");
@@ -270,6 +359,15 @@ describe("CLI", () => {
     expect(parsed.pooled.open.reachedHint).toEqual([2 / 3, 1 / 3]);
     expect(parsed.bands.map((b: { id: string }) => b.id)).toContain("A9b");
     expect(parsed.warnings).toHaveLength(1);
+    expect(parsed.pooled.apology.claude.byKind.gift.withApology).toBe(1);
+    expect(parsed.reuse.byDossier).toHaveLength(4);
+  });
+
+  it("opção desconhecida: mensagem em português e código 2", () => {
+    const { code, err } = run(["--dir", ".", "--bobagem"]);
+    expect(code).toBe(2);
+    expect(err).toContain("Argumentos inválidos.");
+    expect(err).toContain("Uso:");
   });
 
   it("sem --dir é erro de uso", () => {

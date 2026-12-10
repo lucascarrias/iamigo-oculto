@@ -1,9 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    // A raiz não tem @types/node próprio (sem dependência nova): usa o do apps/cli, na mesma versão.
-    "typeRoots": ["./apps/cli/node_modules/@types"]
-  },
   "files": [],
   "include": ["*.ts", "scripts/**/*.ts"]
 }

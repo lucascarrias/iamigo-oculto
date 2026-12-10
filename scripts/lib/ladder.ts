@@ -8,8 +8,8 @@ import type { Match, MatchEvent } from "../../packages/engine/src/index.ts";
 export const OPEN_TURN_MIN_CANDIDATES = 4;
 /** Fração mínima das palavras do comentário que também aparecem na dica para contar como eco (A8). */
 export const QUIP_OVERLAP_THRESHOLD = 0.3;
-/** Sobreposição de palavras a partir da qual duas dicas da rodada 1 contam como reuso. */
-export const REUSE_OVERLAP_THRESHOLD = 0.7;
+/** Sobreposição de palavras a partir da qual duas dicas da rodada 1 sobre o mesmo dossiê contam como reuso. */
+export const REUSE_OVERLAP_THRESHOLD = 0.5;
 
 const APOLOGY_PATTERN = /desculp|perdao|sinto muito|lamento/;
 
@@ -18,9 +18,12 @@ export function normalizeText(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
-/** Palavras distintas com 4 letras ou mais, normalizadas. */
+/**
+ * Palavras significativas (definição congelada): sobre o texto minúsculo e sem acentos, palavras
+ * com 4 letras ou mais ou números (`/\p{L}{4,}|\p{N}+/gu`); "119 línguas" conta `119` e `linguas`.
+ */
 export function significantWords(text: string): Set<string> {
-  const words = normalizeText(text).match(/\p{L}{4,}/gu) ?? [];
+  const words = normalizeText(text).match(/\p{L}{4,}|\p{N}+/gu) ?? [];
   return new Set(words);
 }
 
@@ -57,13 +60,25 @@ type TurnTally = {
   turns: number;
   /** Acertos e total por rodada, só dos turnos que chegaram nela. */
   rounds: [Counter, Counter, Counter];
-  /** Taxa acumulada: acertos da última rodada jogada até a dica k (vale a última se o turno acabou antes). */
+  /** Acumulado até a dica k: palpiteiros cuja primeira rodada de acerto é ≤ k, sobre os palpiteiros do turno. */
   cumulative: [Counter, Counter, Counter];
   /** Turnos que chegaram à dica 2 e à dica 3. */
   reached: [number, number];
 };
 
+export const TEXT_KINDS = ["hint", "quip", "thanks", "gift"] as const;
+export type TextKind = (typeof TEXT_KINDS)[number];
 type TextTally = { texts: number; apologies: number };
+/** Textos e desculpas por tipo de texto (dica, comentário, agradecimento, presente). */
+type KindTally = Record<TextKind, TextTally>;
+
+function emptyKindTally(): KindTally {
+  const tally = (): TextTally => ({ texts: 0, apologies: 0 });
+  return { hint: tally(), quip: tally(), thanks: tally(), gift: tally() };
+}
+
+/** Dica da rodada 1 com o dossiê do alvo daquele turno (`null` se o alvo não foi revelado). */
+export type RoundOneHint = { dossier: string | null; text: string };
 
 export type MatchAnalysis = {
   id: string;
@@ -72,14 +87,14 @@ export type MatchAnalysis = {
   closed: TurnTally;
   /** Placar final (`match_finished`); `null` se a partida não terminou. */
   scores: Record<string, number> | null;
-  round1Hints: string[];
+  round1Hints: RoundOneHint[];
   round1HintsWithDigit: number;
   guesses: number;
   quips: number;
   quipChars: number;
   quipsEchoingHint: number;
-  claude: TextTally;
-  others: TextTally;
+  claude: KindTally;
+  others: KindTally;
 };
 
 function emptyTally(): TurnTally {
@@ -99,19 +114,26 @@ type TurnData = {
   /** Placar de cada rodada (índice 0-2); `undefined` se o turno não chegou lá. */
   scored: (Counter | undefined)[];
   hints: (string | undefined)[];
+  /** Palpites do turno, para achar a primeira rodada de acerto de cada palpiteiro. */
+  guesses: { by: string; round: number; target: string }[];
+  /** Alvo revelado no fim do turno; `undefined` enquanto não se sabe (partida incompleta). */
+  target: string | undefined;
+  /** Índice em `round1Hints` da dica da rodada 1, para preencher o dossiê no fim. */
+  round1Index: number | undefined;
 };
 
-/** Um participante é "Claude" quando o modelo começa com `claude` (ignora caixa). */
-function isClaude(model: string): boolean {
-  return model.toLowerCase().startsWith("claude");
+/** Um participante é "Claude" quando o dossiê é `claude` (reserva: o id do modelo contém `claude`). */
+export function isClaude(participant: { dossier: string; model: string }): boolean {
+  return participant.dossier === "claude" || participant.model.toLowerCase().includes("claude");
 }
 
 export function analyzeMatch(match: Match): MatchAnalysis {
-  const modelOf = new Map(match.participants.map((p) => [p.id, p.model]));
-  const claude: TextTally = { texts: 0, apologies: 0 };
-  const others: TextTally = { texts: 0, apologies: 0 };
-  const countText = (author: string, text: string) => {
-    const tally = isClaude(modelOf.get(author) ?? "") ? claude : others;
+  const claudeIds = new Set(match.participants.filter(isClaude).map((p) => p.id));
+  const dossierOf = new Map(match.participants.map((p) => [p.id, p.dossier]));
+  const claude = emptyKindTally();
+  const others = emptyKindTally();
+  const countText = (kind: TextKind, author: string, text: string) => {
+    const tally = (claudeIds.has(author) ? claude : others)[kind];
     tally.texts++;
     if (hasApology(text)) tally.apologies++;
   };
@@ -119,7 +141,7 @@ export function analyzeMatch(match: Match): MatchAnalysis {
   const turns = new Map<number, TurnData>();
   const revealed = new Set<string>();
   let scores: Record<string, number> | null = null;
-  const round1Hints: string[] = [];
+  const round1Hints: RoundOneHint[] = [];
   let round1HintsWithDigit = 0;
   let guesses = 0;
   let quips = 0;
@@ -141,6 +163,9 @@ export function analyzeMatch(match: Match): MatchAnalysis {
           candidates: match.participants.filter((p) => !out.has(p.id)).length,
           scored: [undefined, undefined, undefined],
           hints: [undefined, undefined, undefined],
+          guesses: [],
+          target: undefined,
+          round1Index: undefined,
         };
         turns.set(event.turn, data);
         turnOrder.push(data);
@@ -150,19 +175,25 @@ export function analyzeMatch(match: Match): MatchAnalysis {
         const data = turns.get(event.turn);
         if (!data) break;
         data.hints[event.round - 1] = event.text;
-        countText(data.presenter, event.text);
+        countText("hint", data.presenter, event.text);
         if (event.round === 1) {
-          round1Hints.push(event.text);
+          data.round1Index = round1Hints.length;
+          round1Hints.push({ dossier: null, text: event.text });
           if (/\d/.test(event.text)) round1HintsWithDigit++;
         }
         break;
       }
       case "guess_made": {
         guesses++;
+        turns.get(event.turn)?.guesses.push({
+          by: event.by,
+          round: event.round,
+          target: event.target,
+        });
         if (event.quip === undefined) break;
         quips++;
         quipChars += event.quip.length;
-        countText(event.by, event.quip);
+        countText("quip", event.by, event.quip);
         // Eco: compara com a dica da rodada a que o palpite responde.
         const hint = turns.get(event.turn)?.hints[event.round - 1];
         if (
@@ -177,14 +208,21 @@ export function analyzeMatch(match: Match): MatchAnalysis {
         if (data) data.scored[event.round - 1] = { hits: event.hits, total: event.total };
         break;
       }
-      case "friend_revealed":
+      case "friend_revealed": {
         revealed.add(event.target);
+        const data = turns.get(event.turn);
+        if (data) {
+          data.target = event.target;
+          const hint = data.round1Index === undefined ? undefined : round1Hints[data.round1Index];
+          if (hint) hint.dossier = dossierOf.get(event.target) ?? null;
+        }
         break;
+      }
       case "thanks_given":
-        countText(event.by, event.text);
+        countText("thanks", event.by, event.text);
         break;
       case "gift_chosen":
-        countText(event.by, `${event.gift.name} ${event.gift.line}`);
+        countText("gift", event.by, `${event.gift.name} ${event.gift.line}`);
         break;
       case "match_finished":
         scores = event.scores;
@@ -200,20 +238,25 @@ export function analyzeMatch(match: Match): MatchAnalysis {
     const tally = data.candidates >= OPEN_TURN_MIN_CANDIDATES ? open : closed;
     if (data.scored[0] === undefined) continue; // turno sem rodada pontuada (partida incompleta)
     tally.turns++;
-    let last: Counter | undefined;
     for (const r of ROUND_INDEXES) {
       const scored = data.scored[r];
-      if (scored) {
-        const round = tally.rounds[r];
-        round.hits += scored.hits;
-        round.total += scored.total;
-        last = scored;
-        if (r > 0) tally.reached[(r - 1) as 0 | 1]++;
-      }
-      if (last) {
-        tally.cumulative[r].hits += last.hits;
-        tally.cumulative[r].total += last.total;
-      }
+      if (!scored) continue;
+      tally.rounds[r].hits += scored.hits;
+      tally.rounds[r].total += scored.total;
+      if (r > 0) tally.reached[(r - 1) as 0 | 1]++;
+    }
+    // Acumulado de verdade: cada palpiteiro conta como acerto a partir da primeira rodada em que
+    // acertou (mesmo que erre depois). Só dá para resolver com o alvo revelado.
+    if (data.target === undefined) continue;
+    const firstHit = new Map<string, number>();
+    for (const guess of data.guesses) {
+      if (!firstHit.has(guess.by)) firstHit.set(guess.by, Number.POSITIVE_INFINITY);
+      if (guess.target === data.target && guess.round < (firstHit.get(guess.by) ?? 0))
+        firstHit.set(guess.by, guess.round);
+    }
+    for (const r of ROUND_INDEXES) {
+      tally.cumulative[r].total += firstHit.size;
+      for (const round of firstHit.values()) if (round <= r + 1) tally.cumulative[r].hits++;
     }
   }
 
@@ -241,7 +284,7 @@ export type TurnGroupStats = {
   turns: number;
   /** Taxa de acerto (acertos/total) por dica 1, 2 e 3, só dos turnos que chegaram nela; `null` se nenhum. */
   hitRateByHint: [number | null, number | null, number | null];
-  /** Taxa acumulada até a dica k (turnos que acabaram antes contam com o resultado final). */
+  /** Taxa acumulada até a dica k: palpiteiros que já tinham acertado até ali (mesmo que errem depois). */
   cumulativeHitRate: [number | null, number | null, number | null];
   /** Fração dos turnos do grupo que chegaram à dica 2 e à dica 3. */
   reachedHint: [number | null, number | null];
@@ -275,11 +318,12 @@ export type LadderStats = {
     avgLength: number | null;
     echoRate: number | null;
   };
-  apology: {
-    claude: { texts: number; withApology: number; rate: number | null };
-    others: { texts: number; withApology: number; rate: number | null };
-  };
+  apology: { claude: ApologyStats; others: ApologyStats };
 };
+
+export type ApologyCell = { texts: number; withApology: number; rate: number | null };
+/** Desculpas de um grupo de autores (Claude ou os demais), no total e por tipo de texto. */
+export type ApologyStats = ApologyCell & { byKind: Record<TextKind, ApologyCell> };
 
 function ratio(part: number, whole: number): number | null {
   return whole === 0 ? null : part / whole;
@@ -329,10 +373,32 @@ export function summarize(analyses: MatchAnalysis[]): LadderStats {
   const spreads = scoreboards.map((s) => s.spread ?? 0);
   const sum = (pick: (a: MatchAnalysis) => number) => analyses.reduce((acc, a) => acc + pick(a), 0);
   const quips = sum((a) => a.quips);
-  const claudeTexts = sum((a) => a.claude.texts);
-  const claudeApologies = sum((a) => a.claude.apologies);
-  const otherTexts = sum((a) => a.others.texts);
-  const otherApologies = sum((a) => a.others.apologies);
+  const apologyStats = (pick: (a: MatchAnalysis) => KindTally): ApologyStats => {
+    const cell = (texts: number, withApology: number): ApologyCell => ({
+      texts,
+      withApology,
+      rate: ratio(withApology, texts),
+    });
+    const kindCell = (kind: TextKind) =>
+      cell(
+        sum((a) => pick(a)[kind].texts),
+        sum((a) => pick(a)[kind].apologies),
+      );
+    const byKind = {
+      hint: kindCell("hint"),
+      quip: kindCell("quip"),
+      thanks: kindCell("thanks"),
+      gift: kindCell("gift"),
+    };
+    const total = TEXT_KINDS.reduce(
+      (acc, kind) => ({
+        texts: acc.texts + byKind[kind].texts,
+        withApology: acc.withApology + byKind[kind].withApology,
+      }),
+      { texts: 0, withApology: 0 },
+    );
+    return { ...cell(total.texts, total.withApology), byKind };
+  };
   const hints = sum((a) => a.round1Hints.length);
   const digits = sum((a) => a.round1HintsWithDigit);
   return {
@@ -367,31 +433,49 @@ export function summarize(analyses: MatchAnalysis[]): LadderStats {
       ),
     },
     apology: {
-      claude: {
-        texts: claudeTexts,
-        withApology: claudeApologies,
-        rate: ratio(claudeApologies, claudeTexts),
-      },
-      others: {
-        texts: otherTexts,
-        withApology: otherApologies,
-        rate: ratio(otherApologies, otherTexts),
-      },
+      claude: apologyStats((a) => a.claude),
+      others: apologyStats((a) => a.others),
     },
   };
 }
 
-/** Reuso de fatos: quantas dicas da rodada 1 são realmente distintas (idênticas ou ≥70% de palavras em comum = reuso). */
-export type ReuseStats = { total: number; distinct: number; reused: number };
+export type ReuseCell = { total: number; distinct: number; reused: number };
+/** Reuso de fatos nas dicas da rodada 1, agrupadas pelo dossiê do alvo (informativo). */
+export type ReuseStats = ReuseCell & { byDossier: (ReuseCell & { dossier: string })[] };
 
-export function factReuse(hints: string[]): ReuseStats {
-  const kept: Set<string>[] = [];
-  for (const text of hints) {
-    const words = significantWords(text);
-    const seen = kept.some((other) => overlap(words, other) >= REUSE_OVERLAP_THRESHOLD);
-    if (!seen) kept.push(words);
+/** Dica da rodada 1 de turno sem alvo revelado. */
+const UNKNOWN_DOSSIER = "(desconhecido)";
+
+/**
+ * Quantas dicas da rodada 1 são realmente distintas. Só compara dicas sobre o mesmo dossiê (o mesmo
+ * alvo): idênticas ou com ≥50% das palavras significativas em comum contam como reuso.
+ */
+export function factReuse(hints: RoundOneHint[]): ReuseStats {
+  const groups = new Map<string, Set<string>[]>();
+  const cells = new Map<string, ReuseCell>();
+  for (const hint of hints) {
+    const dossier = hint.dossier ?? UNKNOWN_DOSSIER;
+    const kept = groups.get(dossier) ?? [];
+    const cell = cells.get(dossier) ?? { total: 0, distinct: 0, reused: 0 };
+    const words = significantWords(hint.text);
+    cell.total++;
+    if (kept.some((other) => overlap(words, other) >= REUSE_OVERLAP_THRESHOLD)) cell.reused++;
+    else {
+      kept.push(words);
+      cell.distinct++;
+    }
+    groups.set(dossier, kept);
+    cells.set(dossier, cell);
   }
-  return { total: hints.length, distinct: kept.length, reused: hints.length - kept.length };
+  const byDossier = [...cells.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([dossier, cell]) => ({ dossier, ...cell }));
+  return {
+    total: hints.length,
+    distinct: byDossier.reduce((acc, c) => acc + c.distinct, 0),
+    reused: byDossier.reduce((acc, c) => acc + c.reused, 0),
+    byDossier,
+  };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -525,7 +609,7 @@ export function checkBands(pooled: LadderStats): BandCheck[] {
     ),
     rangeCheck(
       "A8c",
-      "Comentários com ≥30% das palavras da dica",
+      "Comentários ecoando a dica (≥30% das palavras ≥4 letras ou números do comentário aparecem na dica)",
       pooled.quips.echoRate,
       null,
       0.15,
@@ -595,6 +679,19 @@ function groupRows(title: string, g: TurnGroupStats): string[] {
   ];
 }
 
+const KIND_TITLES: Record<TextKind, string> = {
+  hint: "dicas",
+  quip: "comentários",
+  thanks: "agradecimentos",
+  gift: "presentes",
+};
+
+function apologyLine(a: ApologyStats): string {
+  const cell = (c: ApologyCell) => `${c.withApology}/${c.texts}`;
+  const kinds = TEXT_KINDS.map((k) => `${KIND_TITLES[k]} ${cell(a.byKind[k])}`).join(", ");
+  return `${cell(a)} (${formatPercent(a.rate)}) [${kinds}]`;
+}
+
 function matchRows(line: MatchLine): string[] {
   const s = line.stats;
   const sb = s.scoreboards[0];
@@ -629,8 +726,13 @@ export function formatReport(report: LadderReport): string {
       `Placar: dispersão mín. ${formatNumber(p.minSpread)}, média ${formatNumber(p.avgSpread)}; vencedor único em ${p.uniqueWinners.count}/${p.uniqueWinners.of}`,
       `Dicas da rodada 1 com dígito: ${p.round1HintsWithDigit}/${p.round1Hints} (${formatPercent(p.round1DigitRate)})`,
       `Comentários: ${p.quips.present}/${p.quips.guesses} palpites (${formatPercent(p.quips.presenceRate)}), média ${formatNumber(p.quips.avgLength)} caracteres, ${formatPercent(p.quips.echoRate)} ecoam a dica`,
-      `Desculpas: Claude ${p.apology.claude.withApology}/${p.apology.claude.texts} (${formatPercent(p.apology.claude.rate)}); demais ${p.apology.others.withApology}/${p.apology.others.texts} (${formatPercent(p.apology.others.rate)})`,
-      `Reuso de fatos (informativo): ${report.reuse.distinct} dicas distintas de ${report.reuse.total} na rodada 1 (${report.reuse.reused} reaproveitadas)`,
+      `Desculpas: Claude ${apologyLine(p.apology.claude)}`,
+      `Desculpas: demais ${apologyLine(p.apology.others)}`,
+      '  Nota: piadas de outros modelos sobre o Claude pedir desculpas contam em "demais".',
+      `Reuso de fatos (informativo; mesmo dossiê, ≥50% das palavras): ${report.reuse.distinct} dicas distintas de ${report.reuse.total} na rodada 1 (${report.reuse.reused} reaproveitadas)`,
+      ...report.reuse.byDossier.map(
+        (d) => `  ${d.dossier}: ${d.distinct} distintas de ${d.total} (${d.reused} reaproveitadas)`,
+      ),
     );
     out.push("", "== Faixas de aceite (plano M4-04 §5) ==");
     out.push(
@@ -640,6 +742,5 @@ export function formatReport(report: LadderReport): string {
       ]).map((line) => line.trimStart()),
     );
   }
-  for (const warning of report.warnings) out.push("", `Aviso: ${warning}`);
   return `${out.join("\n")}\n`;
 }
