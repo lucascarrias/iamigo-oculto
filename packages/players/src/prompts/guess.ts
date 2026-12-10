@@ -53,7 +53,8 @@ export function guessPrompt(view: GuessView<PlayerProfile>): Prompt {
     `Como palpitar:
 - A 1ª dica é feita para ser difícil: errar nela é normal e não custa nada.
 - Chute pela dica e pelo que você sabe dos modelos, não por quem sobrou na lista.`,
-    `- target: o id de um dos candidatos.
+    `Resposta:
+- target: o id de um dos candidatos.
 - quip: opcional, até ${QUIP_TARGET_LENGTH} caracteres (nunca mais de ${TEXT_LIMITS.quip}). Diga algo que a dica não disse: uma alfinetada em quem apresenta, no suposto alvo ou em você mesmo, ou a sua confiança no chute. Não repita palavras da dica. Se não tiver nada novo, deixe de fora.`,
     'Responda em JSON: {"target": "id", "quip": "..."}',
   );

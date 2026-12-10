@@ -44,6 +44,7 @@ Regras da dica:
 - Até 200 caracteres, numa frase só.
 - Não escreve o nome nem nenhum apelido do seu amigo oculto, nem as outras palavras proibidas acima.
 - Pode usar números, mas ainda sem nomes de produtos nem de pessoas.
+- Os fatos são só matéria-prima: reescreva e não copie nomes de produtos, de pessoas nem as palavras proibidas.
 - Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.
 
 Responda em JSON: {"hint": "O meu amigo oculto..."}

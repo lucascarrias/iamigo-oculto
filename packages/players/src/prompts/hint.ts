@@ -36,8 +36,12 @@ const ROUND_RULES: Record<Round, readonly string[]> = {
     "Sem datas, números, nomes de produtos, nomes de pessoas, cidades ou países.",
     `Mire em até ${FIRST_HINT_TARGET_LENGTH} caracteres.`,
     "Não use os seus próprios tiques como pista.",
+    "Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.",
   ],
-  2: ["Pode usar números, mas ainda sem nomes de produtos nem de pessoas."],
+  2: [
+    "Pode usar números, mas ainda sem nomes de produtos nem de pessoas.",
+    "Os fatos são só matéria-prima: reescreva e não copie nomes de produtos, de pessoas nem as palavras proibidas.",
+  ],
   3: ["Vale tudo, menos o nome e os apelidos."],
 };
 
@@ -50,6 +54,9 @@ const LATER_FACTS: Record<Round, string> = {
 const key = (word: string): string => word.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 // Palavras sem repetição (ignorando maiúsculas e acentos), na ordem dada, pulando as de `skip`.
+// Serve só para a lista do prompt não repetir a mesma palavra (mesma chave de `normalizeAlias`
+// do schema dos dossiês). Não é o bloqueio: o validador casa por tokens (`findAliasLeak`), e uma
+// palavra que este filtro tira da lista de giveaways continua bloqueada como nome ou apelido.
 function unique(words: readonly string[], skip: ReadonlySet<string> = new Set()): string[] {
   const seen = new Set(skip);
   return words.filter((word) => {

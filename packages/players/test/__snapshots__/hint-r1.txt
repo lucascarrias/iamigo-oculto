@@ -39,6 +39,7 @@ Regras da dica:
 - Sem datas, números, nomes de produtos, nomes de pessoas, cidades ou países.
 - Mire em até 140 caracteres.
 - Não use os seus próprios tiques como pista.
+- Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.
 - Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.
 
 Responda em JSON: {"hint": "O meu amigo oculto..."}

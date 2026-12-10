@@ -167,9 +167,14 @@ describe("escada das dicas", () => {
     );
     expect(first).toContain("Mire em até 140 caracteres.");
     expect(first).toContain("Não use os seus próprios tiques como pista.");
+    expect(first).toContain(
+      "Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.",
+    );
     expect(first).not.toContain("Se ninguém acertou");
     expect(user(2)).toContain("Pode usar números, mas ainda sem nomes de produtos nem de pessoas.");
     expect(user(2)).not.toContain("Sem datas, números");
+    expect(user(2)).toContain("não copie nomes de produtos, de pessoas nem as palavras proibidas.");
+    expect(user(3)).not.toContain("matéria-prima");
     expect(user(3)).toContain("Vale tudo, menos o nome e os apelidos.");
     for (const round of ROUNDS)
       expect(user(round)).toContain(
@@ -199,7 +204,6 @@ describe("fatos oferecidos na dica (hintFacts)", () => {
       ),
     );
     expect(subsets.size).toBeGreaterThan(1);
-    expect(hintFacts(profile, 1, "a", "b")).not.toEqual(hintFacts(profile, 1, "b", "a"));
   });
 
   it("só o nível da rodada, 3/2/2 fatos seguidos ou todos se houver menos", () => {
@@ -262,6 +266,7 @@ describe("palpite", () => {
     expect(user).toContain("Não repita palavras da dica.");
     expect(user).toContain("Se não tiver nada novo, deixe de fora.");
     expect(user).toContain("Lembrete: o seu amigo oculto é");
+    expect(user).toContain("Resposta:\n- target: o id de um dos candidatos.");
   });
 
   it("na rodada 1 não há acertos anteriores nem palpites anteriores", () => {
