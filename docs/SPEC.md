@@ -89,9 +89,9 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 | Agradecer          | alvo       | quem o tirou, o presente, dossiê do apresentador                                         |
 
 Para palpitar, os candidatos, o apresentador e o próprio alvo chegam ao modelo só com nome e
-laboratório (a personalidade fica só no system prompt de quem palpita): os fatos e as provocações dos dossiês ficam com quem dá a dica
-(fatos) e com quem agradece (provocações). A view continua levando o perfil; é o prompt que
-recorta.
+laboratório (a personalidade fica só no system prompt de quem palpita): os fatos e as
+provocações dos dossiês ficam com quem dá a dica (fatos) e com quem agradece (provocações). A
+view continua levando o perfil; é o prompt que recorta.
 
 A engine é genérica sobre o perfil (dossiê) de cada participante, que ela nunca lê; cada view
 contém apenas os perfis permitidos nesta seção (próprio, alvo, candidatos e apresentador).
