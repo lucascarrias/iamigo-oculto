@@ -263,7 +263,8 @@ describe("palpite", () => {
     const { user } = thanksPrompt(thanksView(snapshotSource(1, 1), "kimi"));
     expect(user).toContain('Não comece com frases genéricas como "Obrigado"');
     expect(user).toContain("Reaja a UM detalhe engraçado do presente");
-    expect(user).toContain("Não repita a descrição do presente");
+    expect(user).toContain("Mencione o detalhe, não reconte o presente inteiro");
+    expect(user).toContain("alfinetada de leve");
   });
 
   it("explica a 1ª dica difícil e a regra do comentário", () => {
@@ -276,7 +277,9 @@ describe("palpite", () => {
     expect(user).toContain("uma alfinetada em quem apresenta");
     expect(user).toContain("Não repita palavras da dica.");
     expect(user).toContain("Só inclua o quip se tiver uma piada boa e nova");
-    expect(user).toContain("omita o campo quip (não escreva texto vazio)");
+    expect(user).toContain(
+      'omita o campo quip (não escreva texto vazio; "quip": null também vale)',
+    );
     expect(user).toContain('só com o target quando não houver piada: {"target": "id"}');
     expect(user).toContain("Lembrete: o seu amigo oculto é");
     expect(user).toContain("Resposta:\n- target: o id de um dos candidatos.");

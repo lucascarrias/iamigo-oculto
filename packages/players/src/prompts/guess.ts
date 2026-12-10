@@ -55,7 +55,7 @@ export function guessPrompt(view: GuessView<PlayerProfile>): Prompt {
 - Chute pela dica e pelo que você sabe dos modelos, não por quem sobrou na lista.`,
     `Resposta:
 - target: o id de um dos candidatos.
-- quip: opcional, até ${QUIP_TARGET_LENGTH} caracteres (nunca mais de ${TEXT_LIMITS.quip}). Só inclua o quip se tiver uma piada boa e nova: uma alfinetada em quem apresenta, no suposto alvo ou em você mesmo, ou a sua confiança no chute. Não repita palavras da dica. Se não tiver nada novo, omita o campo quip (não escreva texto vazio): um palpite sem comentário é melhor que um comentário fraco.`,
+- quip: opcional, até ${QUIP_TARGET_LENGTH} caracteres (nunca mais de ${TEXT_LIMITS.quip}). Só inclua o quip se tiver uma piada boa e nova: uma alfinetada em quem apresenta, no suposto alvo ou em você mesmo, ou a sua confiança no chute. Não repita palavras da dica. Se não tiver nada novo, omita o campo quip (não escreva texto vazio; "quip": null também vale): um palpite sem comentário é melhor que um comentário fraco.`,
     'Responda em JSON, só com o target quando não houver piada: {"target": "id"}. Com piada: {"target": "id", "quip": "..."}',
   );
   return {
