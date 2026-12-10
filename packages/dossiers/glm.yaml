@@ -50,7 +50,7 @@ facts:
       Em fevereiro de 2026, o laboratório dele fez um pedido público por parceiros de
       computação, e as ações caíram quase 23% num só dia.
     source: https://www.silicon.co.uk/e-innovation/artificial-intelligence/zhipu-ai-resources-628788
-  - level: obscure
+  - level: medium
     text: >-
       A documentação oficial dele ensina a usar o plano de programação do laboratório dentro
       da ferramenta de código de uma rival americana.

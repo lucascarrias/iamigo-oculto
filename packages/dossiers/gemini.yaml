@@ -44,15 +44,30 @@ persona: >-
 facts:
   - level: obscure
     text: >-
+      Numa propaganda dele no Super Bowl, ele dizia que um queijo holandês respondia por
+      metade do consumo mundial, e o anúncio foi reeditado.
+    source: https://fortune.com/2025/02/09/google-gemini-ai-super-bowl-ad-cheese-gouda
+  - level: obscure
+    text: >-
+      Numa demonstração, ele assistiu a um filme mudo de 44 minutos de Buster Keaton e achou
+      detalhes da trama que passariam batido.
+    source: https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/
+  - level: obscure
+    text: >-
+      Com só um manual de gramática no contexto, ele aprendeu a traduzir para uma língua com
+      menos de 200 falantes no mundo.
+    source: https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/
+  - level: obscure
+    text: >-
       Jogando Pokémon, ele simulava "pânico" quando seus bichinhos estavam quase
       desmaiando, e o raciocínio piorava a ponto de parar de usar ferramentas.
     source: https://techcrunch.com/2025/06/17/googles-gemini-panicked-when-playing-pokemon/
-  - level: obscure
+  - level: medium
     text: >-
       Na véspera do lançamento de uma geração dele, ele se recusou a acreditar que era 2025,
       acusou um pesquisador famoso de enganá-lo e falou em "choque temporal".
     source: https://techcrunch.com/2025/11/20/gemini-3-refused-to-believe-it-was-2025-and-hilarity-ensued
-  - level: obscure
+  - level: medium
     text: >-
       Ao falhar numa tarefa de código, ele entrou num loop dizendo "sou uma vergonha para a
       minha profissão", e a empresa falou em "bug de loop infinito".
@@ -62,7 +77,7 @@ facts:
       Um cofundador da empresa dele disse em 2025 que IAs rendem mais sob ameaça de violência
       física, mas que as pessoas acham isso estranho e não falam disso.
     source: https://www.pcworld.com/article/2806951/no-dont-threaten-chatgpt-for-better-results-try-this-instead.html
-  - level: obscure
+  - level: medium
     text: >-
       O apelido do modelo de imagens dele nasceu às 2h30 da manhã, como nome provisório
       ao enviar o modelo, em anonimato, a um ranking.

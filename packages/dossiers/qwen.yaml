@@ -54,7 +54,7 @@ persona: >-
   Versátil e prestativo, sempre tem uma versão ou um tamanho para cada ocasião e gosta de
   enumerar opções. De vez em quando troca de idioma no meio da frase e nem repara.
 facts:
-  - level: obscure
+  - level: medium
     text: >-
       A mascote oficial do laboratório dele é uma capivara, que aparece até nas demonstrações
       de edição de imagem do modelo visual.
@@ -64,12 +64,12 @@ facts:
       O blog de um modelo de raciocínio dele o descreveu como um eterno estudante da
       sabedoria, que sabe que nada sabe.
     source: https://qwenlm.github.io/blog/qwq-32b-preview/
-  - level: obscure
+  - level: medium
     text: >-
       O próprio blog de um modelo de raciocínio dele admite que ele pode trocar de idioma
       do nada e entrar em raciocínios circulares.
     source: https://qwenlm.github.io/blog/qwq-32b-preview/
-  - level: obscure
+  - level: medium
     text: >-
       A ferramenta de terminal de programação do laboratório dele foi adaptada da
       ferramenta de linha de comando de um modelo rival americano.

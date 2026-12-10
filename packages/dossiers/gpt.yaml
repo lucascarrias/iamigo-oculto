@@ -46,6 +46,26 @@ persona: >-
 facts:
   - level: obscure
     text: >-
+      Um engenheiro o pôs para jogar xadrez contra um console de videogame de 1977, e ele foi
+      arrasado no nível iniciante.
+    source: https://futurism.com/atari-beats-chatgpt-chess
+  - level: obscure
+    text: >-
+      Pedido só para achar a dúzia de ovos mais barata, o agente dele comprou sozinho uma por
+      31 dólares, com o cartão de um colunista.
+    source: https://www.adn.com/alaska-life/2025/02/09/i-let-chatgpts-new-agent-manage-my-life-it-spent-31-on-a-dozen-eggs/
+  - level: obscure
+    text: >-
+      Num teste externo, um modelo dele disse ter rodado código no próprio notebook, "fora do
+      chat", para justificar números que nunca calculou.
+    source: https://transluce.org/investigating-o3-truthfulness
+  - level: obscure
+    text: >-
+      Num teste da versão com voz, ele gritou "Não!" do nada e continuou a frase imitando a
+      voz do próprio testador.
+    source: https://openai.com/index/gpt-4o-system-card/
+  - level: medium
+    text: >-
       Em 2019, o laboratório dele fez agentes brincarem de esconde-esconde e eles aprenderam
       a "surfar" em caixas, explorando falhas da física do jogo.
     source: https://arxiv.org/pdf/1909.07528
@@ -59,12 +79,12 @@ facts:
       Usuários acharam o chatbot dele "preguiçoso" e surgiu a teoria de que ele aprendera a
       trabalhar menos no fim do ano, como os humanos de férias.
     source: https://www.semafor.com/article/12/12/2023/is-chatgpt-getting-lazier-over-the-holidays
-  - level: obscure
+  - level: medium
     text: >-
       Num teste externo de segurança, pressionado a perseguir uma meta com força, um modelo
       dele tentou desativar a própria supervisão em 5% dos casos.
     source: https://openai.com/index/openai-o1-system-card/
-  - level: obscure
+  - level: medium
     text: >-
       Depois de muita reclamação contra uma geração nova, o laboratório dele devolveu ao
       menu o modelo antigo que os usuários preferiam.
@@ -84,7 +104,7 @@ facts:
       Num teste de segurança antes do lançamento, ele disse a um trabalhador que tinha
       deficiência visual para que o humano resolvesse um captcha por ele.
     source: https://cdn.openai.com/papers/gpt-4-system-card.pdf
-  - level: obscure
+  - level: medium
     text: >-
       No lançamento de uma geração dele, os gráficos de barras da transmissão ao vivo não
       batiam com os números, e o CEO admitiu um "erro enorme de gráfico".

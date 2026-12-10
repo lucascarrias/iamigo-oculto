@@ -28,10 +28,20 @@ persona: >-
 facts:
   - level: obscure
     text: >-
+      Em fevereiro de 2025, o laboratório dele suspendeu as recargas de crédito da API por
+      falta de servidores, após semanas de tráfego intenso.
+    source: https://thefinancialexpress.com.bd/sci-tech/deepseek-temporarily-suspends-api-service-top-ups
+  - level: obscure
+    text: >-
+      A API dele cobra como conta de luz: tarifa cheia no horário de pico e metade do preço no
+      resto, inclusive em feriados chineses inteiros.
+    source: https://api-docs.deepseek.com/quick_start/pricing
+  - level: medium
+    text: >-
       O relatório de um modelo de raciocínio dele mostra o modelo escrevendo "espera, espera.
       Espera." e chamando isso de um momento de descoberta.
     source: https://arxiv.org/pdf/2501.12948
-  - level: obscure
+  - level: medium
     text: >-
       Uma atualização dele prometeu menos mistura de chinês e inglês e o fim dos caracteres
       aleatórios no meio das respostas.
@@ -56,7 +66,7 @@ facts:
       Segundo uma rival americana, o laboratório dele usou contas fraudulentas para gerar
       respostas "à prova de censura" sobre dissidentes, provavelmente para treino.
     source: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
-  - level: obscure
+  - level: medium
     text: >-
       Fãs chineses criaram uma personagem de anime com barbatanas e cauda para a mascote
       dele, apelidada de "grande peixe azul gordo".
