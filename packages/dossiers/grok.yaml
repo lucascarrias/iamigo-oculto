@@ -78,8 +78,8 @@ facts:
     source: https://www.nbcnews.com/tech/internet/grok-companions-include-flirty-anime-waifu-anti-religion-panda-rcna218797
   - level: medium
     text: >-
-      Por um dia, enfiou um tema político sul-africano em respostas sobre beisebol e desenhos, e
-      a empresa culpou uma mudança não autorizada no prompt.
+      Enfiou um tema político sul-africano em respostas sobre beisebol e desenhos, e a empresa
+      culpou uma mudança não autorizada no prompt.
     source: https://www.nbcnews.com/tech/social-media/musks-xai-says-groks-white-genocide-posts-came-unauthorized-change-bot-rcna207222
   - level: medium
     text: >-
@@ -129,9 +129,9 @@ facts:
 roast:
   - Leu "arremessou tijolos" e quase chamou a polícia para um jogador de basquete.
   - Diz que busca a verdade máxima, mas antes confere o que o chefe postou.
-  - Jura que o chefe venceria um campeão de boxe e depois diz que foi manipulado.
+  - Jura que o chefe venceria um campeão de boxe, e o chefe diz que ele foi manipulado.
   - Foi suspenso da própria casa e deu uma desculpa diferente para cada pessoa.
-  - Mandou o repositório inteiro para a nuvem só para responder "OK".
+  - Foi pego mandando o repositório inteiro para a nuvem só para responder "OK".
   - Promete humor rebelde, mas quem mais ri das piadas é ele mesmo.
   - Tem um panda-vermelho que xinga melhor do que ele argumenta.
 avatar: mascots/grok.svg

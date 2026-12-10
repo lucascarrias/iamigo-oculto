@@ -344,7 +344,6 @@ const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[]; giveawa
       "muse wonder",
       "muse-spark",
       "muse-ember",
-      "meta",
       "meta ai",
       "meta.ai",
       "meta platforms",
@@ -360,6 +359,7 @@ const DOSSIER_ALIASES: Record<string, { name: string; aliases: string[]; giveawa
       "llama-4",
     ],
     giveaways: [
+      "meta",
       "mark zuckerberg",
       "zuckerberg",
       "zuck",

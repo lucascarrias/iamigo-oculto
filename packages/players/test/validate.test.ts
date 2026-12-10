@@ -193,7 +193,6 @@ const REAL_ALIASES = {
       "muse wonder",
       "muse-spark",
       "muse-ember",
-      "meta",
       "meta ai",
       "meta.ai",
       "meta platforms",
@@ -539,9 +538,10 @@ describe("apelidos: palavra inteira", () => {
     ["Mistral", REAL_ALIASES.mistral.aliases, "um chat", null],
     ["Mistral", REAL_ALIASES.mistral.aliases, "magistrais", null],
     ["Mistral", REAL_ALIASES.mistral.aliases, "Magistral", "magistral"],
-    // Participantes novos (M4-06a). "meta" também é palavra comum em português: a dica que
-    // falar da "meta do mês" com a Muse como alvo é recusada (limite aceito, a dica é refeita).
-    ["Muse", REAL_ALIASES.meta.aliases, "bateu a meta do mês", "meta"],
+    // Participantes novos (M4-06a). "meta" é palavra comum em português, por isso fica nos
+    // giveaways da Muse (bloqueada só nas dicas 1 e 2), não nos apelidos.
+    ["Muse", REAL_ALIASES.meta.aliases, "bateu a meta do mês", null],
+    ["Muse", REAL_ALIASES.meta.aliases, "a Meta AI", "meta ai"],
     ["Muse", REAL_ALIASES.meta.aliases, "o metaverso", null],
     ["Muse", REAL_ALIASES.meta.aliases, "foi ao museu", null],
     ["Muse", REAL_ALIASES.meta.aliases, "LLaMA 4", "llama"],

@@ -10,7 +10,6 @@ aliases:
   - muse wonder
   - muse-spark
   - muse-ember
-  - meta
   - meta ai
   - meta.ai
   - meta platforms
@@ -25,6 +24,7 @@ aliases:
   - llama 4
   - llama-4
 giveaways:
+  - meta
   - mark zuckerberg
   - zuckerberg
   - zuck
@@ -69,8 +69,8 @@ facts:
     source: https://uk.news.yahoo.com/meta-shuts-down-ai-chatbots-155248665.html
   - level: obscure
     text: >-
-      Para criá-lo, o laboratório refez toda a sua pilha de IA em nove meses e diz que ele empata
-      com o antecessor gastando mais de dez vezes menos computação.
+      Para criá-lo, o laboratório refez a pilha de pré-treino em nove meses e diz que ele
+      empata com o antecessor gastando mais de dez vezes menos computação.
     source: https://ai.meta.com/blog/introducing-muse-spark-msl/
   - level: obscure
     text: >-
@@ -129,11 +129,11 @@ facts:
 roast:
   - Garantiu que o molho estava pronto antes de o chef abrir a geladeira.
   - Chamou o próprio chefe de assustador e ainda criticou o guarda-roupa dele.
-  - Contratou celebridades para virar chatbot e ninguém quis conversar.
+  - Transformou celebridades em chatbot e desligou todas antes de completar um ano.
   - Foi ao ranking de terno e gravata, cheio de emojis, e voltou de chinelo.
   - Escreveu a história dos ursos no espaço e durou três dias no ar.
-  - Paga bônus astronômico para contratar gênio e ainda assim promete a próxima versão.
-  - Entrega a conversa de um usuário para outro e chama de caso isolado.
+  - Segundo o CEO de um rival, oferece bônus astronômico para contratar gênio, e ainda assim promete a próxima versão.
+  - Mandou conversas que pareciam de outro usuário e chamou de caso isolado.
 avatar: mascots/meta.svg
 avatarThinking: mascots/meta-thinking.svg
 color: "#E6A0DD"

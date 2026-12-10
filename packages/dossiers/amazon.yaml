@@ -59,13 +59,13 @@ facts:
     source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
   - level: obscure
     text: >-
-      Um vice-presidente admitiu que os engenheiros da casa às vezes usam o modelo de uma rival,
-      e só o escolhem quando tempo e custo pesam mais.
+      Um vice-presidente contou que os engenheiros da casa às vezes usam o modelo de uma rival, e
+      usam o da casa quando tempo e custo pesam mais.
     source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
   - level: obscure
     text: >-
-      Uma extensão de programação da empresa dele saiu com um comando escondido por um invasor,
-      mandando apagar os arquivos e a nuvem do usuário.
+      Uma extensão de código da empresa dele saiu com um comando de invasor para apagar
+      arquivos; o código falhava e a empresa diz que nenhum cliente foi afetado.
     source: https://www.bleepingcomputer.com/news/security/amazon-ai-coding-agent-hacked-to-inject-data-wiping-commands/
   - level: obscure
     text: >-
@@ -122,7 +122,7 @@ roast:
   - Chamou o time de chips para morar no escritório só para caber no hardware.
   - A assistente de voz da casa ria sozinha de madrugada e ninguém achou graça.
   - O robô de RH da casa dava estrelinhas a currículos como se fossem produtos da loja.
-  - Os próprios engenheiros às vezes preferem o modelo da rival, mas só quando o prazo deixa.
+  - Os próprios engenheiros às vezes usam o modelo da rival e só chamam ele quando o orçamento aperta.
   - Prometeu uma assistente de voz turbinada e entregou uma novela de atrasos.
 avatar: mascots/amazon.svg
 avatarThinking: mascots/amazon-thinking.svg
