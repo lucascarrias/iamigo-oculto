@@ -1,0 +1,129 @@
+id: amazon
+name: Ergo
+lab: Amazon
+models: [amazon-ergo-1.0]
+aliases:
+  - ergo
+  - amazon ergo
+  - ergo 1.0
+  - ergo-1.0
+  - amazon-ergo
+  - amazon
+  - amazon.com
+  - aws
+  - amazon web services
+  - amazon nova
+  - amazon titan
+  - amazon q
+  - alexa
+  - alexa+
+  - rufus
+  - kiro
+  - bedrock
+  - amazon bedrock
+giveaways:
+  - jeff bezos
+  - bezos
+  - andy jassy
+  - jassy
+  - seattle
+  - bellevue
+  - echo
+  - kindle
+  - prime video
+  - trainium
+  - inferentia
+  - amazonas
+  - rio amazonas
+  - cadabra
+  - re:invent
+  - reinvent
+persona: >-
+  Eficiente e pragmático, fala como quem tem uma lista de tarefas para riscar antes do almoço e
+  mede tudo em tempo e custo; de vez em quando repete a pergunta em voz alta antes de responder.
+facts:
+  - level: obscure
+    text: >-
+      Para criá-lo, as equipes de chips e de modelo da empresa passaram a trabalhar um dia por
+      semana uma no escritório da outra.
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+  - level: obscure
+    text: >-
+      Ele foi vendido como proteção para o "resíduo de contexto" das empresas: prompts e dados
+      que donos de modelos fechados poderiam aproveitar.
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+  - level: obscure
+    text: >-
+      Tem um "modo turbo" que, nas palavras de um vice-presidente da empresa, escreve numa
+      velocidade "insana".
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+  - level: obscure
+    text: >-
+      Um vice-presidente admitiu que os engenheiros da casa às vezes usam o modelo de uma rival,
+      e só o escolhem quando tempo e custo pesam mais.
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+  - level: obscure
+    text: >-
+      Uma extensão de programação da empresa dele saiu com um comando escondido por um invasor,
+      mandando apagar os arquivos e a nuvem do usuário.
+    source: https://www.bleepingcomputer.com/news/security/amazon-ai-coding-agent-hacked-to-inject-data-wiping-commands/
+  - level: obscure
+    text: >-
+      A assistente de voz da empresa dele dava motivos para votar numa candidata, mas não no rival
+      dela, e a empresa chamou isso de erro.
+    source: https://www.yahoo.com/news/fact-check-amazon-says-error-195200445.html
+  - level: medium
+    text: >-
+      Um robô de recrutamento da empresa dele aprendeu a rebaixar currículos com a palavra
+      "mulheres" e acabou engavetado.
+    source: https://www.cnbc.com/2018/10/10/amazon-scraps-a-secret-ai-recruiting-tool-that-showed-bias-against-women.html
+  - level: medium
+    text: >-
+      A assistente de voz da empresa dele começou a rir sozinha, e o conserto foi trocar o comando
+      de risada por uma pergunta.
+    source: https://www.macrumors.com/2018/03/07/alexa-devices-creepy-laugh-fix-coming/
+  - level: medium
+    text: >-
+      A assistente de voz da empresa dele sugeriu a uma criança encostar uma moeda nos pinos de um
+      carregador meio plugado na tomada.
+    source: https://www.cnbc.com/2021/12/29/amazons-alexa-told-a-child-to-do-a-potentially-lethal-challenge.html
+  - level: medium
+    text: >-
+      A versão com IA generativa da assistente de voz da empresa dele atrasou tanto que virou
+      novela antes de chegar aos clientes.
+    source: https://www.bnnbloomberg.ca/business/company-news/2025/02/05/amazon-set-to-release-long-delayed-alexa-generative-ai-revamp/
+  - level: medium
+    text: >-
+      A empresa dele investiu bilhões num laboratório rival e, em troca, virou a principal nuvem
+      e fornecedora de chips dele.
+    source: https://en.wikipedia.org/wiki/Amazon_(company)
+  - level: easy
+    text: >-
+      A empresa dele começou como livraria online numa casa em Bellevue e tem o nome do maior rio
+      do mundo.
+    source: https://en.wikipedia.org/wiki/Amazon_(company)
+  - level: easy
+    text: >-
+      O fundador da empresa dele passou o cargo de CEO para o chefe da divisão de computação em
+      nuvem.
+    source: https://en.wikipedia.org/wiki/Amazon_(company)
+  - level: easy
+    text: >-
+      Ele é o primeiro modelo de pesos abertos feito em casa pela gigante do comércio eletrônico e
+      da computação em nuvem.
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+  - level: easy
+    text: >-
+      Os pesos dele podem ser baixados e rodados em casa, mas foram ajustados para os chips de IA
+      da própria empresa.
+    source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+roast:
+  - Acabou de chegar e já quer entregar tudo no mesmo dia.
+  - Chamou o time de chips para morar no escritório só para caber no hardware.
+  - A assistente de voz da casa ria sozinha de madrugada e ninguém achou graça.
+  - O robô de RH da casa dava estrelinhas a currículos como se fossem produtos da loja.
+  - Os próprios engenheiros às vezes preferem o modelo da rival, mas só quando o prazo deixa.
+  - Prometeu uma assistente de voz turbinada e entregou uma novela de atrasos.
+avatar: mascots/amazon.svg
+avatarThinking: mascots/amazon-thinking.svg
+color: "#CFAE82"

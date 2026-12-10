@@ -1,0 +1,51 @@
+id: festa-12
+name: "Festa 12"
+participants:
+  - id: kimi
+    dossier: kimi
+    model: kimi-k3
+    provider: opencode-zen
+  - id: gpt
+    dossier: gpt
+    model: gpt-5.5
+    provider: opencode-zen
+  - id: glm
+    dossier: glm
+    model: glm-5.3
+    provider: opencode-zen
+  - id: claude
+    dossier: claude
+    model: claude-sonnet-5-5
+    provider: opencode-zen
+  - id: deepseek
+    dossier: deepseek
+    model: deepseek-v4-pro
+    provider: opencode-zen
+  - id: mistral
+    dossier: mistral
+    model: mistral-large-4
+    provider: opencode-zen
+  - id: qwen
+    dossier: qwen
+    model: qwen3.8-max
+    provider: opencode-zen
+  - id: gemini
+    dossier: gemini
+    model: gemini-3.5-flash
+    provider: opencode-zen
+  - id: grok
+    dossier: grok
+    model: grok-4.7
+    provider: opencode-zen
+  - id: minimax
+    dossier: minimax
+    model: minimax-m3
+    provider: opencode-zen
+  - id: meta
+    dossier: meta
+    model: muse-spark-1.3
+    provider: opencode-zen
+  - id: amazon
+    dossier: amazon
+    model: amazon-ergo-1.0
+    provider: opencode-zen

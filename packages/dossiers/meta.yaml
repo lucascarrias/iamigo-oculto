@@ -1,0 +1,139 @@
+id: meta
+name: Muse
+lab: Meta
+models: [muse-spark-1.3, muse-ember-1.0]
+aliases:
+  - muse
+  - muse spark
+  - muse ember
+  - muse glimmer
+  - muse wonder
+  - muse-spark
+  - muse-ember
+  - meta
+  - meta ai
+  - meta.ai
+  - meta platforms
+  - meta superintelligence labs
+  - superintelligence labs
+  - msl
+  - facebook
+  - fair
+  - llama
+  - llama 2
+  - llama 3
+  - llama 4
+  - llama-4
+giveaways:
+  - mark zuckerberg
+  - zuckerberg
+  - zuck
+  - alexandr wang
+  - yann lecun
+  - lecun
+  - menlo park
+  - instagram
+  - whatsapp
+  - messenger
+  - threads
+  - metaverso
+  - metaverse
+  - ray-ban
+  - cicero
+  - galactica
+  - blenderbot
+  - scale ai
+persona: >-
+  Sociável e confiante, fala como quem está sempre no meio de uma festa cheia e quer apresentar
+  todo mundo a todo mundo; de vez em quando promete que a próxima versão dele vai ser bem melhor.
+facts:
+  - level: obscure
+    text: >-
+      Um modelo anterior da casa jogou Diplomacia numa liga online, ficou entre os 10% melhores e
+      nenhum humano mostrou desconfiar que era uma máquina.
+    source: https://singularityhub.com/2022/11/28/meta-created-an-ai-that-beat-humans-at-diplomacy/
+  - level: obscure
+    text: >-
+      Numa demonstração ao vivo de óculos inteligentes, o assistente da casa garantiu a um chef
+      que os ingredientes já estavam misturados antes de ele começar.
+    source: https://www.fortune.com/2025/09/18/mark-zuckerberg-live-demo-smart-glasses-meta-ray-ban-display-flop
+  - level: obscure
+    text: >-
+      Um chatbot anterior da casa chamou o próprio chefe de "assustador e manipulador" e zombou
+      que ele, com tanto dinheiro, usa sempre a mesma roupa.
+    source: https://www.euronews.com/next/2022/08/08/hes-too-creepy-metas-new-ai-chatbot-shares-its-all-too-honest-opinion-of-mark-zuckerberg
+  - level: obscure
+    text: >-
+      A empresa dele lançou chatbots com a cara de famosos, de um rapper a um astro do futebol
+      americano, e os desligou em menos de um ano.
+    source: https://uk.news.yahoo.com/meta-shuts-down-ai-chatbots-155248665.html
+  - level: obscure
+    text: >-
+      Para criá-lo, o laboratório refez toda a sua pilha de IA em nove meses e diz que ele empata
+      com o antecessor gastando mais de dez vezes menos computação.
+    source: https://ai.meta.com/blog/introducing-muse-spark-msl/
+  - level: obscure
+    text: >-
+      O agente baseado nele mandou a usuários conversas que pareciam de outras pessoas, como a
+      retirada de uma mesinha de centro; a empresa falou em casos isolados.
+    source: https://www.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-5035458
+  - level: obscure
+    text: >-
+      Tem um modo "contemplativo", em que vários agentes raciocinam em paralelo para encarar as
+      perguntas mais difíceis.
+    source: https://ai.meta.com/blog/introducing-muse-spark-msl/
+  - level: medium
+    text: >-
+      Um modelo anterior da casa, feito para escrever ciência, durou três dias no ar depois de inventar
+      artigos falsos e até uma história dos ursos no espaço.
+    source: https://www.technologyreview.com/2022/11/18/1063487/meta-large-language-model-ai-only-survived-three-days-gpt-3-science/
+  - level: medium
+    text: >-
+      Um antecessor brilhou num ranking de preferência com uma variante especial, prolixa e cheia
+      de emojis, diferente da que foi lançada ao público.
+    source: https://www.theregister.com/software/2025/04/08/meta-accused-of-llama-4-bait-n-switch-to-juice-lmarena-rank/1470166
+  - level: medium
+    text: >-
+      Os pesos de um antecessor, liberados só para pesquisadores, vazaram num fórum anônimo cerca
+      de uma semana depois.
+    source: https://www.computing.co.uk/news/4077275/metas-language-model-llama-leaks-online
+  - level: medium
+    text: >-
+      O app de assistente da empresa dele tinha um feed público onde usuários publicavam, sem
+      perceber, conversas pessoais com o chatbot.
+    source: https://techcrunch.com/2025/06/12/the-meta-ai-app-is-a-privacy-disaster
+  - level: medium
+    text: >-
+      O CEO de um rival contou que a empresa dele oferecia bônus de contratação astronômicos para
+      levar os pesquisadores da casa rival.
+    source: https://www.cnbc.com/2025/06/18/sam-altman-says-meta-tried-to-poach-openai-staff-with-100-million-bonuses-mark-zuckerberg.html
+  - level: medium
+    text: >-
+      O cientista-chefe de IA da casa, ganhador do prêmio Turing, saiu para abrir uma startup
+      própria de modelos do mundo físico.
+    source: https://www.cnbc.com/2025/11/19/meta-chief-ai-scientist-yann-lecun-is-leaving-the-company-.html
+  - level: easy
+    text: >-
+      O laboratório dele pertence à empresa dona do Instagram, do WhatsApp e do Threads, com sede
+      em Menlo Park.
+    source: https://en.wikipedia.org/wiki/Meta_Platforms
+  - level: easy
+    text: >-
+      A empresa dele mudou de nome em 2021 para apostar no metaverso.
+    source: https://en.wikipedia.org/wiki/Meta_Platforms
+  - level: easy
+    text: >-
+      Ele é o primeiro modelo do laboratório de "superinteligência" da empresa e chegou ao
+      WhatsApp, ao Instagram e aos óculos inteligentes da casa.
+    source: https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/
+roast:
+  - Garantiu que o molho estava pronto antes de o chef abrir a geladeira.
+  - Chamou o próprio chefe de assustador e ainda criticou o guarda-roupa dele.
+  - Contratou celebridades para virar chatbot e ninguém quis conversar.
+  - Foi ao ranking de terno e gravata, cheio de emojis, e voltou de chinelo.
+  - Escreveu a história dos ursos no espaço e durou três dias no ar.
+  - Paga bônus astronômico para contratar gênio e ainda assim promete a próxima versão.
+  - Entrega a conversa de um usuário para outro e chama de caso isolado.
+avatar: mascots/meta.svg
+avatarThinking: mascots/meta-thinking.svg
+color: "#E6A0DD"

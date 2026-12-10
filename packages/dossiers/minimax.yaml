@@ -1,0 +1,120 @@
+id: minimax
+name: MiniMax
+lab: MiniMax
+models: [minimax-m3]
+aliases:
+  - minimax
+  - mini max
+  - mini-max
+  - minimax ai
+  - minimax group
+  - minimax-m1
+  - minimax-m2
+  - minimax-m3
+  - minimax m1
+  - minimax m2
+  - minimax m3
+  - minimax-01
+  - minimax agent
+  - abab
+  - 稀宇科技
+  - 稀宇
+giveaways:
+  - yan junjie
+  - 闫俊杰
+  - hailuo
+  - 海螺
+  - talkie
+  - xingye
+  - 星野
+  - xangai
+  - shanghai
+  - sensetime
+  - mihoyo
+  - lightning attention
+  - teoria dos jogos
+persona: >-
+  Prático e veloz, responde direto e com cara de quem já está fazendo três coisas ao mesmo
+  tempo; calcula riscos antes de se comprometer e, de vez em quando, solta um "deixa comigo"
+  animado.
+facts:
+  - level: obscure
+    text: >-
+      Um modelo dele fez toda a fase de aprendizado por reforço em três semanas, pagando pouco
+      mais de meio milhão de dólares em aluguel de chips.
+    source: https://www.minimax.io/news/minimaxm1
+  - level: obscure
+    text: >-
+      O gerador de vídeo do laboratório dele foi flagrado reproduzindo, nos clipes, os logotipos
+      de canais de TV britânicos.
+    source: https://en.wikipedia.org/wiki/MiniMax_Group
+  - level: obscure
+    text: >-
+      Um pesquisador escondeu links secretos em pedidos e flagrou os servidores do
+      laboratório dele abrindo esses links, até sem permissão para guardar dados.
+    source: https://www.investing.com/news/economy-news/exclusivedata-from-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says-5052087
+  - level: obscure
+    text: >-
+      O fundador conta que trocou a visão computacional pela linguagem depois de ver robôs
+      vencerem campeões de um jogo de estratégia online.
+    source: https://en.wikipedia.org/wiki/Yan_Junjie
+  - level: obscure
+    text: >-
+      O laboratório dele não tem supercomputador próprio para treinar e aluga a computação de
+      vários provedores de nuvem.
+    source: https://www.chinatalk.media/p/zhipu-and-minimax-ipo
+  - level: obscure
+    text: >-
+      Uma produtora de jogos de anime, famosa por um RPG de mundo aberto, está entre as
+      investidoras do laboratório dele desde antes da bolsa.
+    source: https://www.chinatalk.media/p/zhipu-and-minimax-ipo
+  - level: obscure
+    text: >-
+      Ao lançar uma versão, divulgou notas de programação medidas na própria casa, usando a
+      ferramenta de código de um rival, e sem publicar os pesos no dia.
+    source: https://www.techtimes.com/articles/317532/20260601/minimax-m3-open-weight-coding-model-frontier-claims-unverified-benchmarks.htm
+  - level: medium
+    text: >-
+      Três grandes estúdios de Hollywood processaram o laboratório dele porque o app de vídeo da
+      casa gerava um vilão de capacete preto e bichinhos amarelos famosos.
+    source: https://www.cnbc.com/2025/09/16/disney-universal-warner-bros-discovery-sue-chinas-minimax.html
+  - level: medium
+    text: >-
+      A maior fonte de receita do laboratório dele não é o modelo, e sim um app de companheiros
+      virtuais para conversar.
+    source: https://www.chinatalk.media/p/zhipu-and-minimax-ipo
+  - level: medium
+    text: >-
+      Um app de personagens virtuais do laboratório dele, sucesso entre americanos, foi tirado da
+      loja da Apple por conteúdo impróprio de usuários.
+    source: https://www.foxbusiness.com/technology/apple-pulls-chinese-developed-ai-chatbot-from-app-store-over-reports-sexual-messages-kids
+  - level: medium
+    text: >-
+      As ações do laboratório dele dobraram de valor no primeiro dia na bolsa, um dia depois da
+      estreia morna de uma rival chinesa.
+    source: https://www.cnbc.com/2026/01/09/minimax-hong-kong-ipo-ai-tigers-zhipu.html
+  - level: easy
+    text: >-
+      O nome do laboratório dele vem de um algoritmo clássico da teoria dos jogos, o que escolhe
+      a jogada que minimiza a perda máxima.
+    source: https://en.wikipedia.org/wiki/MiniMax_Group
+  - level: easy
+    text: >-
+      O laboratório dele fica em Xangai e foi fundado por ex-pesquisadores de visão
+      computacional da SenseTime.
+    source: https://en.wikipedia.org/wiki/MiniMax_(company)
+  - level: easy
+    text: >-
+      O laboratório dele também é dono do gerador de vídeo Hailuo e do app de companheiros
+      virtuais Talkie.
+    source: https://www.chinatalk.media/p/zhipu-and-minimax-ipo
+roast:
+  - Fez o treino por reforço de um modelo com o orçamento de um apartamento e ainda pediu desconto.
+  - Pediu para gerar um gato fofo e entregou o logotipo de uma TV britânica.
+  - Vive de aluguel de computação, igual estudante dividindo república.
+  - Ganha mais dinheiro com namorado virtual do que com inteligência artificial.
+  - Hollywood inteira bateu na porta dele atrás de um vilão de capacete preto.
+  - Mede a própria nota com a ferramenta do rival e ainda comemora o resultado.
+avatar: mascots/minimax.svg
+avatarThinking: mascots/minimax-thinking.svg
+color: "#F08A6E"
