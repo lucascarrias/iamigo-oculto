@@ -66,25 +66,25 @@ facts:
       Uma versão dele, perguntada sobre a API do próprio laboratório, ensinava a usar a API
       do maior rival americano e jurava ser um modelo desse rival.
     source: https://techcrunch.com/2024/12/27/why-deepseeks-new-ai-model-thinks-its-chatgpt/
-  - level: medium
+  - level: easy
     text: >-
       O relatório técnico de uma versão dele estimou o treino em cerca de 5,6 milhões de
       dólares, sem contar pesquisas e testes anteriores.
     source: https://arxiv.org/pdf/2412.19437
   - level: medium
     text: >-
-      Em 2025, a Nature publicou, revisado por pares, o artigo do modelo de raciocínio dele,
-      treinado por cerca de 294 mil dólares além do modelo base.
+      Uma das revistas científicas mais famosas do mundo publicou, revisado por pares, o
+      artigo do modelo de raciocínio dele, com um custo de treino extra bem baixo.
     source: https://www.scientificamerican.com/article/secrets-of-chinese-ai-model-deepseek-revealed-in-landmark-paper/
   - level: medium
     text: >-
-      Em janeiro de 2025, uma empresa de segurança achou em minutos um banco de dados dele
-      aberto, com histórico de conversas e chaves secretas.
+      Uma empresa de segurança achou em minutos um banco de dados dele aberto na internet,
+      com histórico de conversas e chaves secretas.
     source: https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak
   - level: medium
     text: >-
-      Em janeiro de 2025, o fundador dele foi convidado pelo premiê chinês para opinar no
-      rascunho do relatório de trabalho do governo.
+      O fundador dele foi convidado pelo primeiro-ministro do país para opinar no rascunho do
+      relatório de trabalho do governo.
     source: https://en.wikipedia.org/wiki/Liang_Wenfeng
   - level: medium
     text: O governo da Austrália mandou remover os produtos dele de todos os sistemas oficiais.

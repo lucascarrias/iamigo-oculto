@@ -74,8 +74,7 @@ facts:
     source: https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison
   - level: medium
     text: >-
-      O apelido interno do maior modelo dele, lançado em 2026, é uma gíria de internet para
-      um gato enorme.
+      O apelido interno do maior modelo dele é uma gíria de internet para um gato enorme.
     source: https://venturebeat.com/technology/mistral-debuts-large-4-le-chonk-a-1-trillion-parameter-text-output-model-with-high-benchmarks-planned-for-open-weights-release
   - level: obscure
     text: >-
@@ -85,27 +84,27 @@ facts:
   - level: medium
     text: >-
       O CEO dele confirmou que um funcionário empolgado demais de um cliente vazou um
-      modelo antigo, retreinado a partir do Llama 2.
+      modelo antigo, retreinado a partir do modelo aberto de uma big tech.
     source: https://venturebeat.com/ai/mistral-ceo-confirms-leak-of-new-open-source-ai-model-nearing-gpt-4-performance
   - level: medium
     text: >-
-      Em 2025, o presidente do país dele pediu na TV que as pessoas baixassem o assistente
-      dele em vez do chatbot americano mais famoso.
+      O presidente do país dele pediu na TV que as pessoas baixassem o assistente dele em vez
+      do chatbot americano mais famoso.
     source: https://techcrunch.com/2025/02/10/mistral-gets-down-to-business/
   - level: medium
     text: >-
       O CEO dele disse ao New York Times que a retórica da IA geral é sobre "criar Deus" e
       que ele não acredita em AGI.
     source: https://www.yahoo.com/news/mistral-ceo-says-ai-companies-205630306.html
-  - level: medium
+  - level: easy
     text: >-
       Em 2026, o CEO dele avisou que a Europa tinha uns dois anos para ter infraestrutura
       própria de IA ou virar um "estado vassalo" dos EUA.
     source: https://fortune.com/2026/08/05/mistral-europe-ai-sovereignty-us-openai-anthropic-google-deepmind/
   - level: medium
     text: >-
-      Um cofundador dele, ex-ministro digital de Macron, liderou o lobby da empresa durante
-      a negociação da lei europeia de IA.
+      Um cofundador dele, ex-ministro do governo do país, liderou o lobby da empresa durante
+      a negociação de uma grande lei sobre IA.
     source: https://fortune.com/2023/11/27/eu-ai-act-foundation-model-disagreement-aleph-alpha-mistral
   - level: easy
     text: >-

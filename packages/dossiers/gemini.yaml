@@ -75,22 +75,22 @@ facts:
   - level: medium
     text: >-
       Numa propaganda do chatbot antecessor dele, uma resposta errada sobre um telescópio
-      espacial ajudou a derrubar 100 bilhões de dólares do valor da empresa.
+      espacial ajudou a derrubar as ações da empresa.
     source: https://gulfnews.com/business/markets/after-google-ai-chatbot-bard-blunder-alphabet-shares-lose-100-billion-1.1675922139349
   - level: medium
     text: >-
-      Em fevereiro de 2024, a empresa dele pausou a geração de imagens de pessoas no chatbot
-      porque o recurso "errou o alvo".
+      A empresa dele pausou a geração de imagens de pessoas no chatbot porque o recurso
+      "errou o alvo".
     source: https://blog.google/products/gemini/gemini-image-generation-issue/
   - level: medium
     text: >-
-      O resumo de IA do buscador da empresa dele chegou a sugerir cola para o queijo grudar
-      na pizza, e ela culpou conteúdo irônico de fóruns.
+      Um resumo automático feito por IA da empresa dele chegou a sugerir cola para o queijo
+      grudar na pizza, e ela culpou conteúdo irônico de fóruns.
     source: https://blog.google/products/search/ai-overviews-update-may-2024/
   - level: medium
     text: >-
-      Em dezembro de 2025, o CEO do maior rival declarou "código vermelho" em memorando
-      interno depois do lançamento de uma geração dele.
+      O CEO do maior rival declarou "código vermelho" em memorando interno depois do
+      lançamento de uma geração dele.
     source: https://fortune.com/2025/12/02/sam-altman-declares-code-red-google-gemini-ceo-sundar-pichai
   - level: easy
     text: >-

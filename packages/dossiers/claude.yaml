@@ -60,8 +60,8 @@ facts:
     source: https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/
   - level: medium
     text: >-
-      Dezesseis cópias dele escreveram juntas um compilador de C em Rust capaz de compilar o
-      Linux, por quase 20 mil dólares em uso de API.
+      Um time de cópias dele escreveu sozinho um compilador de C capaz de compilar o kernel
+      do Linux, com uma conta de uso nada barata.
     source: https://www.theregister.com/software/2026/02/09/claude-opus-46-spends-20k-trying-to-write-a-c-compiler/4298224
   - level: medium
     text: >-
@@ -75,8 +75,8 @@ facts:
     source: https://www.theregister.com/software/2025/08/13/claude-codes-endless-sycophancy-annoys-customers/328260
   - level: medium
     text: >-
-      Em fevereiro de 2026, o presidente dos EUA mandou as agências federais largarem
-      tecnologia da empresa dele, que recusava armas autônomas e vigilância em massa.
+      O presidente dos EUA mandou as agências federais largarem a tecnologia da empresa dele,
+      que recusava armas autônomas e vigilância em massa.
     source: https://abcnews.com/Politics/anthropic-latest-pentagon-contract-bar-ai-autonomous-weapons/story?id=130558898
   - level: medium
     text: >-
@@ -85,22 +85,22 @@ facts:
     source: https://www.cnbc.com/2026/02/05/super-bowl-ai-ad-altman-anthropic-open-ai.html
   - level: medium
     text: >-
-      Em 2025, um juiz aprovou de forma preliminar um acordo de 1,5 bilhão de dólares da
-      empresa dele com autores de livros piratas usados no treino.
+      Um juiz aprovou de forma preliminar um acordo bilionário da empresa dele com autores de
+      livros piratas usados no treino.
     source: https://www.cbsnews.com/news/judge-approves-1-5-billion-dollar-settlement-anthropic-pirated-books/
   - level: medium
     text: >-
-      Uma versão dele jogou Pokémon Red numa transmissão ao vivo, devagar e travando em
-      obstáculos, mas ganhou três insígnias de ginásio.
+      Uma versão dele jogou um clássico de monstrinhos de bolso numa transmissão ao vivo,
+      devagar e travando em obstáculos.
     source: https://techcrunch.com/2025/02/25/anthropics-claude-ai-is-playing-pokemon-on-twitch-slowly
   - level: medium
     text: >-
-      Em abril de 2026, a empresa dele disse que não pretendia liberar ao público seu modelo
-      mais forte em ataques cibernéticos e o deu só a parceiros.
+      A empresa dele disse que não pretendia liberar ao público seu modelo mais forte em
+      ataques cibernéticos e o deu só a parceiros.
     source: https://venturebeat.com/technology/anthropic-says-its-most-powerful-ai-cyber-model-is-too-dangerous-to-release
   - level: medium
     text: >-
-      Por 24 horas, uma versão dele ficou obcecada por uma ponte famosa da Califórnia e a
+      Por um dia, uma versão dele ficou obcecada por uma ponte famosa da Califórnia e a
       citava em assuntos que nada tinham a ver com ela.
     source: https://www.anthropic.com/news/golden-gate-claude
   - level: easy

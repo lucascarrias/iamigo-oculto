@@ -72,21 +72,26 @@ facts:
     source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: medium
     text: >-
-      Em janeiro de 2025, o governo dos EUA pôs o laboratório dele na lista de entidades
-      restritas, por avançar a IA para a modernização militar chinesa.
+      O governo dos EUA pôs o laboratório dele na lista de entidades restritas, por avançar a
+      IA para a modernização militar do país dele.
     source: https://finance.yahoo.com/news/us-adds-16-entities-trade-143501437.html
   - level: medium
     text: >-
-      Em 2025, a equipe de assuntos globais de um famoso chatbot americano relatou que ele é
-      vendido a governos como a "resposta da China" ao programa deles.
+      A equipe de assuntos globais de um famoso chatbot americano relatou que ele é vendido a
+      governos como a "resposta da China" ao programa deles.
     source: https://openaiglobalaffairs.substack.com/p/chinese-progress-at-the-front
   - level: medium
     text: >-
-      Uma versão dele de 2025 tem 355 bilhões de parâmetros no total, 32 bilhões ativos, e
-      alterna entre modo pensando e modo de resposta imediata.
+      Uma versão dele alterna entre um modo que pensa com calma e outro de resposta imediata,
+      e só liga parte dos próprios parâmetros a cada vez.
     source: https://github.com/zai-org/GLM-4.5
-  - level: medium
+  - level: obscure
     text: Uma versão dele de 2025 roda em apenas oito placas Nvidia H20.
+    source: https://en.wikipedia.org/wiki/Zhipu_AI
+  - level: medium
+    text: >-
+      Investidores o contam entre os "tigres da IA" do país dele, o grupo de startups de
+      modelos de linguagem mais badaladas de lá.
     source: https://en.wikipedia.org/wiki/Zhipu_AI
   - level: easy
     text: O nome dele é uma sigla de três letras para "General Language Model".

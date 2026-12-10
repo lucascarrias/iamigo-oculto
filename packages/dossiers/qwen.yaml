@@ -101,26 +101,28 @@ facts:
     source: https://fortune.com/2025/10/21/brian-chesky-openai-tools-not-ready
   - level: medium
     text: >-
-      Lançou uma versão no primeiro dia do Ano Novo Lunar de 2025, dizendo superar o rival
-      que tinha acabado de abalar as bolsas.
+      Lançou uma versão em pleno Ano Novo Lunar, dizendo superar o rival que tinha acabado
+      de abalar as bolsas.
     source: https://www.investing.com/news/stock-market-news/alibaba-releases-ai-model-it-claims-surpasses-deepseekv3-3835932
   - level: medium
     text: >-
-      Em julho de 2026, o grupo dono dele confirmou que ele entraria no Apple Intelligence
-      para os usuários de um grande mercado asiático.
+      Uma grande fabricante americana de celulares escolheu o grupo dono dele como parceiro
+      de IA para os aparelhos vendidos no país dele.
     source: https://www.cnbc.com/2026/07/15/alibaba-qwen-ai-apple-intelligence.html
   - level: medium
     text: >-
-      Num teste do The Register em 2026, uma versão dele recusou falar da praça de Pequim em
-      1989 ou deu uma resposta cheia de eufemismos.
+      Num teste da imprensa, uma versão dele se recusou a falar dos protestos reprimidos numa
+      praça de Pequim, ou respondeu cheia de eufemismos.
     source: https://www.theregister.com/ai-and-ml/2026/11/13/alibabas-qwen38-re-educated-with-a-more-western-worldview/5309555
   - level: medium
     text: >-
-      Em 2024, uma startup lançou uma versão "libertada" dele, sem nenhuma proteção
-      embutida, que segue à risca as instruções de sistema.
+      Uma startup lançou uma versão "libertada" dele, sem nenhuma proteção embutida, que
+      segue à risca as instruções de sistema.
     source: https://venturebeat.com/ai/meet-liberated-qwen-an-uncensored-llm-that-strictly-adheres-to-system-prompts
   - level: medium
-    text: Uma versão dele, de 2025, entende 119 línguas e dialetos.
+    text: >-
+      Uma versão dele promete entender uma lista enorme de línguas e dialetos, dos idiomas
+      grandes aos falares regionais.
     source: https://qwenlm.github.io/blog/qwen3/
   - level: easy
     text: >-
