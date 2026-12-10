@@ -927,7 +927,7 @@ describe("catálogo /models", () => {
     ]);
   });
 
-  it("tabela estática cobre a Clássica 8", () => {
+  it("tabela estática cobre a Clássica 8 e a Clássica 8 Lite", () => {
     const ids = [
       "kimi-k3",
       "gpt-5.5",
@@ -937,6 +937,13 @@ describe("catálogo /models", () => {
       "mistral-large-4",
       "qwen3.8-max",
       "gemini-3.5-flash",
+      // Clássica 8 Lite
+      "claude-haiku-5-5",
+      "gpt-5.6-luna",
+      "gemini-3.5-flash-lite",
+      "deepseek-v4.1-flash",
+      "glm-5.3-flash",
+      "qwen3.8-flash",
     ];
     expect(Object.keys(zenStaticModels).sort()).toEqual([...ids].sort());
     const families = Object.fromEntries(
@@ -954,6 +961,12 @@ describe("catálogo /models", () => {
       "mistral-large-4": "chat-completions",
       "qwen3.8-max": "chat-completions",
       "gemini-3.5-flash": "google",
+      "claude-haiku-5-5": "messages",
+      "gpt-5.6-luna": "responses",
+      "gemini-3.5-flash-lite": "google",
+      "deepseek-v4.1-flash": "chat-completions",
+      "glm-5.3-flash": "chat-completions",
+      "qwen3.8-flash": "messages",
     });
   });
 });

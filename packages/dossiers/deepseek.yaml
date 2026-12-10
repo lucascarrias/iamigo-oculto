@@ -1,7 +1,7 @@
 id: deepseek
 name: DeepSeek
 lab: DeepSeek
-models: [deepseek-v4-pro]
+models: [deepseek-v4-pro, deepseek-v4.1-flash]
 aliases:
   [
     deepseek,
