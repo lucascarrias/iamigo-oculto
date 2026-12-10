@@ -482,7 +482,7 @@ export function summary(match: Match, files: readonly string[], cwd: string): st
 export const REVIEW_REMINDER = [
   "Revise o cassete antes de commitar:",
   "  - nenhuma chave, cabeçalho ou token (o teste de segredos roda no CI, mas leia mesmo assim);",
-  "  - as falas seguem as regras de conteúdo: provocar o modelo, nunca pessoas, nada de política;",
+  "  - as falas seguem as regras de conteúdo: fatos públicos com fonte, sem vida privada, ódio ou conteúdo sexual;",
   "  - o tamanho é razoável para o repositório;",
   "  - `pnpm cassettes:record --replay` reproduz a partida byte a byte.",
 ].join("\n");

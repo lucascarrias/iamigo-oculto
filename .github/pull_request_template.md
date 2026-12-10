@@ -15,4 +15,4 @@
 
 ## Conteúdo
 
-- [ ] Quando aplicável, o conteúdo segue a regra: provocar o modelo, nunca pessoas.
+- [ ] Quando aplicável, o conteúdo segue a regra: fatos públicos com fonte, sem vida privada, ódio ou conteúdo sexual.

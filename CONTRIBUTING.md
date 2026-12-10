@@ -25,7 +25,7 @@ Use Conventional Commits: tipo e escopo em inglês, descrição em português, p
 
 Abra um pull request com o item do [roadmap](docs/ROADMAP.md), mostre como cada critério de pronto foi atendido e justifique eventuais dependências novas. Execute lint, typecheck e testes antes de considerar o item pronto. Aguarde a revisão e trate os comentários antes da integração.
 
-O conteúdo oficial deve provocar o modelo, nunca pessoas. Não inclua política, fatos sobre fundadores ou funcionários além do nome, nem fatos sem fonte.
+O conteúdo oficial segue a regra: zoar com fatos públicos, nunca inventar; sem vida privada, ódio ou conteúdo sexual. Todo fato tem fonte.
 
 ## Gravar uma partida com cassetes
 
@@ -41,7 +41,7 @@ A gravação escreve `fixtures/cassettes/classica-8.json` e `fixtures/matches/ll
 Antes de commitar um cassete, revise:
 
 - nada com cara de chave, cabeçalho ou token (o teste de segredos varre `fixtures/cassettes/` no CI, mas leia mesmo assim);
-- as falas gravadas seguem as regras de conteúdo abaixo: provocar o modelo, nunca pessoas, nada de política;
+- as falas gravadas seguem as regras de conteúdo abaixo: zoar com fatos públicos, nunca inventar; sem vida privada, ódio ou conteúdo sexual;
 - o tamanho é razoável (a Clássica 8 fica na casa de 1 a 2 MB);
 - `pnpm cassettes:record --replay` termina com "Reprodução idêntica".
 
@@ -51,25 +51,26 @@ No CI, `packages/players/test/full-match.test.ts` reproduz cada cassete com os j
 
 Um dossiê é o arquivo que reúne o que o jogo sabe sobre um modelo: persona, fatos para as dicas e provocações. Para adicionar ou mudar um, edite `packages/dossiers/<id>.yaml` (o `id` é o nome do arquivo) e rode `pnpm dossiers:check`. O formato completo está no [SPEC §9](docs/SPEC.md).
 
-### Regra: provocar o modelo, nunca pessoas
+### Regra: zoar com fatos públicos, nunca inventar
 
 | Pode | Não pode |
 |---|---|
-| "O modelo erra a conta de letras em palavras longas." | Qualquer fato sobre fundador ou funcionário além do nome. |
-| "O laboratório lançou o modelo em março de 2024." | Qualquer coisa sobre política. |
-| Zoar o jeito de responder, a verbosidade, a mania de pedir desculpas. | Fato sem fonte, boato ou "dizem que". |
+| "O modelo erra a conta de letras em palavras longas." | Fato sem fonte, boato ou "dizem que". |
+| "O CEO do laboratório disse em público que…" (com fonte) | Vida privada: família, saúde, relacionamentos. |
+| "O laboratório foi processado por…" / polêmica pública documentada | Funcionários e usuários que não são figuras públicas. |
+| Zoar o jeito de responder, a verbosidade, a mania de pedir desculpas. | Ofensa a grupos, discurso de ódio, conteúdo sexual. |
 
-Na dúvida, não inclua. A graça é o modelo ser zoado por jogadores que são modelos; pessoas ficam de fora.
+Na dúvida, não inclua. A piada mira o modelo, o laboratório ou a figura pública ligada a ele, sempre com fato público e fonte; nunca quem usa ou vota.
 
 ### Fatos e fontes
 
 - Todo fato tem `level`, `text` e `source`. A `source` é uma URL `https` que sustenta o fato.
-- Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Evite redes sociais, fóruns e blogs que não citam a origem.
+- Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Para uma declaração pública, vale a publicação oficial da própria pessoa ou empresa, além de processos judiciais e imprensa de reputação. Evite fóruns, posts anônimos e blogs que não citam a origem.
 - Evite dados instáveis (ranking, placar de benchmark, preço, número de usuários) e prefira links estáveis. O CI não busca os links, então fontes podem apodrecer; se você notar um link quebrado, corrija a fonte ou troque o fato.
-- Cada dossiê precisa de pelo menos 2 fatos de cada nível. A dica vira mais fácil a cada rodada:
-  - `obscure`: detalhe que quase ninguém sabe, por exemplo "O nome do laboratório vem de um termo de astronomia."
-  - `medium`: conhecido por quem acompanha o assunto, por exemplo "O modelo aceita janelas de contexto longas."
-  - `easy`: quase entrega a resposta, por exemplo "O laboratório fica no Vale do Silício." Mesmo assim, evite citar o nome ou apelidos do modelo: uma dica derivada disso seria barrada (veja os aliases).
+- O schema exige pelo menos 2 fatos de cada nível (vale para instâncias próprias). Os dossiês oficiais do repositório pedem mais, para o apresentador ter escolha e as partidas não repetirem a mesma dica: **pelo menos 5 `obscure`, 4 `medium` e 3 `easy`**. A dica vira mais fácil a cada rodada:
+  - `obscure`: algo que um modelo que conhece bem a área provavelmente não ligaria a este laboratório a partir de uma frase: episódios de nicho da comunidade, fiascos em benchmark, demos constrangedoras, bugs que viraram meme, codinomes estranhos, eventos recentes, declarações públicas pouco conhecidas de fundadores e executivos. Não vale: data e cidade de fundação, artigos famosos, licenças, contagem de parâmetros, lançamentos de destaque, recordes. Regra prática: se um modelo lendo só aquela frase nomearia o laboratório com confiança, ela não é obscura.
+  - `medium`: o que sabe quem acompanha as notícias de IA: polêmicas e processos públicos, a imagem pública de fundadores e CEOs, traços marcantes do produto, memes famosos. Por exemplo, "O modelo aceita janelas de contexto longas."
+  - `easy`: quase entrega a resposta: a origem do nome, o país mais o produto principal descrito, o momento público mais famoso do fundador. Por exemplo, "O laboratório fica no Vale do Silício." Mesmo assim, evite citar o nome ou apelidos do modelo: uma dica derivada disso seria barrada (veja os aliases).
 
 ### Aliases
 

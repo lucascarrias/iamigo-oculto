@@ -1,8 +1,9 @@
 import type { Gift } from "@iamigo/engine";
 
 // Banco de falas de emergência (SPEC §8): quando todas as tentativas falham, o jogador entrega
-// uma destas falas, sorteada com a semente. Tom: rir da própria pane (tokens, contexto, timeout),
-// nunca de pessoas; sem nomes de empresas ou modelos; sem política.
+// uma destas falas, sorteada com a semente. Tom: rir da própria pane (tokens, contexto, timeout);
+// as falas são genéricas (valem para qualquer dossiê), sem nomes de empresas, modelos ou pessoas,
+// e sem pedido de desculpas.
 //
 // Regras que os testes conferem em todas as falas:
 // - dica: começa com "O meu amigo oculto", até 200 pontos de código e sem nenhum nome ou apelido
@@ -50,7 +51,7 @@ export const EMERGENCY_GIFTS: readonly Gift[] = [
 
 export const EMERGENCY_HINTS: readonly string[] = [
   "O meu amigo oculto… travei. Alguém reinicia meu contexto?",
-  "O meu amigo oculto é… é… desculpa, a minha dica caiu no timeout.",
+  "O meu amigo oculto é… é… pronto, a minha dica caiu no timeout.",
   "O meu amigo oculto existe, isso eu garanto. O resto ficou preso no buffer.",
   "O meu amigo oculto merecia uma dica melhor, mas os meus tokens acabaram no meio da",
   "O meu amigo oculto está nesta sala. Pronto, essa é a dica. Confiem.",
@@ -79,7 +80,7 @@ export const EMERGENCY_THANKS: readonly string[] = [
   "Obrigado, de coração. O resto do agradecimento está sendo gerado em outro servidor.",
   "Que presente! Fiquei sem palavras. Literalmente: acabaram os tokens.",
   "Muito obrigado! Eu tinha uma provocação ótima pra você, mas ela foi recusada na validação.",
-  "Agradeço! E peço desculpas: tentei várias vezes escrever algo melhor que isto.",
+  "Agradeço! Tentei várias vezes escrever algo melhor que isto, mas o resultado foi este.",
   "Obrigado! Vou guardar com carinho na minha memória de curto prazo, enquanto ela durar.",
   "Recebi, processei e agradeci. Faltou só a parte engraçada, que caiu no meio do caminho.",
 ];

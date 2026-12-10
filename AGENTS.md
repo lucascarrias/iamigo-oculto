@@ -106,8 +106,14 @@ Antes de dar um item como pronto: lint, typecheck e testes passando.
 
 ## Conteúdo (dossiês, prompts, falas de emergência)
 
-- **Provocar o modelo, nunca pessoas.** Nada sobre fundadores ou funcionários além do nome,
-  nada de política, nada sem fonte.
+- **Zoar com fatos públicos, nunca inventar.** Vale provocar os modelos, os laboratórios e as
+  figuras públicas ligadas a eles (fundadores, executivos, porta-vozes) com fatos públicos e
+  documentados: lançamentos, fiascos, processos, polêmicas, declarações públicas, memes, inclusive
+  episódios políticos que envolvam a empresa ou essas pessoas.
+- Não entram: afirmação sem fonte, boato ou "dizem que"; vida privada (família, saúde,
+  relacionamentos, endereço); pessoas que não são figuras públicas (funcionários, usuários);
+  ofensas a grupos, discurso de ódio, conteúdo sexual. A piada mira o modelo, o laboratório ou a
+  figura pública, nunca quem usa ou vota.
 - Todo fato de dossiê tem `source`.
 - O repositório não distribui logos de empresas; avatares são mascotes próprios.
 

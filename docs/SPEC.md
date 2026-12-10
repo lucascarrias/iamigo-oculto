@@ -24,7 +24,7 @@ com ritmo de show, numa tela em semicírculo com balões de fala.
    `LlmPlayer`; o modo humano infiltrado entra depois sem mudar a engine.
 5. **Provedor é plugável.** A POC usa só OpenCode Zen, mas atrás de uma interface
    `LlmProvider`.
-6. **Provocar o modelo, nunca pessoas.** Regra do conteúdo oficial do repositório (seção 9).
+6. **Zoar com fatos públicos, nunca inventar.** Regra do conteúdo oficial do repositório (seção 9).
 
 ## 3. Fora do escopo da POC
 
@@ -393,9 +393,11 @@ color: "#F3CF63"                       # cor do mascote, #RRGGBB
 - `color`, `avatar` e `avatarThinking` alimentam o player: `color` e `avatar` são copiados
   para o participante na geração (§7); `avatar` e `avatarThinking` precisam existir no disco.
 
-- **Regra do repositório:** provocar o modelo, nunca pessoas. Não entram fatos sobre
-  fundadores ou funcionários além do nome, política, nem nada que não tenha fonte.
-  Todo fato precisa de `source`.
+- **Regra do repositório:** provocar modelos, laboratórios e figuras públicas ligadas a eles só
+  com fatos públicos e documentados (lançamentos, fiascos, processos, polêmicas, declarações
+  públicas, memes, inclusive políticos). Não entram boatos, vida privada, pessoas que não são
+  figuras públicas, ofensas a grupos, discurso de ódio nem conteúdo sexual. Todo fato precisa de
+  `source`.
 - Quem roda a própria instância pode apontar para outra pasta de dossiês e responde pelo
   conteúdo que usar.
 - **Marcas:** o repositório não distribui logos. Avatares são mascotes próprios (MIT);
