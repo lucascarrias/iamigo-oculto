@@ -251,7 +251,7 @@ describe("mascotes", () => {
     const start = readme.indexOf("Cores dos mascotes:");
     const section = readme.slice(start, readme.indexOf("\n\n", start));
     const table = new Map<string, string>();
-    for (const match of section.matchAll(/([A-Za-z]+) `(#[0-9A-Fa-f]{6})`/g)) {
+    for (const match of section.matchAll(/([A-Za-z]+)\s+`(#[0-9A-Fa-f]{6})`/g)) {
       table.set((match[1] ?? "").toLowerCase(), (match[2] ?? "").toUpperCase());
     }
     expect(new Map(MASCOTS.map((mascot) => [mascot.id, mascot.color.toUpperCase()]))).toEqual(
