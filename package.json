@@ -13,6 +13,7 @@
     "iamigo": "node apps/cli/src/main.ts",
     "dossiers:check": "node packages/dossiers/src/check.ts",
     "cassettes:record": "node scripts/record-cassette.ts",
+    "ladder:report": "node scripts/ladder-report.ts",
     "prepare": "lefthook install"
   },
   "devDependencies": {
