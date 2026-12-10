@@ -23,7 +23,7 @@ export type ZenModelInfo = {
 export type ZenModelTable = Record<string, ZenModelInfo>;
 
 /**
- * Tabela usada quando o catálogo `/models` não responde: os 8 modelos da "Clássica 8" e os 6 que a
+ * Tabela usada quando o catálogo `/models` não responde: os 8 modelos da "Clássica 8" e os 7 que a
  * "Clássica 8 Lite" troca, conforme `/models` em 2026-12-07 (ver tmp/notes/M3-02.md no
  * repositório do mantenedor). `gemini-3.5-flash-lite` recomenda a API `interactions`, que o
  * adaptador não mapeia: usa a rota `generate-content` (família `google`), como o `gemini-3.5-flash`.
@@ -112,6 +112,12 @@ export const zenStaticModels: ZenModelTable = {
     structuredOutput: true,
     inputPricePerMillion: 0.15,
     outputPricePerMillion: 0.47,
+  },
+  "kimi-k3.1-pro": {
+    family: "chat-completions",
+    structuredOutput: true,
+    inputPricePerMillion: 2,
+    outputPricePerMillion: 10,
   },
 };
 

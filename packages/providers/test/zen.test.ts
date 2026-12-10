@@ -944,6 +944,7 @@ describe("catálogo /models", () => {
       "deepseek-v4.1-flash",
       "glm-5.3-flash",
       "qwen3.8-flash",
+      "kimi-k3.1-pro",
     ];
     expect(Object.keys(zenStaticModels).sort()).toEqual([...ids].sort());
     const families = Object.fromEntries(
@@ -967,6 +968,7 @@ describe("catálogo /models", () => {
       "deepseek-v4.1-flash": "chat-completions",
       "glm-5.3-flash": "chat-completions",
       "qwen3.8-flash": "messages",
+      "kimi-k3.1-pro": "chat-completions",
     });
   });
 });

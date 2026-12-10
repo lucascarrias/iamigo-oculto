@@ -20,6 +20,7 @@ import { describe, expect, it } from "vitest";
 import {
   correctionMessage,
   createLlmPlayer,
+  DEFAULT_TIMEOUT_MS,
   EMERGENCY_GIFTS,
   EMERGENCY_HINTS,
   EMERGENCY_QUIPS,
@@ -116,7 +117,7 @@ describe("createLlmPlayer: sucesso", () => {
         system: prompt.system,
         messages: [{ role: "user", content: prompt.user }],
         schema: prompt.schema,
-        timeoutMs: 60_000,
+        timeoutMs: DEFAULT_TIMEOUT_MS,
       },
     ]);
     expect(delays).toEqual([]);
@@ -133,6 +134,10 @@ describe("createLlmPlayer: sucesso", () => {
     ]);
     const answer = await player.chooseGift(giftV);
     expect(answer.value).toEqual({ name: "Um vinil", line: "Toca alto." });
+  });
+
+  it("o timeout padrão é de 180 s", () => {
+    expect(DEFAULT_TIMEOUT_MS).toBe(180_000);
   });
 
   it("repassa timeoutMs configurado", async () => {

@@ -3,7 +3,7 @@ name: "Clássica 8 Lite"
 participants:
   - id: kimi
     dossier: kimi
-    model: kimi-k3
+    model: kimi-k3.1-pro
     provider: opencode-zen
   - id: gpt
     dossier: gpt
