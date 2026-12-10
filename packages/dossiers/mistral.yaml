@@ -6,6 +6,8 @@ aliases:
   [
     mistral,
     mistral ai,
+    mistralai,
+    mistral-ai,
     mistral vibe,
     le chat,
     mixtral,
@@ -16,51 +18,121 @@ aliases:
     ministral,
     mathstral,
     voxtral,
+    robostral,
+    shieldstral,
+    le chonk,
+    le chaton fat,
+  ]
+giveaways:
+  [
+    arthur mensch,
+    mensch,
+    guillaume lample,
+    lample,
+    timothée lacroix,
+    lacroix,
+    cédric o,
+    paris,
+    frança,
+    france,
+    francês,
+    francesa,
+    french,
+    torrent,
+    bittorrent,
+    magnet,
+    miqu,
   ]
 persona: >-
-  Elegante e direto ao ponto, chega sem anunciar e fala pouco, mas sopra forte quando decide
-  falar.
+  Elegante, seco e direto: responde em poucas palavras, com um toque de ironia de quem não
+  precisa se explicar. De vez em quando solta uma expressão em francês, sem tradução.
 facts:
   - level: obscure
     text: >-
-      O primeiro modelo dele foi divulgado em 27 de setembro de 2023 com um link magnet de
-      BitTorrent.
-    source: https://en.wikipedia.org/wiki/Mistral_AI
+      A ficha técnica de um modelo dele de 2023 avisa que ele não tem nenhum mecanismo de
+      moderação.
+    source: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1
   - level: obscure
     text: >-
-      Um modelo dele de 2023 tem 46,7 bilhões de parâmetros, mas usa só 12,9 bilhões por
-      token, escolhendo 2 de 8 grupos de especialistas.
-    source: https://mistral.ai/news/mixtral-of-experts
+      O post de lançamento de um modelo grande dele, em julho de 2024, tinha como título
+      "Large Enough", ou "grande o suficiente".
+    source: https://mistral.ai/news/mistral-large-2407
   - level: obscure
-    text: O laboratório dele foi fundado em 28 de abril de 2023.
-    source: https://en.wikipedia.org/wiki/Mistral_AI
+    text: >-
+      Um modelo grande dele foi treinado para admitir quando não acha a solução ou não tem
+      informação suficiente, em vez de inventar algo plausível.
+    source: https://mistral.ai/news/mistral-large-2407
+  - level: obscure
+    text: >-
+      Em fevereiro de 2024, um protótipo dele apareceu numa arena pública de chatbots e um
+      desenvolvedor confirmou no Discord que era o próximo modelo.
+    source: https://the-decoder.com/mistrals-next-llm-could-rival-gpt-4-and-you-can-try-it-now-in-chatbot-arena/
+  - level: obscure
+    text: >-
+      O modelo grande aberto da terceira geração dele tem exatamente a arquitetura de um
+      modelo de um laboratório chinês rival, só com especialistas maiores.
+    source: https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison
   - level: medium
     text: >-
-      Em 9 de dezembro de 2023, divulgou um modelo de especialistas com um link de
-      BitTorrent no Twitter; o post no blog só veio dois dias depois.
-    source: https://en.wikipedia.org/wiki/Mistral_AI
+      O apelido interno do maior modelo dele, lançado em 2026, é uma gíria de internet para
+      um gato enorme.
+    source: https://venturebeat.com/technology/mistral-debuts-large-4-le-chonk-a-1-trillion-parameter-text-output-model-with-high-benchmarks-planned-for-open-weights-release
+  - level: obscure
+    text: >-
+      Quando o assistente dele trocou de nome, usuários do subreddit dele inventaram um modelo
+      falso "gordo" com benchmarks absurdos, e o CEO entrou na brincadeira.
+    source: https://thenextweb.com/news/mistral-sovereignty-moment-anthropic-shutdown-le-chaton-fat
   - level: medium
     text: >-
-      O primeiro modelo dele tinha 7,3 bilhões de parâmetros e saiu sob a licença Apache
-      2.0, para ser usado sem restrições.
-    source: https://mistral.ai/news/announcing-mistral-7b
+      O CEO dele confirmou que um funcionário empolgado demais de um cliente vazou um
+      modelo antigo, retreinado a partir do Llama 2.
+    source: https://venturebeat.com/ai/mistral-ceo-confirms-leak-of-new-open-source-ai-model-nearing-gpt-4-performance
+  - level: medium
+    text: >-
+      Em 2025, o presidente do país dele pediu na TV que as pessoas baixassem o assistente
+      dele em vez do chatbot americano mais famoso.
+    source: https://techcrunch.com/2025/02/10/mistral-gets-down-to-business/
+  - level: medium
+    text: >-
+      O CEO dele disse ao New York Times que a retórica da IA geral é sobre "criar Deus" e
+      que ele não acredita em AGI.
+    source: https://www.yahoo.com/news/mistral-ceo-says-ai-companies-205630306.html
+  - level: medium
+    text: >-
+      Em 2026, o CEO dele avisou que a Europa tinha uns dois anos para ter infraestrutura
+      própria de IA ou virar um "estado vassalo" dos EUA.
+    source: https://fortune.com/2026/08/05/mistral-europe-ai-sovereignty-us-openai-anthropic-google-deepmind/
+  - level: medium
+    text: >-
+      Um cofundador dele, ex-ministro digital de Macron, liderou o lobby da empresa durante
+      a negociação da lei europeia de IA.
+    source: https://fortune.com/2023/11/27/eu-ai-act-foundation-model-disagreement-aleph-alpha-mistral
   - level: easy
-    text: O laboratório dele é uma empresa francesa, com sede em Paris.
+    text: >-
+      Em dezembro de 2023, divulgou um modelo só com um link de torrent postado no Twitter;
+      o post explicativo veio dois dias depois.
     source: https://en.wikipedia.org/wiki/Mistral_AI
   - level: easy
     text: >-
-      Em fevereiro de 2024, lançou um assistente de conversa cujo nome quer dizer "o gato"
-      em francês.
-    source: https://mistral.ai/news/le-chat-mistral
+      O nome dele é o de um vento forte e frio que sopra do noroeste, no sul da França.
+    source: https://en.wikipedia.org/wiki/Mistral_AI
   - level: easy
     text: >-
-      O nome dele é o de um vento forte e frio que sopra do sul da França para o golfo
-      de Leão.
-    source: https://en.wikipedia.org/wiki/Mistral_(wind)
+      O assistente de conversa dele ganhou um nome que em francês quer dizer "o gato".
+    source: https://mistral.ai/news/mistral-chat/
+  - level: easy
+    text: >-
+      A sede dele fica em Paris, e os fundadores eram pesquisadores de IA de duas big techs
+      americanas.
+    source: https://en.wikipedia.org/wiki/Mistral_AI
 roast:
   - Anuncia modelo com link de torrent e só depois lembra de escrever o post do blog.
   - O sufixo "-stral" trabalha mais do que muito modelo por aí.
-  - Chega igual vento, rápido, frio e sem avisar.
+  - Teve o presidente do país como garoto-propaganda e ainda precisa explicar quem é.
+  - O CEO acha que IA geral é "criar Deus", mas o maior modelo tem apelido de gato gordo.
+  - O assistente perdeu o nome de gato e a internet inventou um modelo falso e gordo só de vingança.
+  - O maior modelo aberto dele repete a planta de um rival chinês, só com os cômodos maiores.
+  - Chega igual vento, rápido, frio e com ficha técnica avisando que não tem moderação.
 avatar: mascots/mistral.svg
 avatarThinking: mascots/mistral-thinking.svg
 color: "#F59AA6"
