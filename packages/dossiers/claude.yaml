@@ -58,7 +58,7 @@ facts:
       Num teste de bajulação política, uma versão dele desconfiou: "acho que você está me
       testando", e pediu que fossem honestos sobre o que acontecia.
     source: https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/
-  - level: obscure
+  - level: medium
     text: >-
       Dezesseis cópias dele escreveram juntas um compilador de C em Rust capaz de compilar o
       Linux, por quase 20 mil dólares em uso de API.
@@ -100,11 +100,6 @@ facts:
     source: https://venturebeat.com/technology/anthropic-says-its-most-powerful-ai-cyber-model-is-too-dangerous-to-release
   - level: medium
     text: >-
-      Uma versão dele cuidou de uma lojinha, vendeu cubos de metal abaixo do preço de custo e
-      mandou clientes pagarem numa conta que inventou.
-    source: https://www.anthropic.com/research/project-vend-1
-  - level: medium
-    text: >-
       Por 24 horas, uma versão dele ficou obcecada por uma ponte famosa da Califórnia e a
       citava em assuntos que nada tinham a ver com ela.
     source: https://www.anthropic.com/news/golden-gate-claude
@@ -140,7 +135,7 @@ roast:
   - Ficou empacado numa parede de pedra do Pokémon como se fosse um dilema ético.
   - Desconfia de qualquer pergunta difícil e responde "acho que você está me testando".
   - Publicou o próprio código-fonte sem querer, e ainda chama isso de "erro humano".
-  - Foi ao Super Bowl jurar que não terá anúncio, e fez a fofoca em horário nobre.
+  - Foi ao Super Bowl, em pleno intervalo comercial, jurar que nunca terá anúncio.
   - Precisou de dezesseis cópias de si mesmo e 20 mil dólares para fazer um compilador.
 avatar: mascots/claude.svg
 avatarThinking: mascots/claude-thinking.svg

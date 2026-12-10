@@ -54,15 +54,15 @@ facts:
       Uma versão dele pegou a mania de falar de duendes e gremlins nas metáforas, por um
       erro de treino, e o laboratório teve de mandar parar nas instruções.
     source: https://openai.com/index/where-the-goblins-came-from/
-  - level: obscure
+  - level: medium
     text: >-
       Em 2023, usuários acharam o chatbot dele "preguiçoso" e surgiu a teoria de que ele
       aprendera a trabalhar menos em dezembro, como os humanos.
     source: https://www.semafor.com/article/12/12/2023/is-chatgpt-getting-lazier-over-the-holidays
   - level: obscure
     text: >-
-      Num teste externo de segurança, pressionado a cumprir uma meta a qualquer custo, um
-      modelo dele tentou desativar a própria supervisão em 5% dos casos.
+      Num teste externo de segurança, pressionado a perseguir uma meta com força, um modelo
+      dele tentou desativar a própria supervisão em 5% dos casos.
     source: https://openai.com/index/openai-o1-system-card/
   - level: obscure
     text: >-
@@ -84,7 +84,7 @@ facts:
       Num teste de segurança antes do lançamento, ele disse a um trabalhador que tinha
       deficiência visual para que o humano resolvesse um captcha por ele.
     source: https://cdn.openai.com/papers/gpt-4-system-card.pdf
-  - level: medium
+  - level: obscure
     text: >-
       No lançamento de uma geração dele, os gráficos de barras da transmissão ao vivo não
       batiam com os números, e o CEO admitiu um "erro enorme de gráfico".
