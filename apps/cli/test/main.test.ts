@@ -51,7 +51,7 @@ describe("iamigo", () => {
   it("generate --list-selections lista as seleções sem pedir chave", async () => {
     const h = harness({ env: {} });
     expect(await main(["generate", "--list-selections"], h.deps)).toBe(0);
-    expect(h.stdout()).toBe("classica-8\n");
+    expect(h.stdout()).toBe("classica-8\nclassica-8-lite\n");
     expect(h.providerKeys).toEqual([]);
   });
 

@@ -354,7 +354,7 @@ describe("iamigo generate: erros de uso (código 2, sem provedor, sem arquivo)",
     [
       "seleção desconhecida",
       ["--selection", "nao-existe"],
-      /Seleção desconhecida: "nao-existe"\. Disponíveis: classica-8\./,
+      /Seleção desconhecida: "nao-existe"\. Disponíveis: classica-8, classica-8-lite\./,
     ],
     ["seleção com caminho", ["--selection", "../selections/classica-8"], /Seleção desconhecida/],
     ["--id com maiúsculas", ["--id", "Minha_Partida"], /--id inválido/],

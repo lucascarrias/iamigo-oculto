@@ -1,7 +1,7 @@
 id: claude
 name: Claude
 lab: Anthropic
-models: [claude-sonnet-5-5]
+models: [claude-sonnet-5-5, claude-haiku-5-5]
 aliases:
   [
     claude,

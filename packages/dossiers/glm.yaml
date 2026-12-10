@@ -1,7 +1,7 @@
 id: glm
 name: GLM
 lab: Z.ai
-models: [glm-5.3]
+models: [glm-5.3, glm-5.3-flash]
 aliases:
   - glm
   - glm-4.5

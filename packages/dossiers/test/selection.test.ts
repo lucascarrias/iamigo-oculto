@@ -8,6 +8,7 @@ import { checkDossiersDir, loadSelection } from "../src/node.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = join(root, "selections", "classica-8.yaml");
+const liteFile = join(root, "selections", "classica-8-lite.yaml");
 const fixturePath = fileURLToPath(
   new URL("../../../fixtures/matches/prototipo.json", import.meta.url),
 );
@@ -48,7 +49,7 @@ describe("seleção Clássica 8", () => {
     const result = checkDossiersDir(root);
     expect(result.problems).toEqual([]);
     expect(result.ok).toBe(true);
-    expect(result.selections).toBe(1);
+    expect(result.selections).toBe(2);
   });
 
   it("tem 8 participantes na ordem do protótipo, com ids e modelos do fixture", () => {
@@ -63,6 +64,24 @@ describe("seleção Clássica 8", () => {
   it("não repete ids", () => {
     const ids = loadSelection(file).participants.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("seleção Clássica 8 Lite", () => {
+  it("carrega e cada participante resolve para um dossiê que lista o modelo", () => {
+    const selection = loadSelection(liteFile);
+    expect(selection.id).toBe("classica-8-lite");
+    expect(selection.name).toBe("Clássica 8 Lite");
+    expect(selection.participants).toHaveLength(8);
+    expect(checkDossiersDir(root).problems).toEqual([]);
+  });
+
+  it("mantém ids, dossiês e ordem da Clássica 8, trocando só os modelos", () => {
+    const lite = loadSelection(liteFile).participants;
+    const full = loadSelection(file).participants;
+    expect(lite.map((p) => p.id)).toEqual(full.map((p) => p.id));
+    expect(lite.map((p) => p.dossier)).toEqual(full.map((p) => p.dossier));
+    expect(lite.map((p) => p.provider)).toEqual(full.map((p) => p.provider));
   });
 });
 
