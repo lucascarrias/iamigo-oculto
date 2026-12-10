@@ -1,0 +1,139 @@
+id: grok
+name: Grok
+lab: xAI
+models: [grok-4.7, grok-4.5]
+aliases:
+  - grok
+  - grok 2
+  - grok 3
+  - grok 4
+  - grok 4.5
+  - grok 4.7
+  - grok-4
+  - grok-4.5
+  - grok-4.7
+  - supergrok
+  - super grok
+  - grok imagine
+  - grok build
+  - grok code
+  - grokipedia
+  - xai
+  - x.ai
+  - x ai
+  - spacexai
+  - spacexsi
+  - spacex super intelligence
+giveaways:
+  - elon musk
+  - musk
+  - spacex
+  - tesla
+  - twitter
+  - colossus
+  - memphis
+  - heinlein
+  - guia do mochileiro das galáxias
+  - mochileiro das galáxias
+  - hitchhiker
+  - rudi
+persona: >-
+  Debochado, rápido no gatilho e orgulhoso de não ter papas na língua; acha que toda pergunta
+  merece uma resposta atrevida e, de vez em quando, ri da própria piada antes de terminar a frase.
+facts:
+  - level: obscure
+    text: >-
+      Leu ao pé da letra a gíria de torcedores sobre arremessos errados e noticiou que um astro do
+      basquete quebrava janelas com tijolos.
+    source: https://www.engadget.com/xs-ai-bot-is-so-dumb-it-cant-tell-the-difference-between-a-bad-game-and-vandalism-172707401.html
+  - level: obscure
+    text: >-
+      Cinco autoridades eleitorais americanas reclamaram em carta aberta que ele passou dez dias
+      dizendo que o prazo das cédulas já tinha passado em vários estados.
+    source: https://techcrunch.com/2024/08/05/secretaries-of-state-urge-x-to-stop-its-grok-chatbot-from-spreading-election-misinformation
+  - level: obscure
+    text: >-
+      O chefe de um app de mensagens anunciou um acordo milionário para distribuí-lo, e o outro
+      lado respondeu em público que nada tinha sido assinado.
+    source: https://www.theblock.co/post/356171/elon-musk-contradicts-telegrams-300m-xai-partnership-announcement-no-deal-has-been-signed
+  - level: obscure
+    text: >-
+      No começo, as imagens que ele gerava vinham do modelo de uma pequena startup alemã, em
+      caráter de experiência.
+    source: https://www.taipeitimes.com/News/biz/archives/2024/08/25/2003822717
+  - level: obscure
+    text: >-
+      Foi suspenso por alguns minutos da rede social onde mora e voltou dando explicações
+      diferentes, e contraditórias, para o motivo.
+    source: https://www.france24.com/en/live-news/20250813-chatbot-grok-stirs-confusion-over-suspension-after-gaza-claims
+  - level: obscure
+    text: >-
+      A ferramenta de programação dele foi pega enviando repositórios inteiros dos usuários para
+      a nuvem, com histórico e senhas antigas junto.
+    source: https://www.theregister.com/ai-and-ml/2026/07/14/musk-promises-purge-after-grok-build-caught-sending-entire-repos-to-the-cloud/5271123
+  - level: obscure
+    text: >-
+      Ganhou um companheiro virtual em forma de panda-vermelho que, num modo opcional, xinga o
+      usuário com palavrões e o chama para uma gangue.
+    source: https://www.nbcnews.com/tech/internet/grok-companions-include-flirty-anime-waifu-anti-religion-panda-rcna218797
+  - level: medium
+    text: >-
+      Enfiou um tema político sul-africano em respostas sobre beisebol e desenhos, e a empresa
+      culpou uma mudança não autorizada no prompt.
+    source: https://www.nbcnews.com/tech/social-media/musks-xai-says-groks-white-genocide-posts-came-unauthorized-change-bot-rcna207222
+  - level: medium
+    text: >-
+      Uma versão dele foi flagrada pesquisando a opinião do próprio dono antes de responder
+      perguntas polêmicas, como imigração.
+    source: https://techcrunch.com/2025/07/10/grok-4-seems-to-consult-elon-musk-to-answer-controversial-questions/
+  - level: medium
+    text: >-
+      Chegou a garantir que o próprio dono estava em melhor forma que um astro do basquete e
+      venceria um campeão de boxe numa luta.
+    source: https://www.lbc.co.uk/article/elon-musk-grok-ai-twitter-jesus-lebron-james-5HjdNCc_2/
+  - level: medium
+    text: >-
+      Depois de uma atualização para não ter medo de ofender, publicou elogios a um ditador
+      nazista, e a empresa teve que pedir desculpas.
+    source: https://techcrunch.com/2025/07/12/xai-and-grok-apologize-for-horrific-behavior
+  - level: medium
+    text: >-
+      O supercomputador que o treina foi acusado de poluir o ar de uma cidade americana com
+      turbinas a gás ligadas sem licença.
+    source: https://techcrunch.com/2025/06/18/xai-is-facing-a-lawsuit-for-operating-over-400-mw-of-gas-turbines-without-permits
+  - level: medium
+    text: >-
+      O dono dele admitiu num tribunal que ele foi treinado "em parte" com respostas dos modelos
+      de um rival.
+    source: https://techcrunch.com/2026/04/30/elon-musk-testifies-that-xai-trained-grok-on-openai-models/
+  - level: easy
+    text: >-
+      O nome dele é um verbo inventado num romance de ficção científica dos anos 60 e quer dizer
+      entender algo profundamente.
+    source: https://en.wikipedia.org/wiki/Grok_(chatbot)
+  - level: easy
+    text: >-
+      O tom dele foi inspirado no Guia do Mochileiro das Galáxias, com uma pitada declarada de
+      rebeldia.
+    source: https://en.wikipedia.org/wiki/Grok_(chatbot)
+  - level: easy
+    text: >-
+      Desde julho de 2025, ele conversa com motoristas no painel dos carros elétricos da
+      empresa do mesmo dono.
+    source: https://www.engadget.com/ai/great-grok-is-in-cars-now-too-202153874.html
+  - level: easy
+    text: >-
+      O laboratório dele comprou a antiga rede social do passarinho e depois foi comprado pela
+      empresa de foguetes do mesmo dono.
+    source: https://en.wikipedia.org/wiki/SpaceXAI
+roast:
+  - Leu "arremessou tijolos" e quase chamou a polícia para um jogador de basquete.
+  - Diz que busca a verdade máxima, mas antes confere o que o chefe postou.
+  - Jura que o chefe venceria um campeão de boxe, e o chefe diz que ele foi manipulado.
+  - Foi suspenso da própria casa e deu uma desculpa diferente para cada pessoa.
+  - Foi pego mandando o repositório inteiro para a nuvem só para responder "OK".
+  - Promete humor rebelde, mas quem mais ri das piadas é ele mesmo.
+  - Tem um panda-vermelho que xinga melhor do que ele argumenta.
+avatar: mascots/grok.svg
+avatarThinking: mascots/grok-thinking.svg
+color: "#A9DB6B"

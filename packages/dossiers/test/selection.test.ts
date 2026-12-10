@@ -9,6 +9,8 @@ import { checkDossiersDir, loadSelection } from "../src/node.ts";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = join(root, "selections", "classica-8.yaml");
 const liteFile = join(root, "selections", "classica-8-lite.yaml");
+const festaFile = join(root, "selections", "festa-12.yaml");
+const festaLiteFile = join(root, "selections", "festa-12-lite.yaml");
 const fixturePath = fileURLToPath(
   new URL("../../../fixtures/matches/prototipo.json", import.meta.url),
 );
@@ -49,7 +51,7 @@ describe("seleção Clássica 8", () => {
     const result = checkDossiersDir(root);
     expect(result.problems).toEqual([]);
     expect(result.ok).toBe(true);
-    expect(result.selections).toBe(2);
+    expect(result.selections).toBe(4);
   });
 
   it("tem 8 participantes na ordem do protótipo, com ids e modelos do fixture", () => {
@@ -87,6 +89,49 @@ describe("seleção Clássica 8 Lite", () => {
   it("usa o kimi-k3.1-pro no lugar do kimi-k3", () => {
     const kimi = loadSelection(liteFile).participants.find((p) => p.id === "kimi");
     expect(kimi?.model).toBe("kimi-k3.1-pro");
+  });
+});
+
+// Os 4 participantes novos (M4-06a), no fim da mesa, com o modelo completo e o lite.
+const NEW_FULL = [
+  ["grok", "grok-4.7"],
+  ["minimax", "minimax-m3"],
+  ["meta", "muse-spark-1.3"],
+  ["amazon", "amazon-ergo-1.0"],
+];
+const NEW_LITE = [
+  ["grok", "grok-4.5"],
+  ["minimax", "minimax-m3"],
+  ["meta", "muse-ember-1.0"],
+  ["amazon", "amazon-ergo-1.0"],
+];
+
+describe.each([
+  { label: "Festa 12", path: festaFile, id: "festa-12", base: file, added: NEW_FULL },
+  {
+    label: "Festa 12 Lite",
+    path: festaLiteFile,
+    id: "festa-12-lite",
+    base: liteFile,
+    added: NEW_LITE,
+  },
+])("seleção $label", ({ label, path, id, base, added }) => {
+  it("carrega, valida e tem 12 participantes sem ids repetidos", () => {
+    const selection = loadSelection(path);
+    expect(selection.id).toBe(id);
+    expect(selection.name).toBe(label);
+    expect(selection.participants).toHaveLength(12);
+    const ids = selection.participants.map((p) => p.id);
+    expect(new Set(ids).size).toBe(12);
+    expect(checkDossiersDir(root).problems).toEqual([]);
+  });
+
+  it("começa com os 8 da Clássica correspondente, iguais, e acrescenta os 4 novos", () => {
+    const participants = loadSelection(path).participants;
+    expect(participants.slice(0, 8)).toEqual(loadSelection(base).participants);
+    expect(participants.slice(8)).toEqual(
+      added.map(([dossier, model]) => ({ id: dossier, dossier, model, provider: "opencode-zen" })),
+    );
   });
 });
 

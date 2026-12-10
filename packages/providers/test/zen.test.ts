@@ -927,7 +927,7 @@ describe("catálogo /models", () => {
     ]);
   });
 
-  it("tabela estática cobre a Clássica 8 e a Clássica 8 Lite", () => {
+  it("tabela estática cobre a Clássica 8, a Clássica 8 Lite e as Festas 12", () => {
     const ids = [
       "kimi-k3",
       "gpt-5.5",
@@ -945,6 +945,13 @@ describe("catálogo /models", () => {
       "glm-5.3-flash",
       "qwen3.8-flash",
       "kimi-k3.1-pro",
+      // Festa 12 e Festa 12 Lite
+      "grok-4.7",
+      "grok-4.5",
+      "minimax-m3",
+      "muse-spark-1.3",
+      "muse-ember-1.0",
+      "amazon-ergo-1.0",
     ];
     expect(Object.keys(zenStaticModels).sort()).toEqual([...ids].sort());
     const families = Object.fromEntries(
@@ -969,6 +976,21 @@ describe("catálogo /models", () => {
       "glm-5.3-flash": "chat-completions",
       "qwen3.8-flash": "messages",
       "kimi-k3.1-pro": "chat-completions",
+      "grok-4.7": "responses",
+      "grok-4.5": "responses",
+      "minimax-m3": "chat-completions",
+      "muse-spark-1.3": "responses",
+      "muse-ember-1.0": "responses",
+      "amazon-ergo-1.0": "chat-completions",
+    });
+    // Sem `structured_output: true` no catálogo, o JSON é pedido no prompt.
+    expect(zenStaticModels["minimax-m3"]?.structuredOutput).toBe(false);
+    expect(zenStaticModels["amazon-ergo-1.0"]?.structuredOutput).toBe(false);
+    expect(zenStaticModels["muse-ember-1.0"]).toEqual({
+      family: "responses",
+      structuredOutput: true,
+      inputPricePerMillion: 0.1,
+      outputPricePerMillion: 0.5,
     });
   });
 });

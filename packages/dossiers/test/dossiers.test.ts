@@ -5,13 +5,26 @@ import { describe, expect, it } from "vitest";
 import { normalizeAlias } from "../src/index.ts";
 import { checkDossiersDir, loadDossiers } from "../src/node.ts";
 
-// Os 8 dossiês publicados no pacote (M2-02): validam, têm as cores e os mascotes do design e
+// Os 12 dossiês publicados no pacote (8 do M2-02 e 4 do M4-06a): validam, têm as cores e os mascotes do design e
 // os fatos de nível obscuro e médio não citam nenhum alias, nem o próprio nem o de outro modelo.
 
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const designReadme = fileURLToPath(new URL("../../../docs/design/README.md", import.meta.url));
 
-const EXPECTED_IDS = ["claude", "deepseek", "gemini", "glm", "gpt", "kimi", "mistral", "qwen"];
+const EXPECTED_IDS = [
+  "amazon",
+  "claude",
+  "deepseek",
+  "gemini",
+  "glm",
+  "gpt",
+  "grok",
+  "kimi",
+  "meta",
+  "minimax",
+  "mistral",
+  "qwen",
+];
 
 // IDs de modelo do protótipo (docs/design/desktop/prototipo-desktop.dc.html), best-effort até o
 // M3-02.
@@ -50,21 +63,22 @@ function mentions(text: string, alias: string): boolean {
 const load = () => loadDossiers(packageDir);
 
 describe("dossiês do pacote", () => {
-  it("tem exatamente os 8 dossiês esperados, todos válidos", () => {
+  it("tem exatamente os 12 dossiês esperados, todos válidos", () => {
     expect(load().map((dossier) => dossier.id)).toEqual(EXPECTED_IDS);
   });
 
   it("passa no checkDossiersDir", () => {
-    expect(checkDossiersDir(packageDir)).toMatchObject({ ok: true, dossiers: 8, problems: [] });
+    expect(checkDossiersDir(packageDir)).toMatchObject({ ok: true, dossiers: 12, problems: [] });
   });
 
   it("usa a cor de cada mascote da tabela do design", () => {
     const colors = designColors();
-    // A tabela cobre exatamente os mascotes do pacote (os dossiês dos novos chegam no M4-06a).
+    // A tabela cobre exatamente os mascotes do pacote, e cada mascote tem o seu dossiê.
     const mascotIds = readdirSync(new URL("../mascots/", import.meta.url))
       .filter((file) => file.endsWith(".svg") && !file.endsWith("-thinking.svg"))
       .map((file) => file.slice(0, -".svg".length))
       .sort();
+    expect(mascotIds).toEqual(EXPECTED_IDS);
     expect([...colors.keys()].sort()).toEqual(mascotIds);
     expect(new Set(colors.values()).size).toBe(colors.size);
     for (const dossier of load()) {
@@ -85,9 +99,18 @@ describe("dossiês do pacote", () => {
   });
 
   it("aceita o modelo do protótipo", () => {
-    for (const dossier of load()) {
-      expect(dossier.models, dossier.id).toContain(PROTOTYPE_MODELS[dossier.id]);
+    const byId = new Map(load().map((dossier) => [dossier.id, dossier]));
+    for (const [id, model] of Object.entries(PROTOTYPE_MODELS)) {
+      expect(byId.get(id)?.models, id).toContain(model);
     }
+  });
+
+  it("os 4 novos aceitam o modelo completo e o lite do catálogo", () => {
+    const byId = new Map(load().map((dossier) => [dossier.id, dossier.models]));
+    expect(byId.get("grok")).toEqual(["grok-4.7", "grok-4.5"]);
+    expect(byId.get("minimax")).toEqual(["minimax-m3"]);
+    expect(byId.get("meta")).toEqual(["muse-spark-1.3", "muse-ember-1.0"]);
+    expect(byId.get("amazon")).toEqual(["amazon-ergo-1.0"]);
   });
 
   it("não cita nenhum alias do próprio modelo nos fatos obscuros e médios", () => {

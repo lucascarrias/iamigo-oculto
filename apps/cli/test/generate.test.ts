@@ -65,6 +65,33 @@ describe("iamigo generate: partida completa com provedor falso", () => {
     expectNoLeak(h);
   });
 
+  it("Festa 12: partida com os 12 participantes, no limite da engine", async () => {
+    const h = harness({ provider: createFakeProvider() });
+    const code = await main(["generate", "--selection", "festa-12", "--quiet"], h.deps);
+    expect(code).toBe(0);
+    const id =
+      h
+        .files()
+        .find((file) => file !== "index.json")
+        ?.replace(/\.json$/, "") ?? "";
+    const { match } = readMatch(h.dir, id);
+    expect(match.participants.map((p) => [p.id, p.model])).toEqual([
+      ["kimi", "kimi-k3"],
+      ["gpt", "gpt-5.5"],
+      ["glm", "glm-5.3"],
+      ["claude", "claude-sonnet-5-5"],
+      ["deepseek", "deepseek-v4-pro"],
+      ["mistral", "mistral-large-4"],
+      ["qwen", "qwen3.8-max"],
+      ["gemini", "gemini-3.5-flash"],
+      ["grok", "grok-4.7"],
+      ["minimax", "minimax-m3"],
+      ["meta", "muse-spark-1.3"],
+      ["amazon", "amazon-ergo-1.0"],
+    ]);
+    expect(match.events.at(-1)?.type).toBe("match_finished");
+  });
+
   it("mostra o progresso no stderr, com o custo acumulado", async () => {
     const h = harness({ provider: createFakeProvider() });
     expect(await main(["generate", "--participants", "3"], h.deps)).toBe(0);
@@ -348,13 +375,18 @@ describe("iamigo generate: erros de uso (código 2, sem provedor, sem arquivo)",
   const cases: [string, string[], RegExp][] = [
     ["--participants 2", ["--participants", "2"], /--participants deve ser um inteiro de 3 a 8/],
     ["--participants 9", ["--participants", "9"], /--participants deve ser um inteiro de 3 a 8/],
+    [
+      "--participants 13 na Festa 12",
+      ["--selection", "festa-12", "--participants", "13"],
+      /--participants deve ser um inteiro de 3 a 12/,
+    ],
     ["--participants abc", ["--participants", "abc"], /--participants deve ser um número inteiro/],
     ["--participants 3.5", ["--participants", "3.5"], /--participants deve ser um número inteiro/],
     ["--participants vazio", ["--participants"], /A opção --participants está sem valor/],
     [
       "seleção desconhecida",
       ["--selection", "nao-existe"],
-      /Seleção desconhecida: "nao-existe"\. Disponíveis: classica-8, classica-8-lite\./,
+      /Seleção desconhecida: "nao-existe"\. Disponíveis: classica-8, classica-8-lite, festa-12, festa-12-lite\./,
     ],
     ["seleção com caminho", ["--selection", "../selections/classica-8"], /Seleção desconhecida/],
     ["--id com maiúsculas", ["--id", "Minha_Partida"], /--id inválido/],

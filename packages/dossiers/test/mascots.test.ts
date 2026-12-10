@@ -14,8 +14,8 @@ const MASCOTS = [
   { id: "gemini", name: "Gemini", color: "#93B4F7" },
   { id: "grok", name: "Grok", color: "#A9DB6B" },
   { id: "minimax", name: "MiniMax", color: "#F08A6E" },
-  { id: "meta", name: "Meta", color: "#E6A0DD" },
-  { id: "amazon", name: "Amazon", color: "#CFAE82" },
+  { id: "meta", name: "Muse", color: "#E6A0DD" },
+  { id: "amazon", name: "Ergo", color: "#CFAE82" },
 ] as const;
 
 const EXPRESSIONS = [
