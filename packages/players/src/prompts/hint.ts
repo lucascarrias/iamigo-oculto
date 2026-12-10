@@ -27,7 +27,7 @@ export const FIRST_HINT_TARGET_LENGTH = 140;
 
 const LADDER_INSTRUCTION: Record<Round, string> = {
   1: "Nível desta dica: obscura. É uma charada, não uma citação: conte o fato de lado, com uma piada ou uma metáfora.",
-  2: "Nível desta dica: média. Use um fato mais conhecido e a personalidade do seu amigo oculto.",
+  2: "Nível desta dica: média. Use no máximo UM fato, só de relance, mais a personalidade do seu amigo oculto como cor: o jeito dele é tempero, não a pista principal.",
   3: "Nível desta dica: quase entregando. Deixe claríssimo quem é, sem dizer o nome nem os apelidos.",
 };
 
@@ -39,8 +39,9 @@ const ROUND_RULES: Record<Round, readonly string[]> = {
     "Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.",
   ],
   2: [
-    "Pode usar números, mas ainda sem nomes de produtos nem de pessoas.",
-    "Os fatos são só matéria-prima: reescreva e não copie nomes de produtos, de pessoas nem as palavras proibidas.",
+    'Sem números exatos, quantidades de parâmetros, preços, datas nem nomes de versão: diga de forma vaga ("um monte", "há uns anos", "bem barato"). Também sem nomes de produtos nem de pessoas.',
+    "Os fatos são só matéria-prima: parafraseie e não copie números, datas, nomes de produtos, de pessoas nem as palavras proibidas.",
+    "Use no máximo um fato e um traço de personalidade, de forma vaga; não despeje detalhes.",
   ],
   3: ["Vale tudo, menos o nome e os apelidos."],
 };

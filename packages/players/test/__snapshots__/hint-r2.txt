@@ -25,7 +25,7 @@ Seu amigo oculto: Kimi (Moonshot AI).
 Palavras proibidas na dica (nome e apelidos): Kimi, moonshot, moonshot ai.
 Também proibidas nesta dica (entregam demais; liberadas só na 3ª): Pink Floyd, Pequim.
 
-Nível desta dica: média. Use um fato mais conhecido e a personalidade do seu amigo oculto.
+Nível desta dica: média. Use no máximo UM fato, só de relance, mais a personalidade do seu amigo oculto como cor: o jeito dele é tempero, não a pista principal.
 Fatos para esta dica:
 - Quando estreou, já lia até 200 mil caracteres chineses numa conversa.
 - Uma versão dele tem pesos abertos sob uma licença MIT modificada.
@@ -43,8 +43,9 @@ Regras da dica:
 - Começa exatamente com "O meu amigo oculto".
 - Até 200 caracteres, numa frase só.
 - Não escreve o nome nem nenhum apelido do seu amigo oculto, nem as outras palavras proibidas acima.
-- Pode usar números, mas ainda sem nomes de produtos nem de pessoas.
-- Os fatos são só matéria-prima: reescreva e não copie nomes de produtos, de pessoas nem as palavras proibidas.
+- Sem números exatos, quantidades de parâmetros, preços, datas nem nomes de versão: diga de forma vaga ("um monte", "há uns anos", "bem barato"). Também sem nomes de produtos nem de pessoas.
+- Os fatos são só matéria-prima: parafraseie e não copie números, datas, nomes de produtos, de pessoas nem as palavras proibidas.
+- Use no máximo um fato e um traço de personalidade, de forma vaga; não despeje detalhes.
 - Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.
 
 Responda em JSON: {"hint": "O meu amigo oculto..."}

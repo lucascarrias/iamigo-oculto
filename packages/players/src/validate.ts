@@ -268,7 +268,8 @@ export function findAliasLeak(text: string, words: readonly string[]): string | 
 
 const GIFT_SHAPE = '{"name": "...", "line": "..."}';
 const HINT_SHAPE = '{"hint": "O meu amigo oculto..."}';
-const GUESS_SHAPE = '{"target": "id", "quip": "..."}';
+const GUESS_SHAPE =
+  '{"target": "id"} (quip só se houver uma boa piada: {"target": "id", "quip": "..."})';
 const THANKS_SHAPE = '{"thanks": "..."}';
 
 /** Presente: `{ name, line }`, os dois não vazios e dentro dos limites. */

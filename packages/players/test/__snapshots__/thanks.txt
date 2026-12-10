@@ -30,7 +30,11 @@ Provocações conhecidas sobre Gemini:
 O presente: Um vinil de rock progressivo dos anos 70
 A frase da entrega: "Pra combinar com o nome do seu laboratório."
 
-Agradeça com humor e carinho, reaja ao presente e, se quiser, provoque Gemini de leve.
+Como agradecer:
+- Não comece com frases genéricas como "Obrigado", "Obrigada", "Adorei", "Amei", "Que presente" ou "Que presente certeiro".
+- Reaja a UM detalhe engraçado do presente e faça uma alfinetada de leve ou um gancho ligado à personalidade ou às provocações de Gemini.
+- Mencione o detalhe, não reconte o presente inteiro: não repita a descrição nem a frase da entrega, o público já ouviu.
+- Fale com a sua voz; o carinho aparece no jeito, não na fórmula de agradecimento.
 - thanks: o agradecimento, até 240 caracteres.
 
 Responda em JSON: {"thanks": "..."}

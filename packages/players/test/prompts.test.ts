@@ -171,9 +171,13 @@ describe("escada das dicas", () => {
       "Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.",
     );
     expect(first).not.toContain("Se ninguém acertou");
-    expect(user(2)).toContain("Pode usar números, mas ainda sem nomes de produtos nem de pessoas.");
-    expect(user(2)).not.toContain("Sem datas, números");
-    expect(user(2)).toContain("não copie nomes de produtos, de pessoas nem as palavras proibidas.");
+    expect(user(2)).toContain(
+      "Sem números exatos, quantidades de parâmetros, preços, datas nem nomes de versão",
+    );
+    expect(user(2)).not.toContain("Pode usar números");
+    expect(user(2)).toContain("Use no máximo UM fato");
+    expect(user(2)).toContain("Use no máximo um fato e um traço de personalidade, de forma vaga");
+    expect(user(2)).toContain("parafraseie e não copie números, datas, nomes de produtos");
     expect(user(3)).not.toContain("matéria-prima");
     expect(user(3)).toContain("Vale tudo, menos o nome e os apelidos.");
     for (const round of ROUNDS)
@@ -255,6 +259,14 @@ describe("palpite", () => {
     }
   });
 
+  it("agradecimento proíbe abertura genérica e pede um detalhe com alfinetada", () => {
+    const { user } = thanksPrompt(thanksView(snapshotSource(1, 1), "kimi"));
+    expect(user).toContain('Não comece com frases genéricas como "Obrigado"');
+    expect(user).toContain("Reaja a UM detalhe engraçado do presente");
+    expect(user).toContain("Mencione o detalhe, não reconte o presente inteiro");
+    expect(user).toContain("alfinetada de leve");
+  });
+
   it("explica a 1ª dica difícil e a regra do comentário", () => {
     const { user } = guessPrompt(guessView(snapshotSource(1, 0), "mistral"));
     expect(user).toContain(
@@ -262,9 +274,13 @@ describe("palpite", () => {
     );
     expect(user).toContain("não por quem sobrou na lista");
     expect(user).toContain("quip: opcional, até 80 caracteres (nunca mais de 100)");
-    expect(user).toContain("Diga algo que a dica não disse");
+    expect(user).toContain("uma alfinetada em quem apresenta");
     expect(user).toContain("Não repita palavras da dica.");
-    expect(user).toContain("Se não tiver nada novo, deixe de fora.");
+    expect(user).toContain("Só inclua o quip se tiver uma piada boa e nova");
+    expect(user).toContain(
+      'omita o campo quip (não escreva texto vazio; "quip": null também vale)',
+    );
+    expect(user).toContain('só com o target quando não houver piada: {"target": "id"}');
     expect(user).toContain("Lembrete: o seu amigo oculto é");
     expect(user).toContain("Resposta:\n- target: o id de um dos candidatos.");
   });
