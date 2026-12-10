@@ -12,7 +12,7 @@ body:
     id: fato
     attributes:
       label: Fato
-      description: Provoque o modelo, nunca pessoas. Não inclua política ou fatos sobre fundadores ou funcionários além do nome.
+      description: Zoar com fatos públicos, nunca inventar; sem vida privada, ódio ou conteúdo sexual. Todo fato precisa de fonte.
     validations:
       required: true
   - type: input
