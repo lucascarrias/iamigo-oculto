@@ -83,6 +83,11 @@ describe("seleção Clássica 8 Lite", () => {
     expect(lite.map((p) => p.dossier)).toEqual(full.map((p) => p.dossier));
     expect(lite.map((p) => p.provider)).toEqual(full.map((p) => p.provider));
   });
+
+  it("usa o kimi-k3.1-pro no lugar do kimi-k3", () => {
+    const kimi = loadSelection(liteFile).participants.find((p) => p.id === "kimi");
+    expect(kimi?.model).toBe("kimi-k3.1-pro");
+  });
 });
 
 describe("provas de mutação", () => {

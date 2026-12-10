@@ -60,7 +60,7 @@ export type LlmPlayerOptions = {
   model: string;
   /** Semente das escolhas de emergência e do jitter; o CLI passa a semente da partida. */
   fallbackSeed: string;
-  /** Tempo máximo de cada chamada, repassado ao provedor. Padrão: 60 s. */
+  /** Tempo máximo de cada chamada, repassado ao provedor. Padrão: 180 s. */
   timeoutMs?: number;
   /** Novas tentativas depois da primeira (0 a 3). Padrão: 3, ou seja, até 4 chamadas. */
   maxRetries?: number;
@@ -70,7 +70,7 @@ export type LlmPlayerOptions = {
   now?: () => number;
 };
 
-export const DEFAULT_TIMEOUT_MS = 60_000;
+export const DEFAULT_TIMEOUT_MS = 180_000;
 export const DEFAULT_MAX_RETRIES = 3;
 /** `EventMeta.attempts` vai até 4 (SPEC §7), então no máximo 3 novas tentativas. */
 export const MAX_RETRIES_LIMIT = 3;
