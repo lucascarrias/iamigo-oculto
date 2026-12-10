@@ -23,8 +23,10 @@ export type ZenModelInfo = {
 export type ZenModelTable = Record<string, ZenModelInfo>;
 
 /**
- * Tabela usada quando o catálogo `/models` não responde: os 8 modelos da "Clássica 8",
- * conforme `/models` em 2026-12-07 (ver tmp/notes/M3-02.md no repositório do mantenedor).
+ * Tabela usada quando o catálogo `/models` não responde: os 8 modelos da "Clássica 8" e os 6 que a
+ * "Clássica 8 Lite" troca, conforme `/models` em 2026-12-07 (ver tmp/notes/M3-02.md no
+ * repositório do mantenedor). `gemini-3.5-flash-lite` recomenda a API `interactions`, que o
+ * adaptador não mapeia: usa a rota `generate-content` (família `google`), como o `gemini-3.5-flash`.
  */
 export const zenStaticModels: ZenModelTable = {
   "kimi-k3": {
@@ -74,6 +76,42 @@ export const zenStaticModels: ZenModelTable = {
     structuredOutput: true,
     inputPricePerMillion: 1.5,
     outputPricePerMillion: 9,
+  },
+  "claude-haiku-5-5": {
+    family: "messages",
+    structuredOutput: true,
+    inputPricePerMillion: 0.1,
+    outputPricePerMillion: 0.5,
+  },
+  "gpt-5.6-luna": {
+    family: "responses",
+    structuredOutput: true,
+    inputPricePerMillion: 0.2,
+    outputPricePerMillion: 1.2,
+  },
+  "gemini-3.5-flash-lite": {
+    family: "google",
+    structuredOutput: true,
+    inputPricePerMillion: 0.3,
+    outputPricePerMillion: 2.5,
+  },
+  "deepseek-v4.1-flash": {
+    family: "chat-completions",
+    structuredOutput: true,
+    inputPricePerMillion: 0.12,
+    outputPricePerMillion: 0.48,
+  },
+  "glm-5.3-flash": {
+    family: "chat-completions",
+    structuredOutput: true,
+    inputPricePerMillion: 0.15,
+    outputPricePerMillion: 0.5,
+  },
+  "qwen3.8-flash": {
+    family: "messages",
+    structuredOutput: true,
+    inputPricePerMillion: 0.15,
+    outputPricePerMillion: 0.47,
   },
 };
 
