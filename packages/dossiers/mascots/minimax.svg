@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do MiniMax, feliz</title>
+  <rect x="6" y="8" width="29" height="49" rx="14.5" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="31" y="25" width="27" height="32" rx="13.5" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="20.5" cy="46" rx="9" ry="7" fill="#FFFFFF" fill-opacity="0.4"/>
+  <ellipse cx="44.5" cy="51.5" rx="8" ry="4.2" fill="#FFFFFF" fill-opacity="0.4"/>
+  <path d="M17.5 46 L23.5 46 M20.5 43 L20.5 49" fill="none" stroke="#1F2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.5 52 L47.5 52" fill="none" stroke="#1F2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="11.5" cy="33" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="29.5" cy="33" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="36.5" cy="42" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="52.5" cy="42" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/>
+  <circle cx="15.5" cy="27" r="2.8" fill="#1F2433"/><circle cx="16.5" cy="25.8" r="1.1" fill="#FFFFFF"/><circle cx="25.5" cy="27" r="2.8" fill="#1F2433"/><circle cx="26.5" cy="25.8" r="1.1" fill="#FFFFFF"/><circle cx="39.5" cy="37" r="2.6" fill="#1F2433"/><circle cx="40.5" cy="35.8" r="1.1" fill="#FFFFFF"/><circle cx="50" cy="37" r="2.6" fill="#1F2433"/><circle cx="51" cy="35.8" r="1.1" fill="#FFFFFF"/>
+  <path d="M16.5 34 Q20.5 38.5 24.5 34" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 43 Q44.5 46.5 48 43" fill="none" stroke="#1F2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

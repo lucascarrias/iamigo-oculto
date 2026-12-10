@@ -222,12 +222,16 @@ describe("Stage só mostra a cena", () => {
 describe("mascotes", () => {
   it("todos os dossiês das fixtures têm mascote feliz e pensando", () => {
     expect(knownMascots()).toEqual([
+      "amazon",
       "claude",
       "deepseek",
       "gemini",
       "glm",
       "gpt",
+      "grok",
       "kimi",
+      "meta",
+      "minimax",
       "mistral",
       "qwen",
     ]);
