@@ -85,11 +85,11 @@ O que cada chamada recebe, além do system prompt (identidade + personalidade):
 |--------------------|------------|------------------------------------------------------------------------------------------|
 | Escolher presente  | qualquer   | seu alvo, dossiê do alvo, lista de participantes                                         |
 | Dar dica           | apresentador | seu alvo, dossiê do alvo, dicas já dadas no turno, rodada atual, acertos da rodada anterior |
-| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, perfil público dos candidatos (nome, laboratório, personalidade), **o próprio alvo**, dossiê do apresentador, o próprio dossiê |
+| Palpitar           | os outros  | todas as dicas do turno, candidatos válidos, perfil público dos candidatos (nome, laboratório), **o próprio alvo**, dossiê do apresentador, o próprio dossiê |
 | Agradecer          | alvo       | quem o tirou, o presente, dossiê do apresentador                                         |
 
-Para palpitar, os candidatos, o apresentador e o próprio alvo chegam ao modelo só com nome,
-laboratório e personalidade: os fatos e as provocações dos dossiês ficam com quem dá a dica
+Para palpitar, os candidatos, o apresentador e o próprio alvo chegam ao modelo só com nome e
+laboratório (a personalidade fica só no system prompt de quem palpita): os fatos e as provocações dos dossiês ficam com quem dá a dica
 (fatos) e com quem agradece (provocações). A view continua levando o perfil; é o prompt que
 recorta.
 

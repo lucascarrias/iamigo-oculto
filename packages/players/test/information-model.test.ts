@@ -248,7 +248,7 @@ describe("o que cada prompt usa da view", () => {
     }
   });
 
-  it("palpite: candidatos, apresentador e o próprio alvo só com nome, laboratório e personalidade", () => {
+  it("palpite: candidatos, apresentador e o próprio alvo só com nome e laboratório, sem personalidade", () => {
     for (const { view, prompt } of cases) {
       if (view.action !== "guess") continue;
       const all = text(prompt);
@@ -256,9 +256,12 @@ describe("o que cada prompt usa da view", () => {
         expect(prompt.user).toContain(`- ${candidate.id}: `);
         expect(prompt.user).toContain(mark(candidate.id, "name"));
         expect(prompt.user).toContain(mark(candidate.id, "lab"));
-        expect(prompt.user).toContain(mark(candidate.id, "persona"));
       }
-      expect(prompt.user).toContain(mark(view.presenter.id, "persona"));
+      // Personalidade de candidato ou apresentador não entra no palpite; a do próprio
+      // palpiteiro chega só pelo system prompt.
+      expect(prompt.user).not.toContain("Personalidade:");
+      for (const id of IDS) expect(prompt.user).not.toContain(mark(id, "persona"));
+      expect(prompt.system).toContain(mark(view.self.id, "persona"));
       expect(prompt.user).toContain(mark(view.ownTarget.id, "name"));
       expect(prompt.user).toContain(`id ${view.ownTarget.id}`);
       // Fatos, apelidos, giveaways e provocações de ninguém chegam ao palpite (SPEC §5): o

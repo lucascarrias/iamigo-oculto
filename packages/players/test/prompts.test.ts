@@ -235,8 +235,9 @@ describe("palpite", () => {
     const { user } = guessPrompt(guessView(snapshotSource(3, 2), "mistral"));
     for (const id of ["claude", "kimi", "mistral", "gpt"] as const) {
       expect(user).toContain(`- ${id}: ${profiles[id].name} (${profiles[id].lab})`);
-      expect(user).toContain(profiles[id].persona);
+      expect(user).not.toContain(profiles[id].persona);
     }
+    expect(user).not.toContain("Personalidade:");
     expect(user).toContain("- mistral: Mistral (Mistral AI) (você)");
     expect(user).not.toContain("- gemini:");
     expect(user).toContain("Quem apresenta: Gemini (Google DeepMind).");

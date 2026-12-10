@@ -22,20 +22,15 @@ Formato: responda só com um objeto JSON válido no formato pedido, sem texto an
 Ação: palpitar quem é o amigo oculto de Gemini, depois da dica 1 de 3.
 
 Quem apresenta: Gemini (Google DeepMind).
-Personalidade: Curioso e multitarefa; muda de assunto quando alguém lembra do nome antigo dele.
 
 Dicas deste turno:
 1. O meu amigo oculto trabalha numa empresa batizada por causa de um disco de rock.
 
 Candidatos (use o id no campo target):
 - claude: Claude (Anthropic)
-  Personalidade: Educado, cuidadoso e um pouco filosófico; pede desculpas com muita facilidade.
 - kimi: Kimi (Moonshot AI)
-  Personalidade: Sonhador e tranquilo, faz referências ao espaço e a discos de rock.
 - mistral: Mistral (Mistral AI) (você)
-  Personalidade: Elegante e direto ao ponto; fala pouco, mas sopra forte quando decide falar.
 - gpt: GPT (OpenAI)
-  Personalidade: Animado e prestativo, elogia toda pergunta e responde com uma lista — com travessão.
 
 Lembrete: o seu amigo oculto é GPT (OpenAI), id gpt. Cada participante foi tirado por uma pessoa só. Chutar você mesmo ou o seu próprio amigo oculto é permitido.
 
