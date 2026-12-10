@@ -54,10 +54,10 @@ facts:
       Em 2026, o laboratório mostrou o modelo editando sozinho o próprio vídeo de divulgação
       com 56 clipes, cortes no ritmo da música e várias revisões.
     source: https://www.kimi.com/blog/kimi-k3
-  - level: obscure
+  - level: medium
     text: >-
-      Em março de 2026, um desenvolvedor descobriu pelo ID do modelo que o "modelo próprio"
-      de uma popular ferramenta de código era baseado nele.
+      Um desenvolvedor descobriu pelo ID do modelo que o "modelo próprio" de uma popular
+      ferramenta de código era baseado nele.
     source: https://www.implicator.ai/cursor-acknowledges-kimi-k2-5-as-composer-2-base-after-developer-spots-model-id/
   - level: obscure
     text: >-
@@ -74,25 +74,25 @@ facts:
       Segundo o laboratório dele, o pré-treino de uma versão terminou sem nenhuma
       instabilidade de treino.
     source: https://github.com/MoonshotAI/Kimi-K2
-  - level: medium
+  - level: easy
     text: >-
       Em fevereiro de 2024, um gigante chinês do comércio eletrônico liderou uma rodada de
       US$ 1 bilhão no laboratório dele.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: medium
     text: >-
-      Em março de 2024, o laboratório dele anunciou que ele dava conta de 2 milhões de
-      caracteres chineses por conversa.
+      No começo, o grande trunfo dele era ler documentos enormes numa conversa só, e o
+      laboratório vivia esticando esse limite.
     source: https://en.wikipedia.org/wiki/Moonshot_AI
   - level: medium
     text: >-
-      Uma versão dele tem 1 trilhão de parâmetros, 32 bilhões ativos por vez, e pesos abertos
-      sob uma licença MIT modificada.
+      Uma versão dele é um gigante de pesos abertos que liga só uma pequena parte dos
+      próprios parâmetros a cada vez.
     source: https://github.com/MoonshotAI/Kimi-K2
   - level: medium
     text: >-
-      Uma rival americana disse que ele usou centenas de contas falsas para extrair mais de
-      3,4 milhões de conversas, mirando agentes e visão computacional.
+      Uma rival americana acusou o laboratório dele de usar contas falsas para copiar
+      respostas do modelo dela, mirando agentes e visão computacional.
     source: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
   - level: easy
     text: O nome do laboratório dele em chinês quer dizer "o lado escuro da Lua".

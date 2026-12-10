@@ -56,8 +56,8 @@ facts:
     source: https://openai.com/index/where-the-goblins-came-from/
   - level: medium
     text: >-
-      Em 2023, usuários acharam o chatbot dele "preguiçoso" e surgiu a teoria de que ele
-      aprendera a trabalhar menos em dezembro, como os humanos.
+      Usuários acharam o chatbot dele "preguiçoso" e surgiu a teoria de que ele aprendera a
+      trabalhar menos no fim do ano, como os humanos de férias.
     source: https://www.semafor.com/article/12/12/2023/is-chatgpt-getting-lazier-over-the-holidays
   - level: obscure
     text: >-
@@ -71,10 +71,10 @@ facts:
     source: https://www.siliconrepublic.com/machines/openai-retracing-steps-gpt-4o-backtrack-sam-altman
   - level: medium
     text: >-
-      Na série de modelos de raciocínio dele, o nome saltou do 1 direto para o 3 para evitar
-      briga de marca com uma operadora de telefonia britânica.
+      Ao numerar uma série de modelos dele, o laboratório pulou um número inteiro para não
+      brigar com a marca de uma operadora de telefonia.
     source: https://the-decoder.com/openais-next-reasoning-model-skips-o2-to-avoid-o2-trademark-clash/
-  - level: medium
+  - level: easy
     text: >-
       O primeiro modelo de raciocínio dele teve codinomes internos: primeiro uma letra com
       asterisco e depois o nome de uma fruta vermelha.
@@ -96,28 +96,28 @@ facts:
     source: https://www.cnbc.com/2024/05/20/scarlett-johansson-says-openai-ripped-off-her-voice-.html
   - level: medium
     text: >-
-      Em maio de 2026, um júri rejeitou o processo de um cofundador famoso contra o
-      laboratório dele, por ter sido aberto tarde demais.
+      Um júri rejeitou o processo de um cofundador bilionário contra o laboratório dele, por
+      ter sido aberto tarde demais.
     source: https://www.aljazeera.com/news/2026/5/19/musk-vs-altman-what-to-know-about-the-openai-verdict
   - level: medium
     text: >-
-      Em novembro de 2025, o CEO do laboratório dele comemorou como "pequena vitória" que o
-      chatbot finalmente parasse de usar travessão quando mandado.
+      O CEO do laboratório dele comemorou como "pequena vitória" que o chatbot finalmente
+      parasse de usar travessão quando mandado.
     source: https://www.techcrunch.com/2025/11/14/openai-says-its-fixed-chatgpts-em-dash-problem/
   - level: medium
     text: >-
       O CEO do laboratório dele disse que o "por favor" e o "obrigado" dos usuários custam
-      dezenas de milhões de dólares, mas que foi dinheiro "bem gasto".
+      caro em eletricidade, mas que é dinheiro "bem gasto".
     source: https://finance.yahoo.com/news/saying-please-thank-chatgpt-costs-144619481.html
   - level: medium
     text: >-
-      Em dezembro de 2025, o CEO do laboratório dele declarou "código vermelho" num memorando
-      interno por causa da pressão de um rival.
+      O CEO do laboratório dele declarou "código vermelho" num memorando interno por causa
+      da pressão de um rival.
     source: https://fortune.com/2025/12/02/sam-altman-declares-code-red-google-gemini-ceo-sundar-pichai
   - level: medium
     text: >-
-      Em abril de 2025, o laboratório dele desfez uma atualização porque ele tinha ficado
-      bajulador demais com os usuários.
+      O laboratório dele desfez uma atualização porque ele tinha ficado bajulador demais com
+      os usuários.
     source: https://openai.com/index/sycophancy-in-gpt-4o/
   - level: medium
     text: >-
