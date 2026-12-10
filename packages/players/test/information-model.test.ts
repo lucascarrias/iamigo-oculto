@@ -32,6 +32,7 @@ function sentinelProfile(id: string): PlayerProfile {
     lab: mark(id, "lab"),
     persona: mark(id, "persona"),
     aliases: [mark(id, "alias0"), mark(id, "alias1")],
+    giveaways: [mark(id, "giveaway0")],
     facts: LEVELS.flatMap((level) => [
       { level, text: mark(id, `${level}0`) },
       { level, text: mark(id, `${level}1`) },
@@ -208,6 +209,7 @@ describe("modelo de informação", () => {
       expect(prompt.system).not.toContain(mark(view.self.id, "obscure0"));
       expect(prompt.system).not.toContain(mark(view.self.id, "alias0"));
       expect(prompt.system).not.toContain(mark(view.self.id, "roast0"));
+      expect(prompt.system).not.toContain(mark(view.self.id, "giveaway0"));
     }
   });
 });
@@ -239,25 +241,34 @@ describe("o que cada prompt usa da view", () => {
       expect(all.includes(mark(target, "persona"))).toBe(view.round >= 2);
       // Nome e apelidos do alvo aparecem uma vez cada, na lista de palavras proibidas.
       expect(all.split(mark(target, "alias0")).length).toBe(2);
-      for (const field of ["obscure0", "medium0", "easy0", "alias0", "roast0"])
+      // Giveaways também, mas só nas rodadas 1 e 2 (na 3ª estão liberados e não são listados).
+      expect(all.split(mark(target, "giveaway0")).length).toBe(view.round < 3 ? 2 : 1);
+      for (const field of ["obscure0", "medium0", "easy0", "alias0", "giveaway0", "roast0"])
         expect(all).not.toContain(mark(view.self.id, field));
     }
   });
 
-  it("palpite: candidatos com dossiê, apresentador e o próprio alvo", () => {
+  it("palpite: candidatos, apresentador e o próprio alvo só com nome, laboratório e personalidade", () => {
     for (const { view, prompt } of cases) {
       if (view.action !== "guess") continue;
+      const all = text(prompt);
       for (const candidate of view.candidates) {
         expect(prompt.user).toContain(`- ${candidate.id}: `);
+        expect(prompt.user).toContain(mark(candidate.id, "name"));
+        expect(prompt.user).toContain(mark(candidate.id, "lab"));
         expect(prompt.user).toContain(mark(candidate.id, "persona"));
-        for (const level of LEVELS) expect(prompt.user).toContain(mark(candidate.id, `${level}1`));
-        // Apelidos e provocações não servem para palpitar.
-        expect(prompt.user).not.toContain(mark(candidate.id, "alias0"));
-        expect(prompt.user).not.toContain(mark(candidate.id, "roast0"));
       }
       expect(prompt.user).toContain(mark(view.presenter.id, "persona"));
       expect(prompt.user).toContain(mark(view.ownTarget.id, "name"));
       expect(prompt.user).toContain(`id ${view.ownTarget.id}`);
+      // Fatos, apelidos, giveaways e provocações de ninguém chegam ao palpite (SPEC §5): o
+      // palpite sai do que o modelo sabe, não de uma busca no texto da dica.
+      for (const id of IDS) {
+        for (const level of LEVELS)
+          for (const index of [0, 1]) expect(all).not.toContain(mark(id, `${level}${index}`));
+        for (const field of ["alias0", "alias1", "giveaway0", "roast0", "roast1"])
+          expect(all).not.toContain(mark(id, field));
+      }
     }
   });
 

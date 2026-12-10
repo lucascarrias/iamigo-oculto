@@ -49,7 +49,13 @@ describe("loadSelection", () => {
 
 describe("checkDossiersDir", () => {
   it("aprova a pasta válida", () => {
-    expect(checkDossiersDir(valid)).toEqual({ ok: true, dossiers: 1, selections: 1, problems: [] });
+    expect(checkDossiersDir(valid)).toEqual({
+      ok: true,
+      dossiers: 1,
+      giveaways: 1,
+      selections: 1,
+      problems: [],
+    });
   });
 
   it("aprova uma pasta sem dossiês", () => {

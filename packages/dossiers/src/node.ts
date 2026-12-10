@@ -134,6 +134,8 @@ export function loadSelection(file: string): Selection {
 export function checkDossiersDir(dir: string): {
   ok: boolean;
   dossiers: number;
+  /** Dossiês válidos com o campo opcional `giveaways` preenchido. */
+  giveaways: number;
   selections: number;
   problems: FileProblem[];
 } {
@@ -149,6 +151,7 @@ export function checkDossiersDir(dir: string): {
   return {
     ok: problems.length === 0,
     dossiers: dossiers.length,
+    giveaways: dossiers.filter((dossier) => (dossier.giveaways?.length ?? 0) > 0).length,
     selections: selectionFiles.length,
     problems,
   };

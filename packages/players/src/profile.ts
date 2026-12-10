@@ -11,6 +11,8 @@ export type PlayerProfile = {
   lab: string;
   persona: string;
   aliases: string[];
+  /** Pistas que entregam demais: proibidas nas dicas 1 e 2, liberadas na 3ª (SPEC §8). */
+  giveaways?: string[];
   facts: ProfileFact[];
   roast: string[];
 };

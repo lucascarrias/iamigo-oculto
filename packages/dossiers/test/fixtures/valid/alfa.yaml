@@ -4,6 +4,7 @@ name: Alfa
 lab: Laboratório Fictício
 models: [alfa-1, alfa-2]
 aliases: [alfa, Álfa Lab]
+giveaways: [Fulano Fictício]
 persona: Calmo e metódico, fala devagar.
 facts:
   - level: obscure

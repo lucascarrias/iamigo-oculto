@@ -12,7 +12,7 @@ const cwd = process.cwd();
 
 if (result.ok) {
   process.stdout.write(
-    `Dossiês OK: ${result.dossiers} dossiê(s) e ${result.selections} seleção(ões) válidos.\n`,
+    `Dossiês OK: ${result.dossiers} dossiê(s) (${result.giveaways} com giveaways) e ${result.selections} seleção(ões) válidos.\n`,
   );
 } else {
   for (const problem of result.problems) process.stderr.write(`${formatProblem(problem, cwd)}\n`);

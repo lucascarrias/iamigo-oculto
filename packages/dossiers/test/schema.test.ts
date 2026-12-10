@@ -126,6 +126,41 @@ describe("dossierSchema", () => {
     expect(normalizeAlias("Ãçé Ü")).toBe("ace u");
   });
 
+  it("giveaways é opcional e aceito quando válido", () => {
+    expect(parseDossier(validDossier()).giveaways).toBeUndefined();
+    expect(
+      parseDossier({ ...validDossier(), giveaways: ["Fulano de Tal", "Cidade X"] }).giveaways,
+    ).toEqual(["Fulano de Tal", "Cidade X"]);
+    expect(validateDossier({ ...validDossier(), giveaways: [] }).ok).toBe(true);
+  });
+
+  it("rejeita giveaways com item vazio ou que não é lista", () => {
+    expectProblem(
+      { ...validDossier(), giveaways: ["x", "  "] },
+      "giveaways[1]",
+      /giveaway não pode ser vazio/,
+    );
+    expectProblem({ ...validDossier(), giveaways: "x" }, "giveaways", /uma lista/);
+  });
+
+  it("rejeita giveaways duplicados ignorando maiúsculas e acentos", () => {
+    expectProblem(
+      { ...validDossier(), giveaways: ["São Paulo", "x", "sao paulo"] },
+      "giveaways[2]",
+      /duplicado de giveaways\[0\]/,
+    );
+  });
+
+  it("rejeita giveaway que repete um alias", () => {
+    expectProblem(
+      { ...validDossier(), giveaways: ["x", "ALFA LAB"] },
+      "giveaways[1]",
+      /repete aliases\[1\]/,
+    );
+    // Com aliases inválido, o problema é o do campo, sem quebrar a checagem cruzada.
+    expectProblem({ ...validDossier(), aliases: "x", giveaways: ["x"] }, "aliases", /uma lista/);
+  });
+
   it("rejeita nível de fato inválido", () => {
     const d = validDossier();
     facts(d)[0] = fact("hard", 1);

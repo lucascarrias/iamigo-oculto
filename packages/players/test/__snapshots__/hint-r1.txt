@@ -23,16 +23,23 @@ Ação: dar a dica 1 de 3 sobre o seu amigo oculto.
 
 Seu amigo oculto: Kimi (Moonshot AI).
 Palavras proibidas na dica (nome e apelidos): Kimi, moonshot, moonshot ai.
+Também proibidas nesta dica (entregam demais; liberadas só na 3ª): Pink Floyd, Pequim.
 
-Nível desta dica: obscura. Use um detalhe pouco conhecido, que só quem conhece bem vai pegar.
+Nível desta dica: obscura. É uma charada, não uma citação: conte o fato de lado, com uma piada ou uma metáfora.
 Fatos para esta dica:
 - O laboratório dele foi batizado em homenagem a um álbum clássico de rock.
 - O laboratório dele foi fundado em março de 2023, em Pequim.
+- Um otimizador com nome de méson foi usado no treino de uma versão dele.
 Os fatos mais fáceis ficam para as próximas dicas.
 
 Regras da dica:
 - Começa exatamente com "O meu amigo oculto".
 - Até 200 caracteres, numa frase só.
-- Não escreve o nome nem nenhum apelido do seu amigo oculto.
+- Não escreve o nome nem nenhum apelido do seu amigo oculto, nem as outras palavras proibidas acima.
+- Sem datas, números, nomes de produtos, nomes de pessoas, cidades ou países.
+- Mire em até 140 caracteres.
+- Não use os seus próprios tiques como pista.
+- Os fatos são só matéria-prima: reescreva de lado e não copie datas, números, nomes nem as palavras proibidas.
+- Fale com a sua voz, mas a dica é sobre o seu amigo oculto, não sobre você.
 
 Responda em JSON: {"hint": "O meu amigo oculto..."}

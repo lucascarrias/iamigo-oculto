@@ -18,7 +18,8 @@ import { TEXT_LIMITS } from "./schemas.ts";
 //
 // As mensagens de falha podem voltar ao modelo como correção, então descrevem só a regra e
 // usam apenas dados que a view da ação já entrega ao jogador (SPEC §5): o apelido citado no
-// `alias_leak` está na lista de palavras proibidas do prompt da dica, e os ids dos candidatos
+// `alias_leak` e no `giveaway_leak` está na lista de palavras proibidas do prompt da dica (o
+// giveaway só é bloqueado nas rodadas em que o prompt o lista), e os ids dos candidatos
 // estão no prompt do palpite. Nenhuma mensagem repete o texto enviado pelo modelo.
 
 export type ValidationCode =
@@ -28,6 +29,7 @@ export type ValidationCode =
   | "hint_prefix"
   | "hint_too_long"
   | "alias_leak"
+  | "giveaway_leak"
   | "text_too_long"
   | "target_not_candidate";
 
@@ -39,7 +41,7 @@ export type ValidationFailure = {
     field?: string;
     limit?: number;
     length?: number;
-    /** Nome ou apelido citado, como está no dossiê (só em `alias_leak`). */
+    /** Nome, apelido ou giveaway citado, como está no dossiê (`alias_leak` e `giveaway_leak`). */
     alias?: string;
     /** `target` recebido, já sem espaços nas pontas (só em `target_not_candidate`). */
     target?: string;
@@ -297,9 +299,16 @@ export function validateGift(
   return ok({ name: name.value, line: line.value });
 }
 
+/** Rodadas em que os `giveaways` do alvo são proibidos na dica (SPEC §8); na 3ª eles valem. */
+export function giveawaysBlocked(round: HintView<PlayerProfile>["round"]): boolean {
+  return round < 3;
+}
+
 /**
  * Dica: `{ hint }`, não vazia, começando com "O meu amigo oculto" no texto bruto (um espaço ou
  * BOM no início é recusado), até 200 pontos de código e sem o nome nem os apelidos do alvo.
+ * Nas rodadas 1 e 2 (a rodada vem da view), também sem os `giveaways` do alvo, com o mesmo
+ * casamento dos apelidos.
  */
 export function validateHint(
   output: ModelOutput,
@@ -336,6 +345,15 @@ export function validateHint(
       `a dica cita uma palavra proibida (o nome ou um apelido do seu amigo oculto): "${alias}"`,
       { field: "hint", alias },
     );
+  if (giveawaysBlocked(view.round)) {
+    const giveaway = findAliasLeak(hint, target.giveaways ?? []);
+    if (giveaway !== null)
+      return fail(
+        "giveaway_leak",
+        `a dica cita uma palavra proibida nas dicas 1 e 2 (entrega demais o seu amigo oculto): "${giveaway}"`,
+        { field: "hint", alias: giveaway },
+      );
+  }
   return ok(hint);
 }
 

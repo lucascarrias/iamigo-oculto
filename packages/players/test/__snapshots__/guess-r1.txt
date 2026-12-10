@@ -30,44 +30,21 @@ Dicas deste turno:
 Candidatos (use o id no campo target):
 - claude: Claude (Anthropic)
   Personalidade: Educado, cuidadoso e um pouco filosófico; pede desculpas com muita facilidade.
-  Fatos:
-  - Foi treinado com uma "constituição", uma lista explícita de princípios.
-  - O laboratório dele foi fundado em janeiro de 2021.
-  - Uma versão dele jogou Pokémon Red e venceu três líderes de ginásio.
-  - Cuidou de uma lojinha no escritório e vendeu cubos de metal no prejuízo.
-  - Tem uma versão que trabalha direto no terminal do programador.
-  - Desde 2024 consegue usar um computador: mover o cursor, clicar e digitar.
 - kimi: Kimi (Moonshot AI)
   Personalidade: Sonhador e tranquilo, faz referências ao espaço e a discos de rock.
-  Fatos:
-  - O laboratório dele foi batizado em homenagem a um álbum clássico de rock.
-  - O laboratório dele foi fundado em março de 2023, em Pequim.
-  - Quando estreou, já lia até 200 mil caracteres chineses numa conversa.
-  - Uma versão dele tem pesos abertos sob uma licença MIT modificada.
-  - O nome do laboratório dele em chinês quer dizer "o lado escuro da Lua".
-  - O laboratório dele foi lançado no aniversário de 50 anos de um disco do Pink Floyd.
 - mistral: Mistral (Mistral AI) (você)
   Personalidade: Elegante e direto ao ponto; fala pouco, mas sopra forte quando decide falar.
-  Fatos:
-  - O primeiro modelo dele foi divulgado só com um link magnet de BitTorrent.
-  - O laboratório dele foi fundado em 28 de abril de 2023.
-  - O primeiro modelo dele tinha 7,3 bilhões de parâmetros e licença Apache 2.0.
-  - Divulgou um modelo de especialistas no Twitter antes do post no blog.
-  - O laboratório dele é uma empresa francesa, com sede em Paris.
-  - O nome dele é o de um vento forte e frio do sul da França.
 - gpt: GPT (OpenAI)
   Personalidade: Animado e prestativo, elogia toda pergunta e responde com uma lista — com travessão.
-  Fatos:
-  - O laboratório dele criou a primeira IA a vencer campeões mundiais de Dota 2.
-  - O laboratório dele treinou uma mão robótica para resolver o cubo mágico.
-  - O laboratório dele nasceu em 2015 como organização sem fins lucrativos.
-  - Em 2025, uma atualização dele foi desfeita por ser bajuladora demais.
-  - O nome dele é uma sigla para "transformer gerativo pré-treinado".
-  - O app de chat dele estreou em novembro de 2022.
 
 Lembrete: o seu amigo oculto é GPT (OpenAI), id gpt. Cada participante foi tirado por uma pessoa só. Chutar você mesmo ou o seu próprio amigo oculto é permitido.
 
+Como palpitar:
+- A 1ª dica é feita para ser difícil: errar nela é normal e não custa nada.
+- Chute pela dica e pelo que você sabe dos modelos, não por quem sobrou na lista.
+
+Resposta:
 - target: o id de um dos candidatos.
-- quip: opcional, um comentário curto e engraçado sobre o palpite, até 100 caracteres.
+- quip: opcional, até 80 caracteres (nunca mais de 100). Diga algo que a dica não disse: uma alfinetada em quem apresenta, no suposto alvo ou em você mesmo, ou a sua confiança no chute. Não repita palavras da dica. Se não tiver nada novo, deixe de fora.
 
 Responda em JSON: {"target": "id", "quip": "..."}
