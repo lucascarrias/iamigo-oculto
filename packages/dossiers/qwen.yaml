@@ -81,8 +81,8 @@ facts:
     source: https://futurism.com/artificial-intelligence/us-federal-register-chinese-ai-qwen-search-interface
   - level: obscure
     text: >-
-      O líder técnico dele anunciou a saída no X com "bye my beloved" e o nome do projeto,
-      um dia depois de um lançamento elogiado por Elon Musk.
+      Em 2026, o líder técnico dele anunciou a saída no X com "bye my beloved" e o nome do
+      projeto, um dia após um lançamento elogiado por um bilionário rival.
     source: https://venturebeat.com/technology/did-alibaba-just-kneecap-its-powerful-qwen-ai-team-key-figures-depart-in
   - level: obscure
     text: >-
@@ -91,8 +91,8 @@ facts:
     source: https://www.theregister.com/software/2025/07/31/alibaba-admits-qwen3s-hybrid-thinking-mode-was-dumb/1284173
   - level: obscure
     text: >-
-      Em novembro de 2026, um laboratório americano o retreinou para remover a "camada de
-      propaganda", usando outro modelo americano como professor.
+      Em novembro de 2026, um laboratório americano o retreinou para tirar o que chamou de
+      "camada de propaganda", usando outro modelo americano como professor.
     source: https://www.theregister.com/ai-and-ml/2026/11/13/alibabas-qwen38-re-educated-with-a-more-western-worldview/5309555
   - level: medium
     text: >-
@@ -111,13 +111,13 @@ facts:
     source: https://www.cnbc.com/2026/07/15/alibaba-qwen-ai-apple-intelligence.html
   - level: medium
     text: >-
-      Se perguntam sobre a praça de Pequim em 1989, ele recusa responder ou dá uma resposta
-      cheia de eufemismos.
+      Num teste do The Register em 2026, uma versão dele recusou falar da praça de Pequim em
+      1989 ou deu uma resposta cheia de eufemismos.
     source: https://www.theregister.com/ai-and-ml/2026/11/13/alibabas-qwen38-re-educated-with-a-more-western-worldview/5309555
   - level: medium
     text: >-
       Em 2024, uma startup lançou uma versão "libertada" dele, sem nenhuma proteção
-      embutida, que obedece a qualquer instrução de sistema.
+      embutida, que segue à risca as instruções de sistema.
     source: https://venturebeat.com/ai/meet-liberated-qwen-an-uncensored-llm-that-strictly-adheres-to-system-prompts
   - level: medium
     text: Uma versão dele, de 2025, entende 119 línguas e dialetos.

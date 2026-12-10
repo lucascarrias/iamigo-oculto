@@ -72,20 +72,15 @@ facts:
       O modelo grande aberto da terceira geração dele tem exatamente a arquitetura de um
       modelo de um laboratório chinês rival, só com especialistas maiores.
     source: https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison
-  - level: obscure
-    text: >-
-      O modelo de código que ele lançou em maio de 2024 vinha com uma licença que só
-      permitia pesquisa e testes, não uso em produção.
-    source: https://mistral.ai/news/codestral
-  - level: obscure
+  - level: medium
     text: >-
       O apelido interno do maior modelo dele, lançado em 2026, é uma gíria de internet para
       um gato enorme.
     source: https://venturebeat.com/technology/mistral-debuts-large-4-le-chonk-a-1-trillion-parameter-text-output-model-with-high-benchmarks-planned-for-open-weights-release
   - level: obscure
     text: >-
-      Depois que o assistente dele trocou de nome, fãs inventaram um modelo falso "gordo"
-      com benchmarks absurdos, e o CEO entrou na brincadeira.
+      Quando o assistente dele trocou de nome, usuários do subreddit dele inventaram um modelo
+      falso "gordo" com benchmarks absurdos, e o CEO entrou na brincadeira.
     source: https://thenextweb.com/news/mistral-sovereignty-moment-anthropic-shutdown-le-chaton-fat
   - level: medium
     text: >-
@@ -127,7 +122,8 @@ facts:
     source: https://mistral.ai/news/mistral-chat/
   - level: easy
     text: >-
-      A sede dele fica em Paris, e os fundadores vieram do Google DeepMind e da Meta.
+      A sede dele fica em Paris, e os fundadores eram pesquisadores de IA de duas big techs
+      americanas.
     source: https://en.wikipedia.org/wiki/Mistral_AI
 roast:
   - Anuncia modelo com link de torrent e só depois lembra de escrever o post do blog.
