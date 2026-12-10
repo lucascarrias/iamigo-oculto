@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do Grok, pensando</title>
+  <path d="M13 31 L12 11 L28 22 Z" fill="#A9DB6B" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M51 31 L52 11 L36 22 Z" fill="#A9DB6B" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 3 C37 9 38 15 36 22 L28 22 C26 15 27 9 32 3 Z" fill="#C8432F" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="32" cy="39" rx="22" ry="18.5" fill="#A9DB6B" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2.4" fill="#FFFFFF" stroke="#1F2433" stroke-width="2"/>
+  <path d="M29.5 40 L34.5 40 L32 43 Z" fill="#C8432F" stroke="#1F2433" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="16.5" cy="43" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/><ellipse cx="47.5" cy="43" rx="3.6" ry="2.3" fill="#C8432F" fill-opacity="0.3"/>
+  <circle cx="24.8" cy="33.8" r="3.1" fill="#1F2433"/><circle cx="25.8" cy="32.6" r="1.1" fill="#FFFFFF"/><circle cx="40.8" cy="33.8" r="3.1" fill="#1F2433"/><circle cx="41.8" cy="32.6" r="1.1" fill="#FFFFFF"/>
+  <path d="M19 29 Q23 26 27 28" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 28 Q41 24.5 45 27" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 47 L37 46" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

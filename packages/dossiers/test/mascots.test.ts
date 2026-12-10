@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Os 8 mascotes da seleção "Clássica 8", na ordem dos assentos da fixture.
+// Os mascotes dos dossiês: os 8 da "Clássica 8" (ordem dos assentos da fixture) e os 4 novos.
 const MASCOTS = [
   { id: "kimi", name: "Kimi", color: "#F3CF63" },
   { id: "gpt", name: "GPT", color: "#7FD3AE" },
@@ -12,6 +12,10 @@ const MASCOTS = [
   { id: "mistral", name: "Mistral", color: "#F59AA6" },
   { id: "qwen", name: "Qwen", color: "#CDAEF6" },
   { id: "gemini", name: "Gemini", color: "#93B4F7" },
+  { id: "grok", name: "Grok", color: "#A9DB6B" },
+  { id: "minimax", name: "MiniMax", color: "#F08A6E" },
+  { id: "meta", name: "Meta", color: "#E6A0DD" },
+  { id: "amazon", name: "Amazon", color: "#CFAE82" },
 ] as const;
 
 const EXPRESSIONS = [
@@ -242,6 +246,19 @@ describe("parseXml", () => {
 });
 
 describe("mascotes", () => {
+  it("as cores da lista batem com a tabela de docs/design/README.md", () => {
+    const readme = readFileSync(new URL("../../../docs/design/README.md", import.meta.url), "utf8");
+    const start = readme.indexOf("Cores dos mascotes:");
+    const section = readme.slice(start, readme.indexOf("\n\n", start));
+    const table = new Map<string, string>();
+    for (const match of section.matchAll(/([A-Za-z]+)\s+`(#[0-9A-Fa-f]{6})`/g)) {
+      table.set((match[1] ?? "").toLowerCase(), (match[2] ?? "").toUpperCase());
+    }
+    expect(new Map(MASCOTS.map((mascot) => [mascot.id, mascot.color.toUpperCase()]))).toEqual(
+      table,
+    );
+  });
+
   for (const mascot of MASCOTS) {
     for (const expression of EXPRESSIONS) {
       const file = `${mascot.id}${expression.suffix}.svg`;

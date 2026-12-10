@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { normalizeAlias } from "../src/index.ts";
@@ -32,7 +32,7 @@ function designColors(): Map<string, string> {
   const start = readme.indexOf("Cores dos mascotes:");
   const section = readme.slice(start, readme.indexOf("\n\n", start));
   const colors = new Map<string, string>();
-  for (const match of section.matchAll(/([A-Za-z]+) `(#[0-9A-Fa-f]{6})`/g)) {
+  for (const match of section.matchAll(/([A-Za-z]+)\s+`(#[0-9A-Fa-f]{6})`/g)) {
     colors.set((match[1] ?? "").toLowerCase(), (match[2] ?? "").toUpperCase());
   }
   return colors;
@@ -60,7 +60,13 @@ describe("dossiês do pacote", () => {
 
   it("usa a cor de cada mascote da tabela do design", () => {
     const colors = designColors();
-    expect([...colors.keys()].sort()).toEqual(EXPECTED_IDS);
+    // A tabela cobre exatamente os mascotes do pacote (os dossiês dos novos chegam no M4-06a).
+    const mascotIds = readdirSync(new URL("../mascots/", import.meta.url))
+      .filter((file) => file.endsWith(".svg") && !file.endsWith("-thinking.svg"))
+      .map((file) => file.slice(0, -".svg".length))
+      .sort();
+    expect([...colors.keys()].sort()).toEqual(mascotIds);
+    expect(new Set(colors.values()).size).toBe(colors.size);
     for (const dossier of load()) {
       expect(dossier.color.toUpperCase(), dossier.id).toBe(colors.get(dossier.id));
     }
