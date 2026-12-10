@@ -99,8 +99,9 @@ Sem I/O, determinística, só APIs web padrão.
 | M4-01 | `feat(cli): iamigo generate` | M | M3 | flags `--selection`, `--participants`, `--seed`, `--out`; lê `OPENCODE_API_KEY`; mostra progresso e custo total |
 | M4-02 | `feat(cli): escrita atômica + index.json` | P | M4-01 | arquivo temporário + `rename`; `matches/index.json` atualizado |
 | M4-03 | `feat(cli): iamigo report` | M | M4-01 | custo, tokens, latência e taxa de fallback por partida, por modelo e por período |
-| M4-04 | `chore: rodada de calibração do humor` | G | M4-01 | ~5 partidas reais; ajustes de prompt registrados; critérios: dicas em escada, provocações que funcionam, fallback < 5% |
+| M4-04 | `chore: rodada de calibração do humor` | G | M4-01 | ~5 partidas reais; ~5 partidas reais; fallback < 5%; escada de dicas (acertos por rodada), provocações que funcionam |
 | M4-05 | `docs: guia de instância própria` | P | M4-01 | README: chave, gerar, servir o site |
+| M4-06 | `content: novos participantes (Grok, MiniMax, Meta Muse)` | G | M4-04 | dossiês, mascotes, seleção "festa-11", linhas no catálogo estático; 1 partida de 11 conferida |
 
 ## M5 — Player web mobile-first (`apps/web`)
 
