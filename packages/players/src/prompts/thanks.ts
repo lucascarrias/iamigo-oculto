@@ -14,7 +14,11 @@ Personalidade de ${presenter.name}: ${presenter.persona}
 Provocações conhecidas sobre ${presenter.name}:
 ${bullets(presenter.roast)}`,
     `O presente: ${view.gift.name}\nA frase da entrega: "${view.gift.line}"`,
-    `Agradeça com humor e carinho, reaja ao presente e, se quiser, provoque ${presenter.name} de leve.
+    `Como agradecer:
+- Não comece com frases genéricas como "Obrigado", "Obrigada", "Adorei", "Amei", "Que presente" ou "Que presente certeiro".
+- Reaja a UM detalhe engraçado do presente e faça uma alfinetada ou um gancho ligado à personalidade ou às provocações de ${presenter.name}.
+- Não repita a descrição do presente nem a frase da entrega: o público já ouviu.
+- Fale com a sua voz; o carinho aparece no jeito, não na fórmula de agradecimento.
 - thanks: o agradecimento, até ${TEXT_LIMITS.thanks} caracteres.`,
     'Responda em JSON: {"thanks": "..."}',
   );
