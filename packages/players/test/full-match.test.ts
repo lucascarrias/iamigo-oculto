@@ -35,6 +35,9 @@ const PLAYER_EVENTS = new Set<MatchEvent["type"]>([
   "thanks_given",
 ]);
 
+// reativar em M4-04f, depois de regravar (o system prompt mudou): troque para false.
+const PENDING_RERECORD = true;
+
 const hasRecording = (name: string): boolean =>
   existsSync(cassettePath(DEFAULT_FIXTURES_DIR, name)) &&
   existsSync(matchPath(DEFAULT_FIXTURES_DIR, name));
@@ -70,61 +73,67 @@ describe.each([
   { name: "test-3", participants: 3 },
   { name: "classica-8", participants: 8 },
 ])("partida $name reproduzida do cassete", ({ name, participants }) => {
-  // reativar em M4-04f, depois de regravar (o system prompt mudou)
-  it.skip("sai byte a byte igual à partida gravada, a cada execução", async () => {
-    const first = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
-    const second = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
-    expect(first.replayed).toBe(first.stored);
-    expect(second.replayed).toBe(first.replayed);
-    expect(first.identical && second.identical).toBe(true);
-  });
+  it.skipIf(PENDING_RERECORD || !hasRecording(name))(
+    "sai byte a byte igual à partida gravada, a cada execução",
+    async () => {
+      const first = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
+      const second = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
+      expect(first.replayed).toBe(first.stored);
+      expect(second.replayed).toBe(first.replayed);
+      expect(first.identical && second.identical).toBe(true);
+    },
+  );
 
-  // reativar em M4-04f, depois de regravar (o system prompt mudou)
-  it.skip("é uma partida válida, com meta em toda resposta e placar coerente", async () => {
-    const { match } = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
-    const stored = JSON.parse(readFileSync(matchPath(DEFAULT_FIXTURES_DIR, name), "utf8"));
-    expect(parseMatch(stored)).toEqual(match);
-    expect(match.participants).toHaveLength(participants);
+  it.skipIf(PENDING_RERECORD || !hasRecording(name))(
+    "é uma partida válida, com meta em toda resposta e placar coerente",
+    async () => {
+      const { match } = await replayMatch({ name, fixturesDir: DEFAULT_FIXTURES_DIR });
+      const stored = JSON.parse(readFileSync(matchPath(DEFAULT_FIXTURES_DIR, name), "utf8"));
+      expect(parseMatch(stored)).toEqual(match);
+      expect(match.participants).toHaveLength(participants);
 
-    const byParticipant = new Map(match.participants.map((entry) => [entry.id, entry]));
-    // A dica não tem `by`: quem a dá é quem apresenta o turno.
-    let presenter: string | undefined;
-    for (const event of match.events) {
-      if (event.type === "turn_started") presenter = event.presenter;
-      if (!PLAYER_EVENTS.has(event.type)) continue;
-      const meta = (event as { meta?: EventMeta }).meta;
-      expect(meta, `${event.type} #${event.seq}`).toBeDefined();
-      const author = "by" in event ? event.by : presenter;
-      const participant = byParticipant.get(author as string);
-      expect(participant, `${event.type} #${event.seq}: autor`).toBeDefined();
-      expect(meta?.model).toBe(participant?.model);
-      expect(meta?.provider).toBe(participant?.provider);
-      expect(meta?.attempts).toBeGreaterThanOrEqual(1);
-    }
+      const byParticipant = new Map(match.participants.map((entry) => [entry.id, entry]));
+      // A dica não tem `by`: quem a dá é quem apresenta o turno.
+      let presenter: string | undefined;
+      for (const event of match.events) {
+        if (event.type === "turn_started") presenter = event.presenter;
+        if (!PLAYER_EVENTS.has(event.type)) continue;
+        const meta = (event as { meta?: EventMeta }).meta;
+        expect(meta, `${event.type} #${event.seq}`).toBeDefined();
+        const author = "by" in event ? event.by : presenter;
+        const participant = byParticipant.get(author as string);
+        expect(participant, `${event.type} #${event.seq}: autor`).toBeDefined();
+        expect(meta?.model).toBe(participant?.model);
+        expect(meta?.provider).toBe(participant?.provider);
+        expect(meta?.attempts).toBeGreaterThanOrEqual(1);
+      }
 
-    const finished = match.events.at(-1);
-    expect(finished?.type).toBe("match_finished");
-    const ids = match.participants.map((entry) => entry.id);
-    expect(scoresFromEvents(ids, match.events)).toEqual(
-      (finished as Extract<MatchEvent, { type: "match_finished" }>).scores,
-    );
-  });
+      const finished = match.events.at(-1);
+      expect(finished?.type).toBe("match_finished");
+      const ids = match.participants.map((entry) => entry.id);
+      expect(scoresFromEvents(ids, match.events)).toEqual(
+        (finished as Extract<MatchEvent, { type: "match_finished" }>).scores,
+      );
+    },
+  );
 });
 
 describe("cassete de teste (test-3)", () => {
-  // reativar em M4-04f, depois de regravar (o system prompt mudou)
-  it.skip("cobre os caminhos de meta: nova tentativa, fala de emergência e consumo somado", async () => {
-    const { match } = await replayMatch({ name: "test-3", fixturesDir: DEFAULT_FIXTURES_DIR });
-    const metas = playerMetas(match);
-    // Nova tentativa que deu certo (validação recusou ou o provedor falhou antes).
-    expect(metas.some((meta) => meta.attempts > 1 && !meta.fallback)).toBe(true);
-    // Fala de emergência depois de 4 tentativas (timeouts) e sem novas tentativas (HTTP 400).
-    expect(metas.some((meta) => meta.fallback && meta.attempts === 4)).toBe(true);
-    expect(metas.some((meta) => meta.fallback && meta.attempts === 1)).toBe(true);
-    expect(metas.filter((meta) => !meta.fallback).every((meta) => meta.usage !== undefined)).toBe(
-      true,
-    );
-  });
+  it.skipIf(PENDING_RERECORD)(
+    "cobre os caminhos de meta: nova tentativa, fala de emergência e consumo somado",
+    async () => {
+      const { match } = await replayMatch({ name: "test-3", fixturesDir: DEFAULT_FIXTURES_DIR });
+      const metas = playerMetas(match);
+      // Nova tentativa que deu certo (validação recusou ou o provedor falhou antes).
+      expect(metas.some((meta) => meta.attempts > 1 && !meta.fallback)).toBe(true);
+      // Fala de emergência depois de 4 tentativas (timeouts) e sem novas tentativas (HTTP 400).
+      expect(metas.some((meta) => meta.fallback && meta.attempts === 4)).toBe(true);
+      expect(metas.some((meta) => meta.fallback && meta.attempts === 1)).toBe(true);
+      expect(metas.filter((meta) => !meta.fallback).every((meta) => meta.usage !== undefined)).toBe(
+        true,
+      );
+    },
+  );
 });
 
 describe("varredura de segredos dos cassetes", () => {

@@ -56,6 +56,7 @@ describe("system prompt", () => {
     expect(system).toContain('"O meu amigo oculto"');
     expect(system).toContain("3, 2 ou 1 ponto");
     expect(system).toContain("Vale chutar a si mesmo");
+    expect(system).not.toContain("nunca pessoas");
     expect(system).toContain("não invente fatos");
     expect(system).toContain("tiques com moderação");
     expect(system).toContain("JSON");

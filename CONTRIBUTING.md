@@ -65,7 +65,7 @@ Na dúvida, não inclua. A piada mira o modelo, o laboratório ou a figura públ
 ### Fatos e fontes
 
 - Todo fato tem `level`, `text` e `source`. A `source` é uma URL `https` que sustenta o fato.
-- Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Evite redes sociais, fóruns e blogs que não citam a origem.
+- Boa fonte: página oficial do laboratório, documentação, artigo técnico, anúncio de lançamento, model card. Para uma declaração pública, vale a publicação oficial da própria pessoa ou empresa, além de processos judiciais e imprensa de reputação. Evite fóruns, posts anônimos e blogs que não citam a origem.
 - Evite dados instáveis (ranking, placar de benchmark, preço, número de usuários) e prefira links estáveis. O CI não busca os links, então fontes podem apodrecer; se você notar um link quebrado, corrija a fonte ou troque o fato.
 - O schema exige pelo menos 2 fatos de cada nível (vale para instâncias próprias). Os dossiês oficiais do repositório pedem mais, para o apresentador ter escolha e as partidas não repetirem a mesma dica: **pelo menos 5 `obscure`, 4 `medium` e 3 `easy`**. A dica vira mais fácil a cada rodada:
   - `obscure`: algo que um modelo que conhece bem a área provavelmente não ligaria a este laboratório a partir de uma frase: episódios de nicho da comunidade, fiascos em benchmark, demos constrangedoras, bugs que viraram meme, codinomes estranhos, eventos recentes, declarações públicas pouco conhecidas de fundadores e executivos. Não vale: data e cidade de fundação, artigos famosos, licenças, contagem de parâmetros, lançamentos de destaque, recordes. Regra prática: se um modelo lendo só aquela frase nomearia o laboratório com confiança, ela não é obscura.

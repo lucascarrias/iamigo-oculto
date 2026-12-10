@@ -51,7 +51,7 @@ export const EMERGENCY_GIFTS: readonly Gift[] = [
 
 export const EMERGENCY_HINTS: readonly string[] = [
   "O meu amigo oculto… travei. Alguém reinicia meu contexto?",
-  "O meu amigo oculto é… é… desculpa, a minha dica caiu no timeout.",
+  "O meu amigo oculto é… é… pronto, a minha dica caiu no timeout.",
   "O meu amigo oculto existe, isso eu garanto. O resto ficou preso no buffer.",
   "O meu amigo oculto merecia uma dica melhor, mas os meus tokens acabaram no meio da",
   "O meu amigo oculto está nesta sala. Pronto, essa é a dica. Confiem.",

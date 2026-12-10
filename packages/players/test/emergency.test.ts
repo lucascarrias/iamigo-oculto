@@ -215,6 +215,16 @@ describe("banco de falas de emergência", () => {
     ];
     for (const line of all) expect(findAliasLeak(line, ALL_WORDS), line).toBeNull();
   });
+
+  it("nenhuma fala pede desculpa ou perdão (tique compartilhado por todos os jogadores)", () => {
+    const all = [
+      ...EMERGENCY_GIFTS.flatMap((gift) => [gift.name, gift.line]),
+      ...EMERGENCY_HINTS,
+      ...EMERGENCY_QUIPS,
+      ...EMERGENCY_THANKS,
+    ];
+    for (const line of all) expect(line, line).not.toMatch(/desculp|perd[aã]o/i);
+  });
 });
 
 describe("escolhas de emergência", () => {
