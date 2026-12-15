@@ -412,7 +412,7 @@ describe("sceneAt: casos da partida real e da partida de 3", () => {
     expect(list[guess + 1]?.kind).toBe("reveal");
   });
 
-  it("llm-test-3: 0 acertos, três rodadas, palpite de emergência igual aos outros", () => {
+  it("llm-test-3: três rodadas, palpite de emergência igual aos outros", () => {
     const match = loadFixture("llm-test-3");
     const list = buildBeats(match);
     const at = (kind: BeatKind, turn: number, round?: number) =>
@@ -423,16 +423,13 @@ describe("sceneAt: casos da partida real e da partida de 3", () => {
         ),
       );
     expect(at("guess", 1, 1).mainBalloon).toMatchObject({
-      text: "0 de 2 acertaram!",
-      line: "Ainda faltam 2. Lá vem a 2ª dica.",
+      text: "1 de 2 acertou!",
+      line: "Ainda falta um. Lá vem a 2ª dica.",
     });
-    expect(at("guess", 1, 2).narration).toBe("1 de 2 acertou. GPT vai dar mais uma dica.");
+    expect(at("guess", 1, 2).narration).toBe("0 de 2 acertaram. GPT vai dar mais uma dica.");
     expect(at("hint", 1, 1).narration).toBe("GPT dá a 1ª dica. Os outros dois pensam…");
     const reveal = at("reveal", 1);
-    expect(reveal.miniBalloons).toEqual([
-      { seat: "kimi", kind: "points", points: 2, text: "+2" },
-      { seat: "glm", kind: "points", points: 1, text: "+1" },
-    ]);
+    expect(reveal.miniBalloons).toEqual([{ seat: "glm", kind: "points", points: 3, text: "+3" }]);
     // Turno 2, rodada 1: o palpite de emergência (meta.fallback) aparece como qualquer outro.
     expect(at("guess", 2, 1).miniBalloons).toHaveLength(2);
     expect(at("thanks", 3).narration).toBe(

@@ -179,9 +179,9 @@ describe("Detetive da festa", () => {
     expect(screen.queryByText(/Detetive|Empate/)).toBeNull();
   });
 
-  it("empate parcial (llm-test-3)", () => {
+  it("um detetive (llm-test-3)", () => {
     const scene = endScene("llm-test-3");
-    expect(detectives(scene).map((row) => row.name)).toEqual(["Kimi", "GPT"]);
+    expect(detectives(scene).map((row) => row.name)).toEqual(["GLM"]);
   });
 });
 
