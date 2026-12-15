@@ -167,6 +167,19 @@ describe("Detetive da festa", () => {
     expect(card.textContent).toContain("Empate com 21 pontos cada");
   });
 
+  it("empate parcial: só os líderes são detetives", () => {
+    const base = endScene("prototipo");
+    const [a, b, ...rest] = base.seats;
+    const scene: Scene = {
+      ...base,
+      scores: Object.fromEntries(
+        base.seats.map((seat) => [seat.id, seat === a || seat === b ? 5 : 1]),
+      ),
+    };
+    expect(rest.length).toBeGreaterThan(0);
+    expect(detectives(scene).map((row) => row.name)).toEqual([a?.name, b?.name]);
+  });
+
   it("ninguém pontuou: sem detetive, com uma linha neutra", () => {
     const base = endScene("prototipo");
     const scene: Scene = {
