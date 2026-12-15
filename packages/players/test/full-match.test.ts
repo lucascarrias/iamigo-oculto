@@ -2,13 +2,13 @@
 // Partida completa com cassetes (M3-07): LlmPlayers + `withCassette` em replay + `runMatch`, sem
 // rede e sem chave. O resultado tem de sair byte a byte igual à partida gravada, a cada execução.
 //
-// - `test-3`: cassete feito à mão com o provedor falso do script, 3 participantes da Clássica 8.
+// - `test-3`: cassete feito à mão com o provedor falso do script, 3 participantes da Clássica 8 Lite.
 //   Para regenerar (depois de mudar prompts, dossiês ou o roteiro do provedor falso):
 //     pnpm cassettes:record --dry-run --name test-3 --participants 3
 //   O teste `record-cassette.test.ts` confere que os arquivos commitados são exatamente o que
 //   esse comando gera.
 // - `classica-8`: a partida de verdade, gravada pelo mantenedor com a própria chave
-//   (`pnpm cassettes:record`). Enquanto os arquivos não estiverem no repositório, o caso é pulado.
+//   (`pnpm cassettes:record`, seleção `classica-8-lite`). Enquanto os arquivos não estiverem no repositório, o caso é pulado.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {

@@ -130,7 +130,7 @@ describe.each(FIXTURE_NAMES)("spoiler: %s", (name) => {
       );
       for (const event of match.events) {
         if (event.type !== "gift_chosen" || deliveredFrom.has(event.by)) continue;
-        // Um texto igual ao de um presente já entregue (llm-test-3 tem dois iguais) não conta.
+        // Um texto igual ao de um presente já entregue (em outras partidas pode haver repetidos) não conta.
         for (const text of [event.gift.name, event.gift.line])
           if (!shownGifts.has(text)) expect(shown, `presente de ${event.by}`).not.toContain(text);
       }

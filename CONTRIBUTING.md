@@ -32,7 +32,7 @@ O conteúdo oficial segue a regra: zoar com fatos públicos, nunca inventar; sem
 Um cassete guarda as respostas dos modelos de uma partida para que o CI a reproduza sem chave e sem rede ([SPEC §13](docs/SPEC.md)). Só o mantenedor grava a partida oficial, com a própria chave:
 
 ```sh
-OPENCODE_API_KEY=... pnpm cassettes:record            # grava a Clássica 8
+OPENCODE_API_KEY=... pnpm cassettes:record            # grava a Clássica 8 Lite (modelos leves)
 pnpm cassettes:record --replay                         # confere: reprodução byte a byte
 ```
 
@@ -42,7 +42,7 @@ Antes de commitar um cassete, revise:
 
 - nada com cara de chave, cabeçalho ou token (o teste de segredos varre `fixtures/cassettes/` no CI, mas leia mesmo assim);
 - as falas gravadas seguem as regras de conteúdo abaixo: zoar com fatos públicos, nunca inventar; sem vida privada, ódio ou conteúdo sexual;
-- o tamanho é razoável (a Clássica 8 fica na casa de 1 a 2 MB);
+- o tamanho é razoável (a Clássica 8 Lite fica na casa de 1 a 2 MB);
 - `pnpm cassettes:record --replay` termina com "Reprodução idêntica".
 
 No CI, `packages/players/test/full-match.test.ts` reproduz cada cassete com os jogadores de LLM, sem `fetch` e sem chave, e exige o mesmo arquivo de partida a cada execução. Mudou um prompt, um dossiê ou a seleção? O replay passa a falhar com "Cassete sem gravação": grave de novo.

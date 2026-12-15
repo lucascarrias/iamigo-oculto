@@ -1,5 +1,6 @@
 /// <reference types="node" />
-// `pnpm cassettes:record`: grava uma partida da "Clássica 8" com cassete (M3-07, SPEC §13).
+// `pnpm cassettes:record`: grava uma partida da "Clássica 8 Lite" (seleção `classica-8-lite`, modelos leves) com cassete
+// (M3-07, SPEC §13). Os nomes das fixtures continuam `classica-8` e `test-3`.
 // Roda direto no Node 24, sem build: `node scripts/record-cassette.ts [opções]`.
 //
 // Modos:
@@ -43,7 +44,7 @@ import {
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DOSSIERS_DIR = join(REPO_ROOT, "packages", "dossiers");
-export const SELECTION_FILE = join(DOSSIERS_DIR, "selections", "classica-8.yaml");
+export const SELECTION_FILE = join(DOSSIERS_DIR, "selections", "classica-8-lite.yaml");
 export const DEFAULT_FIXTURES_DIR = join(REPO_ROOT, "fixtures");
 export const DEFAULT_NAME = "classica-8";
 export const DEFAULT_DRY_RUN_NAME = "dry-run";
@@ -96,7 +97,7 @@ export function createFileCassetteStore(file: string): CassetteStore {
 // ---------------------------------------------------------------------------------------------
 // Participantes
 
-/** Os `count` primeiros participantes da "Clássica 8", com o dossiê como perfil. */
+/** Os `count` primeiros participantes da "Clássica 8 Lite", com o dossiê como perfil. */
 export function loadParticipants(count: number, providerId: string): ProfiledParticipant[] {
   const selection = loadSelection(SELECTION_FILE);
   if (!Number.isInteger(count) || count < 3 || count > selection.participants.length) {
@@ -503,7 +504,7 @@ const USAGE = `Uso: pnpm cassettes:record [opções]
                         fixtures/matches/llm-<nome>.json (padrão: ${DEFAULT_NAME};
                         no --dry-run: ${DEFAULT_DRY_RUN_NAME})
   --seed <semente>      semente da partida (padrão: ${DEFAULT_SEED})
-  --participants <n>    os n primeiros participantes da Clássica 8 (padrão: 8)
+  --participants <n>    os n primeiros participantes da Clássica 8 Lite (padrão: 8)
   --fixtures <pasta>    pasta das fixtures (padrão: fixtures/ na raiz do repositório)
   --dry-run             grava com um provedor falso, sem chave e sem rede
   --replay              reproduz o cassete gravado e compara com a partida gravada
