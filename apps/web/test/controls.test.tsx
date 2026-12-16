@@ -5,17 +5,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../../fixtures/matches/prototipo.json?raw";
 import { Controls } from "../src/components/Controls.tsx";
 import { MatchPage } from "../src/components/MatchPage.tsx";
+import { SPEED_STORAGE_KEY } from "../src/player/speed.ts";
 import { buildBeats } from "../src/scene/beats.ts";
 import { sceneAt } from "../src/scene/scene.ts";
 
 afterEach(cleanup);
 
 function renderControls(props: Partial<Parameters<typeof Controls>[0]> = {}) {
-  const handlers = { next: vi.fn(), prev: vi.fn(), toggle: vi.fn() };
+  const handlers = { next: vi.fn(), prev: vi.fn(), toggle: vi.fn(), cycleSpeed: vi.fn() };
   const all = {
     index: 2,
     total: 10,
     playing: false,
+    speed: 1 as const,
     atStart: false,
     atEnd: false,
     ...handlers,
@@ -109,6 +111,35 @@ describe("Controls", () => {
     expect(button("Voltar").classList.contains("ctrl-step")).toBe(true);
     expect(button("Avançar").classList.contains("ctrl-step")).toBe(true);
     expect(button("Reproduzir").classList.contains("ctrl-play")).toBe(true);
+    expect(button("Velocidade: 1×").classList.contains("ctrl-speed")).toBe(true);
+  });
+
+  it("pílula da velocidade: texto visível dentro do nome acessível, clique alterna", () => {
+    const handlers = renderControls({ speed: 1.5 });
+    const speed = button("Velocidade: 1,5×");
+    expect(speed.textContent).toBe("1,5×");
+    expect(speed.disabled).toBe(false);
+    fireEvent.click(speed);
+    expect(handlers.cycleSpeed).toHaveBeenCalledOnce();
+    expect(handlers.toggle).not.toHaveBeenCalled();
+    cleanup();
+    renderControls({ speed: 0.5 });
+    expect(button("Velocidade: 0,5×").textContent).toBe("0,5×");
+  });
+
+  it("a velocidade vem depois de avançar na ordem do Tab", () => {
+    renderControls();
+    const names = screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
+    expect(names).toEqual(["Voltar", "Reproduzir", "Avançar", "Velocidade: 1×"]);
+  });
+
+  it("os atalhos de teclado continuam e não mexem na velocidade", () => {
+    const handlers = renderControls();
+    key(document.body, { key: " ", code: "Space" });
+    key(document.body, { key: "ArrowRight" });
+    expect(handlers.toggle).toHaveBeenCalledOnce();
+    expect(handlers.next).toHaveBeenCalledOnce();
+    expect(handlers.cycleSpeed).not.toHaveBeenCalled();
   });
 });
 
@@ -156,6 +187,22 @@ describe("MatchPage com controles", () => {
     );
     key(document.body, { key: "ArrowLeft" });
     await waitFor(() => expect(page.live().textContent).toBe(narrationAt(walk - 1)));
+  });
+
+  it("a pílula da velocidade troca o rótulo e salva no localStorage", async () => {
+    localStorage.removeItem(SPEED_STORAGE_KEY);
+    try {
+      await open();
+      fireEvent.click(button("Velocidade: 1×"));
+      expect(button("Velocidade: 1,5×")).toBeTruthy();
+      expect(localStorage.getItem(SPEED_STORAGE_KEY)).toBe("1.5");
+      cleanup();
+      // Outra partida (ou recarregar) começa na velocidade salva.
+      await open();
+      expect(button("Velocidade: 1,5×")).toBeTruthy();
+    } finally {
+      localStorage.removeItem(SPEED_STORAGE_KEY);
+    }
   });
 
   it("no último passo avançar fica desabilitado", async () => {

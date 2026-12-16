@@ -393,7 +393,15 @@ button,
   white-space: nowrap;
 }
 
+/* Linha dos botões: voltar/play/avançar no centro, velocidade encostada à direita. */
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
 .controls-buttons {
+  grid-column: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -433,6 +441,20 @@ button,
   background: var(--coral);
   color: var(--surface);
   box-shadow: 0 3px 0 rgba(31, 36, 51, 0.25);
+}
+
+/* Pílula da velocidade: 44 de altura (alvo mínimo), largura fixa para não pular ao trocar. */
+.ctrl-speed {
+  grid-column: 3;
+  justify-self: end;
+  width: 52px;
+  height: 44px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 
 .ctrl:disabled {
@@ -866,7 +888,8 @@ main:focus {
     grid-area: controles;
     position: static;
     align-self: start;
-    width: 320px;
+    /* 360: os três botões no centro e a pílula da velocidade com folga à direita. */
+    width: 360px;
     max-width: none;
     height: auto;
     margin: 0;

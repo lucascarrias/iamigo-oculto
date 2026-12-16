@@ -1,9 +1,19 @@
 import { useEffect, useId } from "react";
 import type { Player } from "../hooks/usePlayer.ts";
+import { formatSpeed } from "../player/speed.ts";
 
 type ControlsProps = Pick<
   Player,
-  "index" | "total" | "playing" | "atStart" | "atEnd" | "next" | "prev" | "toggle"
+  | "index"
+  | "total"
+  | "playing"
+  | "atStart"
+  | "atEnd"
+  | "next"
+  | "prev"
+  | "toggle"
+  | "speed"
+  | "cycleSpeed"
 >;
 
 // Elementos onde as teclas pertencem ao próprio campo (digitação, seleção).
@@ -23,7 +33,8 @@ function closest(target: EventTarget | null, selector: string): boolean {
   return target instanceof Element && target.closest(selector) !== null;
 }
 
-// Barra fixa de controles (slot `controles`): progresso + voltar / play-pausa / avançar.
+// Barra fixa de controles (slot `controles`): progresso + voltar / play-pausa / avançar, e à
+// direita a velocidade (pílula que alterna 0,5× → 1× → 1,5× → 2× → 0,5×).
 // Teclado: Espaço alterna a reprodução (sem repetir com a tecla segurada), ← e → andam um passo.
 export function Controls({
   index,
@@ -34,6 +45,8 @@ export function Controls({
   next,
   prev,
   toggle,
+  speed,
+  cycleSpeed,
 }: ControlsProps) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -87,49 +100,85 @@ export function Controls({
           {stepText}
         </span>
       </div>
-      <div className="controls-buttons">
-        <button
-          type="button"
-          className="ctrl ctrl-step"
-          aria-label="Voltar"
-          aria-keyshortcuts="ArrowLeft"
-          onClick={prev}
-          disabled={atStart}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="ctrl-arrow">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className="ctrl ctrl-play"
-          aria-label={playing ? "Pausar" : "Reproduzir"}
-          aria-keyshortcuts="Space"
-          onClick={toggle}
-          disabled={total === 0}
-        >
-          {playing ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="5" width="4" height="14" rx="1" />
-              <rect x="14" y="5" width="4" height="14" rx="1" />
+      <div className="controls-row">
+        <div className="controls-buttons">
+          <button
+            type="button"
+            className="ctrl ctrl-step"
+            aria-label="Voltar"
+            aria-keyshortcuts="ArrowLeft"
+            onClick={prev}
+            disabled={atStart}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="ctrl-arrow"
+            >
+              <path d="M15 5l-7 7 7 7" />
             </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.5v15l12-7.5z" />
+          </button>
+          <button
+            type="button"
+            className="ctrl ctrl-play"
+            aria-label={playing ? "Pausar" : "Reproduzir"}
+            aria-keyshortcuts="Space"
+            onClick={toggle}
+            disabled={total === 0}
+          >
+            {playing ? (
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            ) : (
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M7 4.5v15l12-7.5z" />
+              </svg>
+            )}
+          </button>
+          <button
+            type="button"
+            className="ctrl ctrl-step"
+            aria-label="Avançar"
+            aria-keyshortcuts="ArrowRight"
+            onClick={next}
+            disabled={atEnd}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="ctrl-arrow"
+            >
+              <path d="M9 5l7 7-7 7" />
             </svg>
-          )}
-        </button>
+          </button>
+        </div>
+        {/* O nome acessível contém o texto visível ("1×"); o title explica a pílula no mouse. */}
         <button
           type="button"
-          className="ctrl ctrl-step"
-          aria-label="Avançar"
-          aria-keyshortcuts="ArrowRight"
-          onClick={next}
-          disabled={atEnd}
+          className="ctrl ctrl-speed"
+          aria-label={`Velocidade: ${formatSpeed(speed)}`}
+          title="Velocidade da reprodução"
+          onClick={cycleSpeed}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="ctrl-arrow">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
+          {formatSpeed(speed)}
         </button>
       </div>
     </div>
