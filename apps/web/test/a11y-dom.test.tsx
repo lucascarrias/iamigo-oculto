@@ -106,10 +106,16 @@ describe("teclado", () => {
       // "Voltar" começa desabilitado no primeiro passo.
       "Reproduzir",
       "Avançar",
+      "Velocidade: 1×",
     ]);
     expect(tabbables(document.querySelector(".palco") as HTMLElement)).toHaveLength(0);
     fireEvent.click(screen.getByRole("button", { name: "Avançar" }));
-    expect(tabbables().map(nameOf).slice(-3)).toEqual(["Voltar", "Reproduzir", "Avançar"]);
+    expect(tabbables().map(nameOf).slice(-4)).toEqual([
+      "Voltar",
+      "Reproduzir",
+      "Avançar",
+      "Velocidade: 1×",
+    ]);
   });
 
   it("ordem de tabulação da lista: pular, uma parada por partida", async () => {
@@ -142,6 +148,8 @@ describe("teclado", () => {
         playing={false}
         atStart={false}
         atEnd={false}
+        speed={1}
+        cycleSpeed={() => {}}
         next={() => {}}
         prev={() => {}}
         toggle={toggle}
@@ -192,6 +200,8 @@ describe("teclado", () => {
         playing={false}
         atStart={false}
         atEnd={false}
+        speed={1}
+        cycleSpeed={() => {}}
         next={() => {}}
         prev={() => {}}
         toggle={() => {}}

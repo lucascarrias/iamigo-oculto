@@ -37,6 +37,7 @@ describe("tokens.css", () => {
     };
     expect(size("ctrl-step")).toEqual([48, 48]);
     expect(size("ctrl-play")).toEqual([60, 60]);
+    expect(size("ctrl-speed")).toEqual([52, 44]);
     expect(/\.progress\s*\{[^}]*height:\s*6px/.test(css)).toBe(true);
     expect(/\.controles\s*\{[^}]*height:\s*var\(--controles-height\)/.test(css)).toBe(true);
   });

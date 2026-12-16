@@ -2,6 +2,7 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { type Scheduler, usePlayer } from "../src/hooks/usePlayer.ts";
+import { SPEED_STORAGE_KEY, type SpeedStorage } from "../src/player/speed.ts";
 import type { Beat, BeatKind } from "../src/scene/beats.ts";
 import { BEAT_DELAY_MS } from "../src/scene/timing.ts";
 
@@ -39,9 +40,10 @@ function fakeScheduler() {
 const KINDS: BeatKind[] = ["intro", "gifts", "walk", "hint", "guess", "end"];
 const BEATS: Beat[] = KINDS.map((kind, i) => ({ kind, fromSeq: i, toSeq: i }));
 
-function setup(beats: Beat[] = BEATS) {
+// Sem storage por padrão: a velocidade de um teste não vaza para o próximo.
+function setup(beats: Beat[] = BEATS, storage: SpeedStorage | null = null) {
   const clock = fakeScheduler();
-  const hook = renderHook(() => usePlayer(beats, { scheduler: clock.scheduler }));
+  const hook = renderHook(() => usePlayer(beats, { scheduler: clock.scheduler, storage }));
   return { clock, hook, player: () => hook.result.current };
 }
 
@@ -148,5 +150,100 @@ describe("usePlayer", () => {
     act(() => player().play());
     expect(player().playing).toBe(false);
     expect(clock.pending.size).toBe(0);
+  });
+});
+
+describe("usePlayer: velocidade", () => {
+  function memoryStorage(initial?: string) {
+    const data = new Map<string, string>();
+    if (initial !== undefined) data.set(SPEED_STORAGE_KEY, initial);
+    const storage: SpeedStorage = {
+      getItem: (key) => data.get(key) ?? null,
+      setItem: (key, value) => {
+        data.set(key, value);
+      },
+    };
+    return { storage, data };
+  }
+
+  it("começa em 1× sem nada salvo", () => {
+    const { player } = setup();
+    expect(player().speed).toBe(1);
+  });
+
+  it("a 2× cada passo dura metade do tempo do seu tipo", () => {
+    const { clock, player } = setup(BEATS, memoryStorage("2").storage);
+    expect(player().speed).toBe(2);
+    act(() => player().play());
+    const seen: number[] = [];
+    for (let i = 0; i < BEATS.length - 1; i++) {
+      seen.push(...clock.delays());
+      clock.fire();
+    }
+    expect(seen).toEqual(KINDS.slice(0, -1).map((kind) => BEAT_DELAY_MS[kind] / 2));
+    expect(player().playing).toBe(false);
+  });
+
+  it("a 0,5× cada passo dura o dobro", () => {
+    const { clock, player } = setup(BEATS, memoryStorage("0.5").storage);
+    act(() => player().play());
+    expect(clock.delays()).toEqual([BEAT_DELAY_MS.intro * 2]);
+    clock.fire();
+    expect(clock.delays()).toEqual([BEAT_DELAY_MS.gifts * 2]);
+  });
+
+  it("trocar a velocidade tocando recomeça o timer do passo atual sem pausar", () => {
+    const { clock, player } = setup();
+    act(() => player().next());
+    act(() => player().play());
+    const before = [...clock.pending.keys()];
+    expect(clock.delays()).toEqual([BEAT_DELAY_MS.gifts]);
+    act(() => player().cycleSpeed()); // 1× -> 1,5×
+    expect(player().speed).toBe(1.5);
+    expect(player().playing).toBe(true);
+    expect(player().index).toBe(1);
+    expect([...clock.pending.keys()]).not.toEqual(before);
+    expect(clock.delays()).toEqual([Math.round(BEAT_DELAY_MS.gifts / 1.5)]);
+    act(() => player().cycleSpeed()); // 1,5× -> 2×
+    expect(clock.delays()).toEqual([BEAT_DELAY_MS.gifts / 2]);
+    clock.fire();
+    expect(player().index).toBe(2);
+    expect(clock.delays()).toEqual([BEAT_DELAY_MS.walk / 2]);
+  });
+
+  it("trocar a velocidade parado não agenda nada", () => {
+    const { clock, player } = setup();
+    act(() => player().cycleSpeed());
+    expect(player().speed).toBe(1.5);
+    expect(player().playing).toBe(false);
+    expect(clock.pending.size).toBe(0);
+  });
+
+  it("salva a escolha no storage e cai em 1× com valor inválido", () => {
+    const saved = memoryStorage("lixo");
+    const { player } = setup(BEATS, saved.storage);
+    expect(player().speed).toBe(1);
+    act(() => player().cycleSpeed());
+    act(() => player().cycleSpeed());
+    expect(player().speed).toBe(2);
+    expect(saved.data.get(SPEED_STORAGE_KEY)).toBe("2");
+    act(() => player().cycleSpeed());
+    expect(player().speed).toBe(0.5);
+    expect(saved.data.get(SPEED_STORAGE_KEY)).toBe("0.5");
+  });
+
+  it("storage que lança não impede trocar a velocidade", () => {
+    const throwing: SpeedStorage = {
+      getItem: () => {
+        throw new Error("bloqueado");
+      },
+      setItem: () => {
+        throw new Error("bloqueado");
+      },
+    };
+    const { player } = setup(BEATS, throwing);
+    expect(player().speed).toBe(1);
+    act(() => player().cycleSpeed());
+    expect(player().speed).toBe(1.5);
   });
 });

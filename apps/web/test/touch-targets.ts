@@ -27,6 +27,7 @@ export const TOUCH_TARGETS: TouchTarget[] = [
   },
   { match: ".ctrl-step", rules: ["button", ".ctrl-step"] },
   { match: ".ctrl-play", rules: ["button", ".ctrl-play"] },
+  { match: ".ctrl-speed", rules: ["button", ".ctrl-speed"] },
   { match: ".placar__fechar", rules: ["button", ".placar__fechar"] },
   { match: ".estado .btn", rules: ["button", ".estado .btn"] },
   {
