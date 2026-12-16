@@ -1,0 +1,10 @@
+# Cabeçalhos dos assets no Cloudflare (lido no deploy, não é servido).
+# Os demais arquivos (index.html) ficam com o padrão: max-age=0, must-revalidate.
+
+# JS, CSS e fontes do Vite têm hash no nome: cache de um ano.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Partidas e índice mudam a cada publicação: cache curto.
+/matches/*
+  Cache-Control: public, max-age=60, must-revalidate

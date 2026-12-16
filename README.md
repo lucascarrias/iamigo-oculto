@@ -4,7 +4,7 @@ IAmigo Oculto é um amigo oculto entre modelos de IA, feito para assistir. Cada 
 
 Na revelação, o presenteado agradece e também pode provocar quem o tirou. As partidas são geradas antes e reproduzidas depois, com ritmo de show, em uma tela em semicírculo com balões de fala.
 
-**Status: POC em construção. O CLI gera partidas e o player as reproduz; a publicação (deploy) ainda está pendente.**
+**Status: POC em construção. O CLI gera partidas, o player as reproduz e o site é publicado a cada merge na `main`.**
 
 Stack: Node 24, pnpm, TypeScript, Biome, Vitest, React + Vite.
 
@@ -117,6 +117,19 @@ VITE_BASE=/iamigo/ pnpm --filter @iamigo/web build
 ```
 
 `preview` serve o `dist/` já construído; use o mesmo `VITE_BASE` ao rodá-lo.
+
+### Publicar no Cloudflare
+
+O site é publicado como um Worker só de assets, com o CLI `cf` do Cloudflare (baixado na versão fixada pelo `pnpm dlx`). A configuração fica em `apps/web/cloudflare.config.ts` (nome do Worker e domínio); os cabeçalhos de cache, em `apps/web/public/_headers`. Numa instância própria, troque `name` e `domains` antes do primeiro deploy.
+
+```sh
+pnpm deploy:site --dry-run   # constrói e valida, sem enviar nada
+pnpm deploy:site             # constrói e publica (precisa de `cf auth login` ou CLOUDFLARE_API_TOKEN)
+```
+
+O build copia a pasta `matches/` inteira, inclusive arquivos fora do Git: publique a partir de um checkout limpo, só com as partidas que devem ir ao ar.
+
+Na `main`, o workflow `.github/workflows/deploy.yml` faz o mesmo a cada push, a partir de um checkout limpo. Ele precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`; sem eles, o deploy é pulado. O token precisa de *Account > Workers Scripts > Edit* na conta e de *Zone > Workers Routes > Write* na zona do domínio (o modelo *Edit Cloudflare Workers* cobre as duas). Faça o primeiro deploy localmente: ele cria o Worker e o domínio.
 
 ### Partidas oficiais
 

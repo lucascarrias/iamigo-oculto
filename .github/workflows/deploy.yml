@@ -1,0 +1,57 @@
+name: Deploy
+
+# Publica o site estático no Cloudflare a cada push na main (ver README, "Publicar no
+# Cloudflare"). Nunca roda em pull_request: o job de deploy recebe os segredos.
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um deploy por vez, sem cancelar o que está em andamento.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  # Forks e cópias sem os segredos pulam o deploy em vez de falhar.
+  secrets:
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$HAS_TOKEN" = "true" ] && [ "$HAS_ACCOUNT" = "true" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Sem CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID: deploy pulado."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: secrets
+    if: needs.secrets.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build e deploy
+        run: pnpm deploy:site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
