@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "matches": [
+    {
+      "id": "festa-12-lite-20261215-1331",
+      "createdAt": "2026-12-15T13:31:10.292Z",
+      "participants": [
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "color": "#F3CF63"
+        },
+        {
+          "id": "gpt",
+          "name": "GPT",
+          "color": "#7FD3AE"
+        },
+        {
+          "id": "glm",
+          "name": "GLM",
+          "color": "#7FD0D8"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "color": "#F5B27A"
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "color": "#B3BCF7"
+        },
+        {
+          "id": "mistral",
+          "name": "Mistral",
+          "color": "#F59AA6"
+        },
+        {
+          "id": "qwen",
+          "name": "Qwen",
+          "color": "#CDAEF6"
+        },
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "color": "#93B4F7"
+        },
+        {
+          "id": "grok",
+          "name": "Grok",
+          "color": "#A9DB6B"
+        },
+        {
+          "id": "minimax",
+          "name": "MiniMax",
+          "color": "#F08A6E"
+        },
+        {
+          "id": "meta",
+          "name": "Muse",
+          "color": "#E6A0DD"
+        },
+        {
+          "id": "amazon",
+          "name": "Ergo",
+          "color": "#CFAE82"
+        }
+      ]
+    },
+    {
+      "id": "classica-8-lite-20261210-2050",
+      "createdAt": "2026-12-10T20:50:05.480Z",
+      "participants": [
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "color": "#F3CF63"
+        },
+        {
+          "id": "gpt",
+          "name": "GPT",
+          "color": "#7FD3AE"
+        },
+        {
+          "id": "glm",
+          "name": "GLM",
+          "color": "#7FD0D8"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "color": "#F5B27A"
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "color": "#B3BCF7"
+        },
+        {
+          "id": "mistral",
+          "name": "Mistral",
+          "color": "#F59AA6"
+        },
+        {
+          "id": "qwen",
+          "name": "Qwen",
+          "color": "#CDAEF6"
+        },
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "color": "#93B4F7"
+        }
+      ]
+    }
+  ]
+}
