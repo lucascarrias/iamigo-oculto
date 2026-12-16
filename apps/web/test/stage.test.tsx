@@ -222,18 +222,28 @@ describe("Stage só mostra a cena", () => {
 describe("mascotes", () => {
   it("todos os dossiês das fixtures têm mascote feliz e pensando", () => {
     expect(knownMascots()).toEqual([
+      "amazon",
       "claude",
       "deepseek",
       "gemini",
       "glm",
       "gpt",
+      "grok",
       "kimi",
+      "meta",
+      "minimax",
       "mistral",
       "qwen",
     ]);
     for (const id of knownMascots()) {
       expect(isHappy(mascotUrl(id, false))).toBe(true);
       expect(isThinking(mascotUrl(id, true))).toBe(true);
+    }
+    // Grok, MiniMax, Muse (id meta) e Ergo (id amazon) têm mascote feliz e pensando distintos.
+    for (const id of ["grok", "minimax", "meta", "amazon"]) {
+      expect(isHappy(mascotUrl(id, false))).toBe(true);
+      expect(isThinking(mascotUrl(id, true))).toBe(true);
+      expect(mascotUrl(id, true)).not.toBe(mascotUrl(id, false));
     }
     expect(mascotUrl("nada", false)).toBeNull();
     expect(mascotUrl(null, true)).toBeNull();

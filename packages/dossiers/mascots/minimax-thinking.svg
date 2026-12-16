@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Mascote do MiniMax, pensando</title>
+  <ellipse cx="12" cy="49.5" rx="5.5" ry="2.8" transform="rotate(30 12 49.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="52" cy="49.5" rx="5.5" ry="2.8" transform="rotate(-30 52 49.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="18.5" cy="55.5" rx="5" ry="2.6" transform="rotate(50 18.5 55.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="45.5" cy="55.5" rx="5" ry="2.6" transform="rotate(-50 45.5 55.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="8.5" y="31" width="10" height="5" rx="2.5" transform="rotate(-35 13.5 33.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9.5 28 L5.7 25 A5.5 5.5 0 1 0 10.4 22.6 Z" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="44" y="21" width="7" height="15" rx="3.5" transform="rotate(15 47.5 28.5)" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M45.5 16 L39.6 13.8 A8.5 8.5 0 1 0 45.5 9.6 Z" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="32" cy="42" rx="21" ry="15" fill="#F08A6E" stroke="#1F2433" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="26" cy="31.5" rx="4" ry="2" fill="#FFFFFF" fill-opacity="0.4"/><ellipse cx="38" cy="31.5" rx="4" ry="2" fill="#FFFFFF" fill-opacity="0.4"/>
+  <circle cx="26.2" cy="38.6" r="3.1" fill="#1F2433"/><circle cx="27.2" cy="37.4" r="1.1" fill="#FFFFFF"/><circle cx="40.2" cy="38.6" r="3.1" fill="#1F2433"/><circle cx="41.2" cy="37.4" r="1.1" fill="#FFFFFF"/>
+  <path d="M36 33.5 Q40 30 44 32.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 48 Q31 46 34 48 Q36 49.5 38 47.5" fill="none" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
